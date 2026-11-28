@@ -27,5 +27,9 @@ public class KycService {
         return kycFilesRepository.findAllByUserId(userId);
     }
 
+    public List<KycFile> findAllByEstadoKyc(String estadoKyc) {
+        return kycFilesRepository.findAllByEstadoKyc(estadoKyc);
+    }
+
 
 }

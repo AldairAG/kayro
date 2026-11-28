@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 
 import com.kayro.domain.identidad.usuario.Usuario;
 import com.kayro.domain.kyc.enums.EstadoKyc;
+import com.kayro.domain.kyc.enums.TipoKycFile;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -34,6 +35,9 @@ public class KycFile {
     private String filePath;
 
     private String motivoRechazo;
+
+    @Enumerated(EnumType.STRING)
+    private TipoKycFile tipoKycFile;
 
     @Enumerated(EnumType.STRING)
     private EstadoKyc estadoKyc;
