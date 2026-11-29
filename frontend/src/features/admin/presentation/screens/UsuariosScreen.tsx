@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useUsuarios } from '../hooks/useUsuarios'
+import { useUsuarios } from '../../../identidad/usuario/presentation/hooks/useUsuarios'
 
 function UsuariosScreen() {
   const { usuarios, status, error, cargar } = useUsuarios()

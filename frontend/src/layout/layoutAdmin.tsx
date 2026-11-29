@@ -1,26 +1,21 @@
 import { useState } from 'react'
-import type { ReactNode } from 'react'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import Header from '../components/nav/header'
 import SidebarAdmin from '../components/nav/sidebarAdmin'
 import { routes } from '../routes'
 
 type AdminView = (typeof routes.admin)[keyof typeof routes.admin]
 type LayoutAdminProps = {
-  activeView: AdminView
-  children: ReactNode
   onLogout: () => void
-  onNavigateToUsers: () => void
-  onNavigateToPayments: () => void
 }
 
-function LayoutAdmin({
-  activeView,
-  children,
-  onLogout,
-  onNavigateToUsers,
-  onNavigateToPayments,
-}: LayoutAdminProps) {
+function LayoutAdmin({ onLogout }: LayoutAdminProps) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
+  const activeView: AdminView = location.pathname.endsWith(`/${routes.admin.pagos}`)
+    ? routes.admin.pagos
+    : routes.admin.usuarios
 
   return (
     <div className="min-h-screen bg-(--surface)">
@@ -29,11 +24,13 @@ function LayoutAdmin({
         <SidebarAdmin
           activeView={activeView}
           collapsed={sidebarCollapsed}
-          onNavigateToUsers={onNavigateToUsers}
-          onNavigateToPayments={onNavigateToPayments}
+          onNavigateToUsers={() => navigate(routes.admin.usuarios, { relative: 'route' })}
+          onNavigateToPayments={() => navigate(routes.admin.pagos, { relative: 'route' })}
           onToggle={() => setSidebarCollapsed((collapsed) => !collapsed)}
         />
-        <div className="min-w-0 flex-1">{children}</div>
+        <div className="min-w-0 flex-1">
+          <Outlet />
+        </div>
       </div>
     </div>
   )
