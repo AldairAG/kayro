@@ -1,62 +1,111 @@
-import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { BrowserRouter, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom'
 import type { AppDispatch } from './store'
 import type { RootState } from './store'
-import { clearStoredAuthToken } from './features/auth/infrastructure/authTokenStorage'
-import { logout } from './features/auth/store/auth.slice'
-import AuthScreen from './features/auth/presentation/screens/AuthScreen'
-import PerfilScreen from './features/perfil/presentation/screens/PerfilScreen'
-import RedScreen from './features/red/presentation/screens/RedScreen'
-import UsuariosScreen from './features/usuario/presentation/screens/UsuariosScreen'
+import { clearStoredAuthToken } from './features/identidad/auth/infrastructure/authTokenStorage'
+import { logout } from './features/identidad/auth/store/auth.slice'
+import AuthScreen from './features/identidad/auth/presentation/screens/AuthScreen'
+import LayoutAdmin from './layout/layoutAdmin'
+import LayoutUsuario from './layout/layoutUsuario'
+import PerfilScreen from './features/identidad/perfil/presentation/screens/PerfilScreen'
+import RedScreen from './features/identidad/red/presentation/screens/RedScreen'
+import UsuariosScreen from './features/admin/presentation/screens/UsuariosScreen'
+import LicenciasScreen from './features/financiera/paquetes/presentation/screens/Licencias'
+import ConfimacionCompra from './features/admin/presentation/screens/ConfimacionCompra'
 import LandingPage from './pages/auth/ladingPage'
+import { routes } from './routes'
 
-type AppView = 'landing' | 'login' | 'register' | 'forgot-password' | 'perfil' | 'red' | 'usuarios'
+type AuthView = (typeof routes.auth)[keyof typeof routes.auth]
 
-function App() {
-  const [view, setView] = useState<AppView>('landing')
-  const dispatch = useDispatch<AppDispatch>()
-  const role = useSelector((state: RootState) => state.auth.user?.rol)
-  const handleLogout = () => {
-    clearStoredAuthToken()
-    dispatch(logout())
-    setView('landing')
-  }
-
-  if (view === 'landing') {
-    return <LandingPage onNavigate={setView} />
-  }
-
-  if (view === 'usuarios' && role === 'ROLE_ADMINISTRADOR') {
-    return (
-      <UsuariosScreen
-        onProfile={() => setView('perfil')}
-        onLogout={handleLogout}
-      />
-    )
-  }
-
-  if (view === 'red') {
-    return <RedScreen onBack={() => setView('perfil')} onLogout={handleLogout} />
-  }
-
-  if (view === 'perfil' || view === 'usuarios') {
-    return (
-      <PerfilScreen
-        onLogout={handleLogout}
-        onRed={() => setView('red')}
-      />
-    )
-  }
+function AuthenticationRoute({ initialView, sponsorUsername }: {
+  initialView: AuthView
+  sponsorUsername?: string
+}) {
+  const navigate = useNavigate()
+  const params = useParams()
+  const sponsor = sponsorUsername ?? params.inviterUsername
 
   return (
     <AuthScreen
-      key={view}
-      initialView={view}
-      onHome={() => setView('landing')}
-      onAuthenticated={(authenticatedRole) =>
-        setView(authenticatedRole === 'ROLE_ADMINISTRADOR' ? 'usuarios' : 'perfil')
+      key={`${initialView}-${sponsor ?? ''}`}
+      initialView={initialView}
+      sponsorUsername={sponsor}
+      onHome={() => navigate('/', { replace: true })}
+      onAuthenticated={(role) =>
+        navigate(role === 'ROLE_ADMINISTRADOR' ? '/admin/usuarios' : '/usuario/perfil', {
+          replace: true,
+        })
       }
     />
+  )
+}
+
+function AppRoutes() {
+  const dispatch = useDispatch<AppDispatch>()
+  const role = useSelector((state: RootState) => state.auth.user?.rol)
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    clearStoredAuthToken()
+    dispatch(logout())
+    navigate('/', { replace: true })
+  }
+
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={<LandingPage onNavigate={(view) => navigate(`/${view}`)} />}
+      />
+      <Route
+        path={`/${routes.auth.login}`}
+        element={<AuthenticationRoute initialView={routes.auth.login} />}
+      />
+      <Route
+        path={`/${routes.auth.register}`}
+        element={<AuthenticationRoute initialView={routes.auth.register} />}
+      />
+      <Route
+        path={`/${routes.auth.forgotPassword}`}
+        element={<AuthenticationRoute initialView={routes.auth.forgotPassword} />}
+      />
+      <Route
+        path="/usuario"
+        element={<LayoutUsuario onLogout={handleLogout} />}
+      >
+        <Route index element={<Navigate to={routes.usuario.perfil} replace />} />
+        <Route path={routes.usuario.perfil} element={<PerfilScreen />} />
+        <Route path={routes.usuario.red} element={<RedScreen />} />
+        <Route path={routes.usuario.licencias} element={<LicenciasScreen />} />
+      </Route>
+      <Route
+        path="/admin"
+        element={
+          role === 'ROLE_ADMINISTRADOR' ? (
+            <LayoutAdmin onLogout={handleLogout} />
+          ) : (
+            <Navigate to="/usuario/perfil" replace />
+          )
+        }
+      >
+        <Route index element={<Navigate to={routes.admin.usuarios} replace />} />
+        <Route path={routes.admin.usuarios} element={<UsuariosScreen />} />
+        <Route path={routes.admin.pagos} element={<ConfimacionCompra />} />
+      </Route>
+      <Route
+        path="/:inviterUsername"
+        element={<AuthenticationRoute initialView={routes.auth.register} />}
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   )
 }
 
