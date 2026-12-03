@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-type LicenseOption = {
+type ParticipationPack = {
   id: string
   name: string
   description: string
@@ -10,58 +10,82 @@ type LicenseOption = {
   featured?: boolean
 }
 
-const licenseOptions: LicenseOption[] = [
+const participationPacks: ParticipationPack[] = [
   {
-    id: 'inicio',
-    name: 'Inicio',
-    description: 'El primer paso para comenzar a crecer.',
-    price: 25,
-    benefits: ['Acceso a la plataforma', 'Licencia personal', 'Soporte estándar'],
+    id: 'pack-300',
+    name: 'Pack 300',
+    description: 'Participaciones para iniciar tu actividad.',
+    price: 300,
+    benefits: ['300 participaciones', 'Acceso a la plataforma', 'Soporte estándar'],
     available: true,
   },
   {
-    id: 'pro',
-    name: 'Pro',
-    description: 'Más herramientas para impulsar tu actividad.',
-    price: 75,
-    benefits: ['Acceso a la plataforma', 'Licencia personal', 'Soporte prioritario'],
+    id: 'pack-700',
+    name: 'Pack 700',
+    description: 'Más participaciones para impulsar tu actividad.',
+    price: 700,
+    benefits: ['700 participaciones', 'Acceso a la plataforma', 'Soporte estándar'],
+    available: true,
+  },
+  {
+    id: 'pack-1200',
+    name: 'Pack 1,200',
+    description: 'Un paquete ampliado para seguir creciendo.',
+    price: 1200,
+    benefits: ['1,200 participaciones', 'Acceso a la plataforma', 'Soporte estándar'],
+    available: true,
+  },
+  {
+    id: 'pack-3000',
+    name: 'Pack 3,000',
+    description: 'Una opción avanzada para mayor alcance.',
+    price: 3000,
+    benefits: ['3,000 participaciones', 'Acceso a la plataforma', 'Soporte prioritario'],
     available: true,
     featured: true,
   },
   {
-    id: 'elite',
-    name: 'Élite',
-    description: 'Una opción avanzada para equipos en expansión.',
-    price: 150,
-    benefits: ['Acceso a la plataforma', 'Licencia de equipo', 'Atención preferente'],
-    available: false,
+    id: 'pack-10000',
+    name: 'Pack 10,000',
+    description: 'Participaciones para equipos y comunidades.',
+    price: 10000,
+    benefits: ['10,000 participaciones', 'Acceso a la plataforma', 'Soporte prioritario'],
+    available: true,
+  },
+  {
+    id: 'pack-30000',
+    name: 'Pack 30,000',
+    description: 'El pack más completo para máximo alcance.',
+    price: 30000,
+    benefits: ['30,000 participaciones', 'Acceso a la plataforma', 'Atención preferente'],
+    available: true,
   },
 ]
 
 const walletAddress = import.meta.env.VITE_USDT_WALLET_ADDRESS?.trim() ?? ''
 
 function LicenciasScreen() {
-  const [selectedLicense, setSelectedLicense] = useState<LicenseOption | null>(null)
+  const [selectedPack, setSelectedPack] = useState<ParticipationPack | null>(null)
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState('')
   const [confirmed, setConfirmed] = useState(false)
 
   useEffect(() => {
-    if (!selectedLicense) return
+    if (!selectedPack) return
 
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedLicense(null)
+      if (event.key === 'Escape') setSelectedPack(null)
     }
 
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [selectedLicense])
+  }, [selectedPack])
 
-  const openPurchase = (license: LicenseOption) => {
+  const openPurchase = (pack: ParticipationPack) => {
     setCopied(false)
     setCopyError('')
     setConfirmed(false)
-    setSelectedLicense(license)
+    setSelectedPack(pack)
   }
 
   const copyWalletAddress = async () => {
@@ -84,25 +108,25 @@ function LicenciasScreen() {
             Planes para tu cuenta
           </p>
           <h1 className="text-3xl font-semibold tracking-[-0.04em] text-(--text-primary) sm:text-4xl">
-            Compra de licencias
+            Packs de participación
           </h1>
           <p className="mt-3 text-sm leading-6 text-[color-mix(in_srgb,var(--text-primary)_65%,var(--background))] sm:text-base">
-            Elige la licencia que mejor se adapte a ti. Todas las compras se realizan
+            Elige el pack de participación que mejor se adapte a ti. Todas las compras se realizan
             exclusivamente en USDT.
           </p>
         </header>
 
-        <section aria-label="Licencias disponibles" className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {licenseOptions.map((license) => (
+        <section aria-label="Packs de participación disponibles" className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {participationPacks.map((pack) => (
             <article
-              key={license.id}
+              key={pack.id}
               className={`relative flex flex-col rounded-3xl border bg-(--background) p-6 shadow-[0_20px_60px_-44px_color-mix(in_srgb,var(--quinario)_30%,transparent)] transition sm:p-7 ${
-                license.available
+                pack.available
                   ? 'border-[color-mix(in_srgb,var(--border)_30%,var(--background))]'
                   : 'border-dashed border-[color-mix(in_srgb,var(--border)_55%,var(--background))] opacity-70'
               }`}
             >
-              {license.featured && (
+              {pack.featured && (
                 <span className="absolute right-5 top-5 rounded-full bg-[color-mix(in_srgb,var(--terciario)_24%,var(--background))] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-(--secundario)">
                   Recomendada
                 </span>
@@ -125,32 +149,32 @@ function LicenciasScreen() {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 className="text-xl font-semibold tracking-tight text-(--text-primary)">
-                    {license.name}
+                    {pack.name}
                   </h2>
                   <p className="mt-2 min-h-10 text-sm leading-5 text-[color-mix(in_srgb,var(--text-primary)_62%,var(--background))]">
-                    {license.description}
+                    {pack.description}
                   </p>
                 </div>
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
-                    license.available
+                    pack.available
                       ? 'bg-[color-mix(in_srgb,var(--primario)_12%,var(--background))] text-(--secundario)'
                       : 'bg-(--surface) text-[color-mix(in_srgb,var(--text-primary)_55%,var(--background))]'
                   }`}
                 >
-                  {license.available ? 'Disponible' : 'Próximamente'}
+                  {pack.available ? 'Disponible' : 'Próximamente'}
                 </span>
               </div>
 
               <p className="mt-7 text-3xl font-semibold tracking-tight text-(--text-primary)">
-                {license.price}
+                {pack.price.toLocaleString('es-MX')}
                 <span className="ml-2 text-sm font-semibold text-[color-mix(in_srgb,var(--text-primary)_55%,var(--background))]">
                   USDT
                 </span>
               </p>
 
               <ul className="my-6 flex-1 space-y-3 border-t border-(--border)/25 pt-5">
-                {license.benefits.map((benefit) => (
+                {pack.benefits.map((benefit) => (
                   <li key={benefit} className="flex items-center gap-2.5 text-sm text-(--text-primary)">
                     <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--primario)_12%,var(--background))] text-(--secundario)">
                       <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="h-3.5 w-3.5">
@@ -164,15 +188,15 @@ function LicenciasScreen() {
 
               <button
                 type="button"
-                disabled={!license.available}
-                onClick={() => openPurchase(license)}
+                disabled={!pack.available}
+                onClick={() => openPurchase(pack)}
                 className={`w-full rounded-xl px-4 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primario) ${
-                  license.available
+                  pack.available
                     ? 'bg-(--quinario) text-(--background) hover:bg-(--secundario)'
                     : 'cursor-not-allowed bg-(--surface) text-[color-mix(in_srgb,var(--text-primary)_45%,var(--background))]'
                 }`}
               >
-                {license.available ? 'Comprar licencia' : 'No disponible'}
+                {pack.available ? 'Comprar pack' : 'No disponible'}
               </button>
             </article>
           ))}
@@ -200,18 +224,18 @@ function LicenciasScreen() {
               <p className="mt-1.5 text-sm leading-6 text-[color-mix(in_srgb,var(--text-primary)_68%,var(--background))]">
                 El único medio de pago aceptado es USDT. Verifica los datos y la dirección
                 configurada antes de transferir: los envíos a una dirección incorrecta no
-                se pueden revertir. La disponibilidad de las licencias puede cambiar.
+                se pueden revertir. La disponibilidad de los packs puede cambiar.
               </p>
             </div>
           </div>
         </aside>
       </div>
 
-      {selectedLicense && (
+      {selectedPack && (
         <div
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setSelectedLicense(null)
+            if (event.target === event.currentTarget) setSelectedPack(null)
           }}
         >
           <section
@@ -226,13 +250,13 @@ function LicenciasScreen() {
                   Resumen de compra
                 </p>
                 <h2 id="purchase-dialog-title" className="mt-2 text-xl font-semibold tracking-tight text-(--text-primary)">
-                  Licencia {selectedLicense.name}
+                  {selectedPack.name}
                 </h2>
               </div>
               <button
                 type="button"
                 aria-label="Cerrar resumen de compra"
-                onClick={() => setSelectedLicense(null)}
+                onClick={() => setSelectedPack(null)}
                 className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-(--text-primary) transition hover:bg-(--surface) focus-visible:outline-2 focus-visible:outline-(--primario)"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="h-5 w-5">
@@ -244,13 +268,13 @@ function LicenciasScreen() {
             <div className="mt-6 rounded-2xl bg-(--surface) p-4">
               <div className="flex items-center justify-between gap-4 text-sm">
                 <span className="text-[color-mix(in_srgb,var(--text-primary)_65%,var(--background))]">
-                  {selectedLicense.name}
+                  {selectedPack.name}
                 </span>
-                <span className="font-semibold text-(--text-primary)">{selectedLicense.price} USDT</span>
+                <span className="font-semibold text-(--text-primary)">{selectedPack.price.toLocaleString('es-MX')} USDT</span>
               </div>
               <div className="mt-4 flex items-center justify-between gap-4 border-t border-(--border)/30 pt-4">
                 <span className="text-sm font-semibold text-(--text-primary)">Monto a depositar</span>
-                <span className="text-lg font-bold text-(--secundario)">{selectedLicense.price} USDT</span>
+                <span className="text-lg font-bold text-(--secundario)">{selectedPack.price.toLocaleString('es-MX')} USDT</span>
               </div>
             </div>
 

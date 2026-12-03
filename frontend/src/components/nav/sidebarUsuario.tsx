@@ -12,7 +12,7 @@ type SidebarUsuarioProps = {
 const views: { id: UsuarioView; label: string }[] = [
   { id: routes.usuario.perfil, label: 'Mi perfil' },
   { id: routes.usuario.red, label: 'Mi red' },
-  { id: routes.usuario.licencias, label: 'Licencias' },
+  { id: routes.usuario.licencias, label: 'Packs' },
 ]
 
 function SidebarUsuario({ activeView, collapsed, onNavigate, onToggle }: SidebarUsuarioProps) {

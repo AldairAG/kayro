@@ -2,6 +2,43 @@
 import axios, { type AxiosInstance, type AxiosRequestConfig } from 'axios';
 import type { ApiResponse, RequestData, UploadProgressEvent } from './apiTypes';
 
+export const API_ERROR_EVENT = 'api:error';
+
+export interface ApiErrorNotification {
+  message: string;
+  code?: string;
+}
+
+interface ApiErrorPayload {
+  success?: unknown;
+  message?: unknown;
+  error?: unknown;
+  errorCode?: unknown;
+  code?: unknown;
+}
+
+const isApiErrorPayload = (value: unknown): value is ApiErrorPayload =>
+  typeof value === 'object' && value !== null;
+
+const getApiErrorNotification = (value: unknown, fallbackMessage: string): ApiErrorNotification => {
+  if (!isApiErrorPayload(value)) {
+    return { message: typeof value === 'string' ? value : fallbackMessage };
+  }
+
+  const error = value.error;
+  const message =
+    (typeof value.message === 'string' && value.message) ||
+    (typeof error === 'string' && error) ||
+    (isApiErrorPayload(error) && typeof error.message === 'string' && error.message) ||
+    fallbackMessage;
+  const code = value.errorCode ?? value.code;
+
+  return {
+    message,
+    ...(typeof code === 'string' || typeof code === 'number' ? { code: String(code) } : {}),
+  };
+};
+
 // Define __DEV__ for development mode checking
 const __DEV__ = import.meta.env.DEV;
 
@@ -166,13 +203,26 @@ class ApiBase {
             status: response.status,
           });
         }
+
+        if (isApiErrorPayload(response.data) && response.data.success === false) {
+          const apiError = getApiErrorNotification(response.data, 'Ocurrió un error en la solicitud.');
+          this.notifyApiError(apiError);
+          return Promise.reject(new Error(apiError.message));
+        }
+
         return response;
       },
       async (error) => {
+        const apiError = getApiErrorNotification(
+          error.response?.data,
+          error.message || 'Ocurrió un error en la solicitud.',
+        );
+        this.notifyApiError(apiError);
+
         if (__DEV__) {
           console.error(`❌ ${error.config?.method?.toUpperCase()} ${error.config?.url}`, {
             status: error.response?.status,
-            message: error.response?.data?.message,
+            message: apiError.message,
           });
         }
 
@@ -185,6 +235,14 @@ class ApiBase {
         return Promise.reject(error);
       }
     );
+  }
+
+  private notifyApiError(notification: ApiErrorNotification): void {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent<ApiErrorNotification>(API_ERROR_EVENT, {
+        detail: notification,
+      }));
+    }
   }
 
   // Obtener token desde Redux store
@@ -352,19 +410,13 @@ class ApiBase {
 
     if (axios.isAxiosError(error)) {
       if (error.response?.data) {
-        // Error desde el servidor
-        const serverError = error.response.data;
-        if (serverError.error) {
-          errorMessage = serverError.error;
-        } else if (typeof serverError === 'string') {
-          errorMessage = serverError;
-        }
+        errorMessage = getApiErrorNotification(error.response.data, error.message).message;
       } else if (error.message) {
         // Error de Axios o red
         errorMessage = error.message;
       }
     } else if (error instanceof Error) {
-      errorMessage = error.message;
+      errorMessage = getApiErrorNotification(error, error.message).message;
     }
 
     return new Error(errorMessage);

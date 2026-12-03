@@ -9,7 +9,7 @@ type PaymentRequest = {
   id: string
   username: string
   email: string
-  license: 'Inicio' | 'Pro'
+  pack: 'Pack 300' | 'Pack 700' | 'Pack 1,200' | 'Pack 3,000' | 'Pack 10,000' | 'Pack 30,000'
   amount: number
   status: PaymentStatus
   submittedAt: string
@@ -22,8 +22,8 @@ const demoPayments: PaymentRequest[] = [
     id: 'DEMO-1042',
     username: 'lucia.demo',
     email: 'lucia.ejemplo@kayro.test',
-    license: 'Inicio',
-    amount: 25,
+    pack: 'Pack 300',
+    amount: 300,
     status: 'pending',
     submittedAt: '2026-11-25T10:20:00',
     reference: 'DEMO-REF-1042',
@@ -33,8 +33,8 @@ const demoPayments: PaymentRequest[] = [
     id: 'DEMO-1041',
     username: 'marcos.demo',
     email: 'marcos.ejemplo@kayro.test',
-    license: 'Pro',
-    amount: 75,
+    pack: 'Pack 700',
+    amount: 700,
     status: 'pending',
     submittedAt: '2026-11-24T16:45:00',
     reference: 'DEMO-REF-1041',
@@ -44,8 +44,8 @@ const demoPayments: PaymentRequest[] = [
     id: 'DEMO-1040',
     username: 'ana.demo',
     email: 'ana.ejemplo@kayro.test',
-    license: 'Inicio',
-    amount: 25,
+    pack: 'Pack 1,200',
+    amount: 1200,
     status: 'approved',
     submittedAt: '2026-11-23T09:10:00',
     reference: 'DEMO-REF-1040',
@@ -55,8 +55,8 @@ const demoPayments: PaymentRequest[] = [
     id: 'DEMO-1039',
     username: 'diego.demo',
     email: 'diego.ejemplo@kayro.test',
-    license: 'Pro',
-    amount: 75,
+    pack: 'Pack 3,000',
+    amount: 3000,
     status: 'completed',
     submittedAt: '2026-11-22T13:30:00',
     reference: 'DEMO-REF-1039',
@@ -66,8 +66,8 @@ const demoPayments: PaymentRequest[] = [
     id: 'DEMO-1038',
     username: 'sofia.demo',
     email: 'sofia.ejemplo@kayro.test',
-    license: 'Inicio',
-    amount: 25,
+    pack: 'Pack 10,000',
+    amount: 10000,
     status: 'rejected',
     submittedAt: '2026-11-21T11:05:00',
     reference: 'DEMO-REF-1038',
@@ -77,8 +77,8 @@ const demoPayments: PaymentRequest[] = [
     id: 'DEMO-1037',
     username: 'raul.demo',
     email: 'raul.ejemplo@kayro.test',
-    license: 'Pro',
-    amount: 75,
+    pack: 'Pack 30,000',
+    amount: 30000,
     status: 'pending',
     submittedAt: '2026-11-20T08:55:00',
     reference: 'DEMO-REF-1037',
@@ -88,8 +88,8 @@ const demoPayments: PaymentRequest[] = [
     id: 'DEMO-1036',
     username: 'ines.demo',
     email: 'ines.ejemplo@kayro.test',
-    license: 'Inicio',
-    amount: 25,
+    pack: 'Pack 300',
+    amount: 300,
     status: 'completed',
     submittedAt: '2026-11-19T15:15:00',
     reference: 'DEMO-REF-1036',
@@ -214,7 +214,7 @@ function ConfimacionCompra() {
               Gestión de Pagos
             </h1>
             <p className="mt-3 text-sm leading-6 text-[color-mix(in_srgb,var(--text-primary)_65%,var(--background))] sm:text-base">
-              Revisa las solicitudes de compra de licencias y gestiona su estado.
+              Revisa las solicitudes de compra de packs de participación y gestiona su estado.
             </p>
           </div>
           <button
@@ -293,7 +293,7 @@ function ConfimacionCompra() {
               <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-(--secundario)">
                 Solicitudes de pago
               </p>
-              <h2 className="text-lg font-semibold tracking-tight text-(--text-primary)">Compras de licencias</h2>
+              <h2 className="text-lg font-semibold tracking-tight text-(--text-primary)">Compras de packs de participación</h2>
               {loadStatus === 'success' && (
                 <p className="mt-1 text-sm text-[color-mix(in_srgb,var(--text-primary)_58%,var(--background))]">
                   {filteredPayments.length} {filteredPayments.length === 1 ? 'resultado' : 'resultados'}
@@ -376,7 +376,7 @@ function ConfimacionCompra() {
                     <tr>
                       <th scope="col" className="px-5 py-3.5 font-semibold">Solicitud</th>
                       <th scope="col" className="px-5 py-3.5 font-semibold">Usuario</th>
-                      <th scope="col" className="px-5 py-3.5 font-semibold">Licencia</th>
+                      <th scope="col" className="px-5 py-3.5 font-semibold">Pack</th>
                       <th scope="col" className="px-5 py-3.5 font-semibold">Monto</th>
                       <th scope="col" className="px-5 py-3.5 font-semibold">Referencia</th>
                       <th scope="col" className="px-5 py-3.5 font-semibold">Fecha</th>
@@ -400,7 +400,7 @@ function ConfimacionCompra() {
                           </p>
                         </td>
                         <td className="whitespace-nowrap px-5 py-4 font-medium text-(--text-primary)">
-                          {payment.license}
+                          {payment.pack}
                         </td>
                         <td className="whitespace-nowrap px-5 py-4 font-semibold text-(--text-primary)">
                           {payment.amount} {payment.currency}
