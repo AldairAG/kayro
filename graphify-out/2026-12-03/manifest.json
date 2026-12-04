@@ -1,0 +1,778 @@
+{
+  ".github/workflows/deploy.yml": {
+    "mtime": 1796343384.3223996,
+    "seen": 1796343639.2994998,
+    "ast_hash": "c5066d0bf25426fcf8187929eeeb4c3b",
+    "semantic_hash": "c5066d0bf25426fcf8187929eeeb4c3b"
+  },
+  "backend/mvnw": {
+    "mtime": 1796343384.339398,
+    "seen": 1796343639.3003106,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "backend/pom.xml": {
+    "mtime": 1796343384.3433979,
+    "seen": 1796343639.3007383,
+    "ast_hash": "bb74a75e9c243550053d1540c699dd23",
+    "semantic_hash": "bb74a75e9c243550053d1540c699dd23"
+  },
+  "backend/src/main/java/com/kayro/KayroApplication.java": {
+    "mtime": 1796343384.3514187,
+    "seen": 1796343639.301134,
+    "ast_hash": "7220096405812b2592d7bcca414ba346",
+    "semantic_hash": "7220096405812b2592d7bcca414ba346"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/controller/AuthController.java": {
+    "mtime": 1796343384.3564196,
+    "seen": 1796343639.3017282,
+    "ast_hash": "ed3d6523a08c37c5b4179b3dd63ef0b4",
+    "semantic_hash": "ed3d6523a08c37c5b4179b3dd63ef0b4"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/controller/UsuarioController.java": {
+    "mtime": 1796343384.359405,
+    "seen": 1796343639.3022041,
+    "ast_hash": "f9ab286fc38d20b6ac4d2e164c3399f9",
+    "semantic_hash": "f9ab286fc38d20b6ac4d2e164c3399f9"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/dto/AuthRequest.java": {
+    "mtime": 1796343384.362422,
+    "seen": 1796343639.3026564,
+    "ast_hash": "d139a040790d718da2f08bef623fa98f",
+    "semantic_hash": "d139a040790d718da2f08bef623fa98f"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/dto/JwtResponse.java": {
+    "mtime": 1796343384.3643992,
+    "seen": 1796343639.3031306,
+    "ast_hash": "ad613fab9f643f6163dfc8bb3c4176de",
+    "semantic_hash": "ad613fab9f643f6163dfc8bb3c4176de"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/dto/PerfilDto.java": {
+    "mtime": 1796343384.366402,
+    "seen": 1796343639.3035848,
+    "ast_hash": "886ec7cf262eed65287fbfd7ad50d421",
+    "semantic_hash": "886ec7cf262eed65287fbfd7ad50d421"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/dto/UsuarioDto.java": {
+    "mtime": 1796343384.3684032,
+    "seen": 1796343639.3041122,
+    "ast_hash": "474c0edae8899c3a10536dfd35a2656b",
+    "semantic_hash": "474c0edae8899c3a10536dfd35a2656b"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/error/AuthErrors.java": {
+    "mtime": 1796343384.3714025,
+    "seen": 1796343639.3048575,
+    "ast_hash": "0248ca92b141a2e648f644f35b96da38",
+    "semantic_hash": "0248ca92b141a2e648f644f35b96da38"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/error/AuthSucces.java": {
+    "mtime": 1796343384.3734057,
+    "seen": 1796343639.3060417,
+    "ast_hash": "5a353b7978fb28f0ad085d613357c24f",
+    "semantic_hash": "5a353b7978fb28f0ad085d613357c24f"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/mapper/PerfilMapper.java": {
+    "mtime": 1796343384.3770778,
+    "seen": 1796343639.3066034,
+    "ast_hash": "0e298ef8c1f9335986f0ac656e0c3974",
+    "semantic_hash": "0e298ef8c1f9335986f0ac656e0c3974"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/mapper/UsuarioMapper.java": {
+    "mtime": 1796343384.3780513,
+    "seen": 1796343639.307075,
+    "ast_hash": "de1f3e4b70a7936f14d8f6b3bf8f8d0f",
+    "semantic_hash": "de1f3e4b70a7936f14d8f6b3bf8f8d0f"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/query/GetAllUsuariosQuery.java": {
+    "mtime": 1796343384.3820488,
+    "seen": 1796343639.307533,
+    "ast_hash": "9a88744417a28033b1fd2e8951c29140",
+    "semantic_hash": "9a88744417a28033b1fd2e8951c29140"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/query/GetRedQuery.java": {
+    "mtime": 1796343384.38405,
+    "seen": 1796343639.308005,
+    "ast_hash": "5a73adc40df9b416fb5bda4cfc95d877",
+    "semantic_hash": "5a73adc40df9b416fb5bda4cfc95d877"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/query/GetReferidodByProfundidadQuery.java": {
+    "mtime": 1796343384.3860493,
+    "seen": 1796343639.3084524,
+    "ast_hash": "a30e1f7f146fe6530d46db189590add3",
+    "semantic_hash": "a30e1f7f146fe6530d46db189590add3"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/shared/dto/FiltroDto.java": {
+    "mtime": 1796343384.3900604,
+    "seen": 1796343639.308925,
+    "ast_hash": "b5d15125d11c11c27acd76c8b2366e38",
+    "semantic_hash": "b5d15125d11c11c27acd76c8b2366e38"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/usecase/CambiarPasswordUseCase.java": {
+    "mtime": 1796343384.3930705,
+    "seen": 1796343639.3093865,
+    "ast_hash": "2e09c80e264e370faaab2db12c116b7a",
+    "semantic_hash": "2e09c80e264e370faaab2db12c116b7a"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/usecase/EditarPerfilUseCase.java": {
+    "mtime": 1796343384.3950586,
+    "seen": 1796343639.309852,
+    "ast_hash": "d82afb561ed02af0400eb5538c08e9e3",
+    "semantic_hash": "d82afb561ed02af0400eb5538c08e9e3"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/usecase/LoginUseCase.java": {
+    "mtime": 1796343384.3970535,
+    "seen": 1796343639.3103087,
+    "ast_hash": "955dc4d0b57d9fed1794349be9607aac",
+    "semantic_hash": "955dc4d0b57d9fed1794349be9607aac"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/usecase/RegistarReferidoUseCase.java": {
+    "mtime": 1796343384.3990507,
+    "seen": 1796343639.3107677,
+    "ast_hash": "84c50a166c3921a3d9240e2d746685f1",
+    "semantic_hash": "84c50a166c3921a3d9240e2d746685f1"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/usecase/RegisterUseCase.java": {
+    "mtime": 1796343384.4010563,
+    "seen": 1796343639.3112102,
+    "ast_hash": "74ec7730f546b35c7ef20748e20acd3b",
+    "semantic_hash": "74ec7730f546b35c7ef20748e20acd3b"
+  },
+  "backend/src/main/java/com/kayro/aplication/identidad/usecase/UpdateImgPerfilUseCase.java": {
+    "mtime": 1796343384.402053,
+    "seen": 1796343639.3116567,
+    "ast_hash": "387aec31ef2bbff1040bdeddda6ca620",
+    "semantic_hash": "387aec31ef2bbff1040bdeddda6ca620"
+  },
+  "backend/src/main/java/com/kayro/config/SecurityConfig.java": {
+    "mtime": 1796343384.4050548,
+    "seen": 1796343639.3121154,
+    "ast_hash": "30c8857af416e76580dbbc6387a8221d",
+    "semantic_hash": "30c8857af416e76580dbbc6387a8221d"
+  },
+  "backend/src/main/java/com/kayro/config/WebSocketConfig.java": {
+    "mtime": 1796343384.407051,
+    "seen": 1796343639.3126552,
+    "ast_hash": "ff95203252e1054ae174964ad3e5b27e",
+    "semantic_hash": "ff95203252e1054ae174964ad3e5b27e"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/auth/AuthService.java": {
+    "mtime": 1796343384.4120517,
+    "seen": 1796343639.313235,
+    "ast_hash": "ddf5ec0c6748fcc0700295a1436bf77b",
+    "semantic_hash": "ddf5ec0c6748fcc0700295a1436bf77b"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/perfil/Perfil.java": {
+    "mtime": 1796343384.4140532,
+    "seen": 1796343639.314086,
+    "ast_hash": "499e653a4c182a3684bcffa92ce599a4",
+    "semantic_hash": "499e653a4c182a3684bcffa92ce599a4"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/perfil/PerfilRepository.java": {
+    "mtime": 1796343384.4170556,
+    "seen": 1796343639.3146482,
+    "ast_hash": "ccc4cfe4822d3586c0ec0c356bd90490",
+    "semantic_hash": "ccc4cfe4822d3586c0ec0c356bd90490"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/perfil/PerfilService.java": {
+    "mtime": 1796343384.4190564,
+    "seen": 1796343639.3154073,
+    "ast_hash": "17e76a568da83db688440ae8d30bb6ea",
+    "semantic_hash": "17e76a568da83db688440ae8d30bb6ea"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/red/RedRepository.java": {
+    "mtime": 1796343384.4210567,
+    "seen": 1796343639.3158872,
+    "ast_hash": "b26c76eb682adf59ebc2a12bf2ddc30a",
+    "semantic_hash": "b26c76eb682adf59ebc2a12bf2ddc30a"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/red/RedService.java": {
+    "mtime": 1796343384.4230547,
+    "seen": 1796343639.3163311,
+    "ast_hash": "f0cd35713dec01f20eca66f31b299d4c",
+    "semantic_hash": "f0cd35713dec01f20eca66f31b299d4c"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/red/RelacionRed.java": {
+    "mtime": 1796343384.4250576,
+    "seen": 1796343639.3167627,
+    "ast_hash": "814049bc884e1bfa82e457c41aa9afa9",
+    "semantic_hash": "814049bc884e1bfa82e457c41aa9afa9"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/red/RelacionRedId.java": {
+    "mtime": 1796343384.4270554,
+    "seen": 1796343639.3172016,
+    "ast_hash": "75a17c0cef769bb1205c130efd19b868",
+    "semantic_hash": "75a17c0cef769bb1205c130efd19b868"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/usuario/Usuario.java": {
+    "mtime": 1796343384.4300606,
+    "seen": 1796343639.3176272,
+    "ast_hash": "24b43d620094df0bf42032fdf832cca5",
+    "semantic_hash": "24b43d620094df0bf42032fdf832cca5"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/usuario/UsuarioRepository.java": {
+    "mtime": 1796343384.432058,
+    "seen": 1796343639.3180642,
+    "ast_hash": "77f4221801fd31a074fbb37cce8ba46d",
+    "semantic_hash": "77f4221801fd31a074fbb37cce8ba46d"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/usuario/UsuarioService.java": {
+    "mtime": 1796343384.4350557,
+    "seen": 1796343639.3185108,
+    "ast_hash": "9d906d5b62ce6eeee360b4f83b339b7f",
+    "semantic_hash": "9d906d5b62ce6eeee360b4f83b339b7f"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/usuario/enums/Rol.java": {
+    "mtime": 1796343384.437058,
+    "seen": 1796343639.3189387,
+    "ast_hash": "efff65be4af4b5226f79f538daf342b5",
+    "semantic_hash": "efff65be4af4b5226f79f538daf342b5"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/usuario/enums/TipoRango.java": {
+    "mtime": 1796343384.4390583,
+    "seen": 1796343639.3193774,
+    "ast_hash": "4f1846368e2ee6c3e5017b2a129461cb",
+    "semantic_hash": "4f1846368e2ee6c3e5017b2a129461cb"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/usuario/error/UsuarioErrors.java": {
+    "mtime": 1796343384.4420621,
+    "seen": 1796343639.3198102,
+    "ast_hash": "af7f101de5ab3f585627b026ea790228",
+    "semantic_hash": "af7f101de5ab3f585627b026ea790228"
+  },
+  "backend/src/main/java/com/kayro/domain/identidad/usuario/specs/UsuarioSpecification.java": {
+    "mtime": 1796343384.4450521,
+    "seen": 1796343639.320273,
+    "ast_hash": "e79a4fda39488b5809a648738d43fe7f",
+    "semantic_hash": "e79a4fda39488b5809a648738d43fe7f"
+  },
+  "backend/src/main/java/com/kayro/helpers/ApiResponseWrapper.java": {
+    "mtime": 1796343384.4480574,
+    "seen": 1796343639.3207986,
+    "ast_hash": "fd6ec338cbae7c2d8779b29b95736bc3",
+    "semantic_hash": "fd6ec338cbae7c2d8779b29b95736bc3"
+  },
+  "backend/src/main/java/com/kayro/helpers/FileStorageService.java": {
+    "mtime": 1796343384.4510605,
+    "seen": 1796343639.3213484,
+    "ast_hash": "daec5a6a84f8b97557f2fc36836cd341",
+    "semantic_hash": "daec5a6a84f8b97557f2fc36836cd341"
+  },
+  "backend/src/main/java/com/kayro/helpers/JwtHelper.java": {
+    "mtime": 1796343384.4530568,
+    "seen": 1796343639.3221188,
+    "ast_hash": "a8fde75ca1f9de0fd2a6b1fb4f027d6c",
+    "semantic_hash": "a8fde75ca1f9de0fd2a6b1fb4f027d6c"
+  },
+  "backend/src/main/java/com/kayro/middleware/AppError.java": {
+    "mtime": 1796343384.4550571,
+    "seen": 1796343639.3227417,
+    "ast_hash": "6454911ee8794bf8c5f7ba64e319ff12",
+    "semantic_hash": "6454911ee8794bf8c5f7ba64e319ff12"
+  },
+  "backend/src/main/java/com/kayro/middleware/AppException.java": {
+    "mtime": 1796343384.4570572,
+    "seen": 1796343639.3232484,
+    "ast_hash": "74bab1b6aa39897bc10b0e81b6a21f27",
+    "semantic_hash": "74bab1b6aa39897bc10b0e81b6a21f27"
+  },
+  "backend/src/main/java/com/kayro/middleware/GenericErrors.java": {
+    "mtime": 1796343384.459058,
+    "seen": 1796343639.3236887,
+    "ast_hash": "89ac529d51a8fd426be18eec9e7dd034",
+    "semantic_hash": "89ac529d51a8fd426be18eec9e7dd034"
+  },
+  "backend/src/main/java/com/kayro/middleware/GlobalExceptionHandler.java": {
+    "mtime": 1796343384.4610531,
+    "seen": 1796343639.324111,
+    "ast_hash": "6729d661108c68bede0ef02400d2881e",
+    "semantic_hash": "6729d661108c68bede0ef02400d2881e"
+  },
+  "backend/src/main/java/com/kayro/security/JwtAuthenticationFilter.java": {
+    "mtime": 1796343384.465056,
+    "seen": 1796343639.324546,
+    "ast_hash": "bf96f60c277d3c8e5b20e58137155e85",
+    "semantic_hash": "bf96f60c277d3c8e5b20e58137155e85"
+  },
+  "backend/src/test/java/com/kayro/KayroApplicationTests.java": {
+    "mtime": 1796343384.4770594,
+    "seen": 1796343639.3249743,
+    "ast_hash": "c22689c97dcdb3e6c3bcf92263f721c5",
+    "semantic_hash": "c22689c97dcdb3e6c3bcf92263f721c5"
+  },
+  "docker-compose.yml": {
+    "mtime": 1796343384.4780593,
+    "seen": 1796343639.3254142,
+    "ast_hash": "d0a82ffa4b20319443c004e610ac45ca",
+    "semantic_hash": "d0a82ffa4b20319443c004e610ac45ca"
+  },
+  "frontend/eslint.config.js": {
+    "mtime": 1796343384.4860563,
+    "seen": 1796343639.3258083,
+    "ast_hash": "75a0286de267d5393020e4439ed72f6a",
+    "semantic_hash": "75a0286de267d5393020e4439ed72f6a"
+  },
+  "frontend/package.json": {
+    "mtime": 1796343384.4970574,
+    "seen": 1796343639.3262122,
+    "ast_hash": "5c7c1f415dbc792efcd0dd444f41cda6",
+    "semantic_hash": "5c7c1f415dbc792efcd0dd444f41cda6"
+  },
+  "frontend/src/App.css": {
+    "mtime": 1796343384.5060737,
+    "seen": 1796343639.326607,
+    "ast_hash": "e674e6274e1180df1938218a2f397432",
+    "semantic_hash": "e674e6274e1180df1938218a2f397432",
+    "ast_empty": true
+  },
+  "frontend/src/App.tsx": {
+    "mtime": 1796343384.5090592,
+    "seen": 1796343639.326613,
+    "ast_hash": "0b5a3e9609ceb52c60be60b142199992",
+    "semantic_hash": "0b5a3e9609ceb52c60be60b142199992"
+  },
+  "frontend/src/app/api/apiBase.ts": {
+    "mtime": 1796343384.5130622,
+    "seen": 1796343639.3270123,
+    "ast_hash": "61e4f7807d985f01832db8fa7af1f54e",
+    "semantic_hash": "61e4f7807d985f01832db8fa7af1f54e"
+  },
+  "frontend/src/app/api/apiTypes.ts": {
+    "mtime": 1796343384.5140607,
+    "seen": 1796343639.3274288,
+    "ast_hash": "d07735a3ef9e1643b7c63f7940a1e7f5",
+    "semantic_hash": "d07735a3ef9e1643b7c63f7940a1e7f5"
+  },
+  "frontend/src/components/ApiErrorToast.tsx": {
+    "mtime": 1796343384.5380645,
+    "seen": 1796343639.327823,
+    "ast_hash": "ff47ee8d29bc332eb7105c9a8869079c",
+    "semantic_hash": "ff47ee8d29bc332eb7105c9a8869079c"
+  },
+  "frontend/src/components/nav/footer.tsx": {
+    "mtime": 1796343384.5410647,
+    "seen": 1796343639.3282428,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "frontend/src/components/nav/header.tsx": {
+    "mtime": 1796343384.5430655,
+    "seen": 1796343639.3286514,
+    "ast_hash": "1346a7acda5cb0d5ed7275c3f57c8cd8",
+    "semantic_hash": "1346a7acda5cb0d5ed7275c3f57c8cd8"
+  },
+  "frontend/src/components/nav/sidebarAdmin.tsx": {
+    "mtime": 1796343384.5450642,
+    "seen": 1796343639.329139,
+    "ast_hash": "c6d214d8a174d73540a089c4f291c838",
+    "semantic_hash": "c6d214d8a174d73540a089c4f291c838"
+  },
+  "frontend/src/components/nav/sidebarUsuario.tsx": {
+    "mtime": 1796343384.547062,
+    "seen": 1796343639.329642,
+    "ast_hash": "037445e17241294ddd04c51b920ab737",
+    "semantic_hash": "037445e17241294ddd04c51b920ab737"
+  },
+  "frontend/src/features/admin/presentation/screens/ConfimacionCompra.tsx": {
+    "mtime": 1796343384.553064,
+    "seen": 1796343639.3311539,
+    "ast_hash": "2e637d83ea33aecb165d3f3d9ca0e39c",
+    "semantic_hash": "2e637d83ea33aecb165d3f3d9ca0e39c"
+  },
+  "frontend/src/features/admin/presentation/screens/UsuariosScreen.tsx": {
+    "mtime": 1796343384.555065,
+    "seen": 1796343639.3319488,
+    "ast_hash": "0e552c67b65094e3ea20d609a103c3ef",
+    "semantic_hash": "0e552c67b65094e3ea20d609a103c3ef"
+  },
+  "frontend/src/features/financiera/paquetes/presentation/screens/Licencias.tsx": {
+    "mtime": 1796343384.562061,
+    "seen": 1796343639.3324087,
+    "ast_hash": "c892ff425f24b4bb3a044594cbcc26f6",
+    "semantic_hash": "c892ff425f24b4bb3a044594cbcc26f6"
+  },
+  "frontend/src/features/home/presentation/screens/home.tsx": {
+    "mtime": 1796343384.567071,
+    "seen": 1796343639.332872,
+    "ast_hash": "ed713fea89a7570f67c824cdeab46cca",
+    "semantic_hash": "ed713fea89a7570f67c824cdeab46cca"
+  },
+  "frontend/src/features/identidad/auth/application/usecase/login.ts": {
+    "mtime": 1796343384.5730658,
+    "seen": 1796343639.3333266,
+    "ast_hash": "c5b9fa8d2eaf2e080758086e25af85d5",
+    "semantic_hash": "c5b9fa8d2eaf2e080758086e25af85d5"
+  },
+  "frontend/src/features/identidad/auth/application/usecase/register.ts": {
+    "mtime": 1796343384.575065,
+    "seen": 1796343639.3337903,
+    "ast_hash": "12d4adc52a1cbd668f5406b0ac089c41",
+    "semantic_hash": "12d4adc52a1cbd668f5406b0ac089c41"
+  },
+  "frontend/src/features/identidad/auth/domain/auth.dto.ts": {
+    "mtime": 1796343384.5780668,
+    "seen": 1796343639.3342214,
+    "ast_hash": "65bf2c8cce0eff68615fd1017a24e894",
+    "semantic_hash": "65bf2c8cce0eff68615fd1017a24e894"
+  },
+  "frontend/src/features/identidad/auth/infrastructure/authApi.ts": {
+    "mtime": 1796343384.580063,
+    "seen": 1796343639.334654,
+    "ast_hash": "2431b5e6e6552ff17bdb82bd6aab0138",
+    "semantic_hash": "2431b5e6e6552ff17bdb82bd6aab0138"
+  },
+  "frontend/src/features/identidad/auth/infrastructure/authTokenStorage.ts": {
+    "mtime": 1796343384.5820665,
+    "seen": 1796343639.33514,
+    "ast_hash": "f3aa0c19fa837821dc265ade633256e9",
+    "semantic_hash": "f3aa0c19fa837821dc265ade633256e9"
+  },
+  "frontend/src/features/identidad/auth/infrastructure/jwtRole.ts": {
+    "mtime": 1796343384.5840697,
+    "seen": 1796343639.3355684,
+    "ast_hash": "f4e6a2a4a1470879311e870ec56be9a9",
+    "semantic_hash": "f4e6a2a4a1470879311e870ec56be9a9"
+  },
+  "frontend/src/features/identidad/auth/presentation/components/AuthLayout.tsx": {
+    "mtime": 1796343384.588068,
+    "seen": 1796343639.336004,
+    "ast_hash": "6f13be374f001d86d474e8251cb1889f",
+    "semantic_hash": "6f13be374f001d86d474e8251cb1889f"
+  },
+  "frontend/src/features/identidad/auth/presentation/forms/AuthField.tsx": {
+    "mtime": 1796343384.5910714,
+    "seen": 1796343639.336442,
+    "ast_hash": "86b39903593037aef30c22a05bae896b",
+    "semantic_hash": "86b39903593037aef30c22a05bae896b"
+  },
+  "frontend/src/features/identidad/auth/presentation/hooks/useAuth.ts": {
+    "mtime": 1796343384.594068,
+    "seen": 1796343639.3368905,
+    "ast_hash": "ae389f1a598e9ba63a074ebf4613112d",
+    "semantic_hash": "ae389f1a598e9ba63a074ebf4613112d"
+  },
+  "frontend/src/features/identidad/auth/presentation/screens/AuthScreen.tsx": {
+    "mtime": 1796343384.5970676,
+    "seen": 1796343639.3375728,
+    "ast_hash": "64bab5e2ea5ef549a107b48d5775e38a",
+    "semantic_hash": "64bab5e2ea5ef549a107b48d5775e38a"
+  },
+  "frontend/src/features/identidad/auth/presentation/screens/ForgotPasswordScreen.tsx": {
+    "mtime": 1796343384.598069,
+    "seen": 1796343639.3387575,
+    "ast_hash": "9f38be3c5faa419c3515df5339178e20",
+    "semantic_hash": "9f38be3c5faa419c3515df5339178e20"
+  },
+  "frontend/src/features/identidad/auth/presentation/screens/LoginScreen.tsx": {
+    "mtime": 1796343384.6010687,
+    "seen": 1796343639.3394766,
+    "ast_hash": "1dffd04f54779105b6759cfaabeafd19",
+    "semantic_hash": "1dffd04f54779105b6759cfaabeafd19"
+  },
+  "frontend/src/features/identidad/auth/presentation/screens/RegisterScreen.tsx": {
+    "mtime": 1796343384.6020677,
+    "seen": 1796343639.3399606,
+    "ast_hash": "de9b842362bd15b66571731432d4c126",
+    "semantic_hash": "de9b842362bd15b66571731432d4c126"
+  },
+  "frontend/src/features/identidad/auth/store/auth.slice.ts": {
+    "mtime": 1796343384.6050696,
+    "seen": 1796343639.3404324,
+    "ast_hash": "1ca66f7b2ee07bd894cded92337fd596",
+    "semantic_hash": "1ca66f7b2ee07bd894cded92337fd596"
+  },
+  "frontend/src/features/identidad/perfil/application/query/obtenerPerfil.ts": {
+    "mtime": 1796343384.609071,
+    "seen": 1796343639.3408759,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "frontend/src/features/identidad/perfil/application/usecase/actualizarPerfil.ts": {
+    "mtime": 1796343384.612069,
+    "seen": 1796343639.3413224,
+    "ast_hash": "3e7822a7ce2c126ba4b6daa9da0c66af",
+    "semantic_hash": "3e7822a7ce2c126ba4b6daa9da0c66af"
+  },
+  "frontend/src/features/identidad/perfil/domain/perfil.dto.ts": {
+    "mtime": 1796343384.6140685,
+    "seen": 1796343639.341775,
+    "ast_hash": "ae79cfc68fa84926a4e795b00b862f6e",
+    "semantic_hash": "ae79cfc68fa84926a4e795b00b862f6e"
+  },
+  "frontend/src/features/identidad/perfil/domain/perfil.types.ts": {
+    "mtime": 1796343384.6160684,
+    "seen": 1796343639.342211,
+    "ast_hash": "1a189596b5712f812172a6b5bcb7d988",
+    "semantic_hash": "1a189596b5712f812172a6b5bcb7d988"
+  },
+  "frontend/src/features/identidad/perfil/infrastructure/perfil.mapper.ts": {
+    "mtime": 1796343384.619069,
+    "seen": 1796343639.3426504,
+    "ast_hash": "f0d800ce042c0fd25be2947a09e25bb8",
+    "semantic_hash": "f0d800ce042c0fd25be2947a09e25bb8"
+  },
+  "frontend/src/features/identidad/perfil/infrastructure/perfilApi.ts": {
+    "mtime": 1796343384.6210694,
+    "seen": 1796343639.3430974,
+    "ast_hash": "5eba1c28e26a4abeeb7b9ddcc292daf1",
+    "semantic_hash": "5eba1c28e26a4abeeb7b9ddcc292daf1"
+  },
+  "frontend/src/features/identidad/perfil/presentation/components/KycVerificationCard.tsx": {
+    "mtime": 1796343384.626076,
+    "seen": 1796343639.3435225,
+    "ast_hash": "3f19e98cd1f277a8c1e4714fa8d2d231",
+    "semantic_hash": "3f19e98cd1f277a8c1e4714fa8d2d231"
+  },
+  "frontend/src/features/identidad/perfil/presentation/forms/PerfilForm.tsx": {
+    "mtime": 1796343384.6280694,
+    "seen": 1796343639.3439736,
+    "ast_hash": "089ffc605d0e453bdc41f1e6494d6a64",
+    "semantic_hash": "089ffc605d0e453bdc41f1e6494d6a64"
+  },
+  "frontend/src/features/identidad/perfil/presentation/hooks/usePerfil.ts": {
+    "mtime": 1796343384.6310704,
+    "seen": 1796343639.3444092,
+    "ast_hash": "97abba1fec2396f0928893264166c9bb",
+    "semantic_hash": "97abba1fec2396f0928893264166c9bb"
+  },
+  "frontend/src/features/identidad/perfil/presentation/screens/PerfilScreen.tsx": {
+    "mtime": 1796343384.6340706,
+    "seen": 1796343639.345081,
+    "ast_hash": "015cd3b99862fcc93bc2237ff3f61bc0",
+    "semantic_hash": "015cd3b99862fcc93bc2237ff3f61bc0"
+  },
+  "frontend/src/features/identidad/perfil/store/perfil.slice.ts": {
+    "mtime": 1796343384.63807,
+    "seen": 1796343639.3461642,
+    "ast_hash": "30256c697b004e511ff89ed5f7ac6e8a",
+    "semantic_hash": "30256c697b004e511ff89ed5f7ac6e8a"
+  },
+  "frontend/src/features/identidad/red/application/query/obtenerRed.ts": {
+    "mtime": 1796343384.6430707,
+    "seen": 1796343639.3472517,
+    "ast_hash": "72b9fd864c0b7149c1e69fcffb73bb41",
+    "semantic_hash": "72b9fd864c0b7149c1e69fcffb73bb41"
+  },
+  "frontend/src/features/identidad/red/domain/red.dto.ts": {
+    "mtime": 1796343384.6460764,
+    "seen": 1796343639.34792,
+    "ast_hash": "deaef805fe49d9a4e32f2a1b8dca5668",
+    "semantic_hash": "deaef805fe49d9a4e32f2a1b8dca5668"
+  },
+  "frontend/src/features/identidad/red/domain/red.types.ts": {
+    "mtime": 1796343384.6470728,
+    "seen": 1796343639.3483782,
+    "ast_hash": "e31b62b54451c4827dec53af19ed8210",
+    "semantic_hash": "e31b62b54451c4827dec53af19ed8210"
+  },
+  "frontend/src/features/identidad/red/infrastructure/red.mapper.ts": {
+    "mtime": 1796343384.6500728,
+    "seen": 1796343639.34881,
+    "ast_hash": "5e5bdb74c16b417c8bc940db4dea50b7",
+    "semantic_hash": "5e5bdb74c16b417c8bc940db4dea50b7"
+  },
+  "frontend/src/features/identidad/red/infrastructure/redApi.ts": {
+    "mtime": 1796343384.6520677,
+    "seen": 1796343639.349234,
+    "ast_hash": "4bd969ee96d10b53dab47f37085567b1",
+    "semantic_hash": "4bd969ee96d10b53dab47f37085567b1"
+  },
+  "frontend/src/features/identidad/red/presentation/hooks/useRed.ts": {
+    "mtime": 1796343384.6550698,
+    "seen": 1796343639.3496523,
+    "ast_hash": "9d6d322e4ffab1114b3ff8099152d2e8",
+    "semantic_hash": "9d6d322e4ffab1114b3ff8099152d2e8"
+  },
+  "frontend/src/features/identidad/red/presentation/screens/RedScreen.tsx": {
+    "mtime": 1796343384.6590738,
+    "seen": 1796343639.35008,
+    "ast_hash": "a774ba731cf82db0ec19282845d129c6",
+    "semantic_hash": "a774ba731cf82db0ec19282845d129c6"
+  },
+  "frontend/src/features/identidad/red/store/red.slice.ts": {
+    "mtime": 1796343384.6610737,
+    "seen": 1796343639.350501,
+    "ast_hash": "9f5b439303f15909e188e9154f35338e",
+    "semantic_hash": "9f5b439303f15909e188e9154f35338e"
+  },
+  "frontend/src/features/identidad/usuario/application/query/obtenerRed.ts": {
+    "mtime": 1796343384.6650708,
+    "seen": 1796343639.3509154,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "frontend/src/features/identidad/usuario/application/query/obtenerUsuarios.ts": {
+    "mtime": 1796343384.6680703,
+    "seen": 1796343639.3513439,
+    "ast_hash": "7daf1e0d271eb3a6857d473adfd7b7a5",
+    "semantic_hash": "7daf1e0d271eb3a6857d473adfd7b7a5"
+  },
+  "frontend/src/features/identidad/usuario/domain/usuario.dto.ts": {
+    "mtime": 1796343384.6700754,
+    "seen": 1796343639.3517716,
+    "ast_hash": "faad1ebadd2736d0bbb58badb6a88617",
+    "semantic_hash": "faad1ebadd2736d0bbb58badb6a88617"
+  },
+  "frontend/src/features/identidad/usuario/domain/usuario.types.ts": {
+    "mtime": 1796343384.6710746,
+    "seen": 1796343639.3521898,
+    "ast_hash": "740a619106180b24539cea70545bd281",
+    "semantic_hash": "740a619106180b24539cea70545bd281"
+  },
+  "frontend/src/features/identidad/usuario/infrastructure/usuario.mapper.ts": {
+    "mtime": 1796343384.674075,
+    "seen": 1796343639.3525994,
+    "ast_hash": "45e4ae6fd448bac630a39e79bab61f57",
+    "semantic_hash": "45e4ae6fd448bac630a39e79bab61f57"
+  },
+  "frontend/src/features/identidad/usuario/infrastructure/usuarioApi.ts": {
+    "mtime": 1796343384.6760726,
+    "seen": 1796343639.3530388,
+    "ast_hash": "58e0859c391af059cb9f49566cdcf0fe",
+    "semantic_hash": "58e0859c391af059cb9f49566cdcf0fe"
+  },
+  "frontend/src/features/identidad/usuario/presentation/hooks/useRed.ts": {
+    "mtime": 1796343384.6790757,
+    "seen": 1796343639.3534503,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "frontend/src/features/identidad/usuario/presentation/hooks/useUsuarios.ts": {
+    "mtime": 1796343384.681074,
+    "seen": 1796343639.3540423,
+    "ast_hash": "03f68f5f19b18b3b9801266307be58d0",
+    "semantic_hash": "03f68f5f19b18b3b9801266307be58d0"
+  },
+  "frontend/src/features/identidad/usuario/presentation/screens/RedScreen.tsx": {
+    "mtime": 1796343384.6840723,
+    "seen": 1796343639.3550363,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "frontend/src/features/identidad/usuario/store/usuario.slice.ts": {
+    "mtime": 1796343384.687072,
+    "seen": 1796343639.3558033,
+    "ast_hash": "f32b844329cba24c321abe29d47dbae7",
+    "semantic_hash": "f32b844329cba24c321abe29d47dbae7"
+  },
+  "frontend/src/index.css": {
+    "mtime": 1796343384.6910753,
+    "seen": 1796343639.3563762,
+    "ast_hash": "69aa2d5606c5e8b1c4d0fac461e8b195",
+    "semantic_hash": "69aa2d5606c5e8b1c4d0fac461e8b195",
+    "ast_empty": true
+  },
+  "frontend/src/layout/layoutAdmin.tsx": {
+    "mtime": 1796343384.694074,
+    "seen": 1796343639.356383,
+    "ast_hash": "4e1d56f65840019b95be5620ed48a7d9",
+    "semantic_hash": "4e1d56f65840019b95be5620ed48a7d9"
+  },
+  "frontend/src/layout/layoutUsuario.tsx": {
+    "mtime": 1796343384.6960764,
+    "seen": 1796343639.3567963,
+    "ast_hash": "e9c5f7511bfbb35c7388e6dd198c2c19",
+    "semantic_hash": "e9c5f7511bfbb35c7388e6dd198c2c19"
+  },
+  "frontend/src/main.tsx": {
+    "mtime": 1796343384.6970768,
+    "seen": 1796343639.3571956,
+    "ast_hash": "af67de2096e76533c5ce9da72cd405f7",
+    "semantic_hash": "af67de2096e76533c5ce9da72cd405f7"
+  },
+  "frontend/src/pages/auth/ladingPage.tsx": {
+    "mtime": 1796343384.7020762,
+    "seen": 1796343639.3575904,
+    "ast_hash": "2e39d1725d20a80262c00d104ca5a67e",
+    "semantic_hash": "2e39d1725d20a80262c00d104ca5a67e"
+  },
+  "frontend/src/routes.ts": {
+    "mtime": 1796343384.703077,
+    "seen": 1796343639.3580003,
+    "ast_hash": "fafc3fbd33f096ecfec271f236cfcf93",
+    "semantic_hash": "fafc3fbd33f096ecfec271f236cfcf93"
+  },
+  "frontend/src/store/index.ts": {
+    "mtime": 1796343384.705077,
+    "seen": 1796343639.3583834,
+    "ast_hash": "50bcb8d815427eeb4f0cfb956ebe8e3d",
+    "semantic_hash": "50bcb8d815427eeb4f0cfb956ebe8e3d"
+  },
+  "frontend/tsconfig.json": {
+    "mtime": 1796343384.7090776,
+    "seen": 1796343639.3591661,
+    "ast_hash": "852c3a5df14a4b43ac28e9554ebedf4a",
+    "semantic_hash": "852c3a5df14a4b43ac28e9554ebedf4a"
+  },
+  "frontend/tsconfig.node.json": {
+    "mtime": 1796343384.7110753,
+    "seen": 1796343639.3595474,
+    "ast_hash": "74cde0261ad0a13045ca0a05ab1542ae",
+    "semantic_hash": "74cde0261ad0a13045ca0a05ab1542ae"
+  },
+  "frontend/vite.config.ts": {
+    "mtime": 1796343384.713076,
+    "seen": 1796343639.3601782,
+    "ast_hash": "246b2ea28bddffe89ba1a82aa3b86a88",
+    "semantic_hash": "246b2ea28bddffe89ba1a82aa3b86a88"
+  },
+  "ARCHITECTURE.md": {
+    "mtime": 1796344553.4232044,
+    "seen": 1796344563.3312845,
+    "ast_hash": "7e023c908ba74bd9c8736bf5f5192782",
+    "semantic_hash": ""
+  },
+  "frontend/README.md": {
+    "mtime": 1796343384.4820566,
+    "seen": 1796344094.7881784,
+    "ast_hash": "c0782d2758e58212132a88982ab9e0a3",
+    "semantic_hash": "c0782d2758e58212132a88982ab9e0a3"
+  },
+  "frontend/index.html": {
+    "mtime": 1796343384.4880638,
+    "seen": 1796344094.788182,
+    "ast_hash": "549fb1058c3bf606c6b201515e455d5d",
+    "semantic_hash": "549fb1058c3bf606c6b201515e455d5d"
+  },
+  "frontend/public/favicon.svg": {
+    "mtime": 1796343384.5010629,
+    "seen": 1796344094.7881854,
+    "ast_hash": "7e840862161341271697daa99a40d76b",
+    "semantic_hash": "7e840862161341271697daa99a40d76b"
+  },
+  "frontend/src/assets/KAYRO_transparente.webp": {
+    "mtime": 1796343384.5290625,
+    "seen": 1796344094.7881882,
+    "ast_hash": "a13e8496b760d7da9c55bc67e4d08550",
+    "semantic_hash": "a13e8496b760d7da9c55bc67e4d08550"
+  },
+  "frontend/src/assets/hero.png": {
+    "mtime": 1796343384.5320604,
+    "seen": 1796344094.7881906,
+    "ast_hash": "aead493361b27e7510691c5d7072dfc1",
+    "semantic_hash": "aead493361b27e7510691c5d7072dfc1"
+  },
+  "frontend/src/assets/react.svg": {
+    "mtime": 1796343384.5340598,
+    "seen": 1796344094.7881932,
+    "ast_hash": "f0402b67b6ce880f65666bb49e841696",
+    "semantic_hash": "f0402b67b6ce880f65666bb49e841696"
+  },
+  "frontend/src/assets/vite.svg": {
+    "mtime": 1796343384.5360591,
+    "seen": 1796344094.788196,
+    "ast_hash": "6d5180a782d64c8cf51ba01c2a2184d8",
+    "semantic_hash": "6d5180a782d64c8cf51ba01c2a2184d8"
+  },
+  "frontend/public/icons.svg": {
+    "mtime": 1796343384.5030615,
+    "seen": 1796344563.3313026,
+    "ast_hash": "21c7473c592c67dc87223d49892c8f0a",
+    "semantic_hash": ""
+  },
+  "frontend/package-lock.json": {
+    "mtime": 1796343384.4950562,
+    "seen": 1796344563.3313234,
+    "ast_hash": "2a8c41dcb6c46152ca850be3afe1ebd0",
+    "semantic_hash": ""
+  }
+}

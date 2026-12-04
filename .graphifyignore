@@ -1,0 +1,128 @@
+
+# ==========================================
+# DEPENDENCIAS
+# ==========================================
+node_modules/
+vendor/
+.pnpm-store/
+.npm/
+.yarn/
+
+# ==========================================
+# BUILDS Y ARCHIVOS GENERADOS
+# ==========================================
+dist/
+build/
+out/
+target/
+.next/
+.nuxt/
+.expo/
+coverage/
+.cache/
+.parcel-cache/
+.turbo/
+
+# ==========================================
+# CONTROL DE VERSIONES
+# ==========================================
+.git/
+.svn/
+
+# ==========================================
+# ENTORNOS Y SECRETOS
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+*.secret
+
+# ==========================================
+# IDE Y EDITORES
+# ==========================================
+.idea/
+.vscode/
+.cursor/
+*.iml
+*.swp
+*.swo
+
+# ==========================================
+# LOGS Y TEMPORALES
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+tmp/
+temp/
+
+# ==========================================
+# SISTEMA OPERATIVO
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# PYTHON
+# ==========================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# ==========================================
+# BASES DE DATOS Y ARCHIVOS LOCALES
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+data/
+backups/
+*.dump
+*.bak
+
+# ==========================================
+# ARCHIVOS BINARIOS
+# ==========================================
+*.jar
+*.war
+*.class
+*.o
+*.obj
+*.dll
+*.exe
+*.so
+*.bin
+
+# ==========================================
+# ARCHIVOS PESADOS
+# ==========================================
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.mp4
+*.mov
+*.psd
+*.blend
+
+# ==========================================
+# DOCUMENTACIÓN GENERADA
+# ==========================================
+site/
+storybook-static/
+
+
+frontend/tsconfig.app.json

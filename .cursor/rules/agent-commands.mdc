@@ -1,0 +1,15 @@
+---
+description: Enruta tareas a playbooks de docs/agents y AGENTS.md
+alwaysApply: true
+---
+
+# Comandos de agente Kayro
+
+Cuando el usuario pida una tarea de desarrollo o diseño:
+
+1. Consultar `AGENTS.md` y `docs/agents/README.md`
+2. Elegir un comando (`redisenar`, `desarrollo-backend`, `desarrollo-frontend`, `desarrollo-fullstack`, `desarrollo-dtos`, `jpa-persistencia`, `auditoria-seguridad`, `testing`)
+3. Seguir el playbook en `docs/agents/commands/<comando>.md`
+4. Ejecutar preflight y definition-of-done de `docs/agents/protocols/`
+5. Orientarse con `graphify` antes de explorar código; `graphify update .` tras editar código
+6. Stack vigente: React + Spring Boot (no Prisma/Express/`@tana/contracts`)
