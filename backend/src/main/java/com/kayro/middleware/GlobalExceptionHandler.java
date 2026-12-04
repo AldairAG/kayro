@@ -2,6 +2,8 @@ package com.kayro.middleware;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -9,6 +11,27 @@ import com.kayro.helpers.ApiResponseWrapper;
 
 @RestControllerAdvice 
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ApiResponseWrapper<Void>> handleValidationException(
+            MethodArgumentNotValidException ex) {
+        String message = ex.getBindingResult().getFieldErrors().stream()
+                .findFirst()
+                .map(fieldError -> fieldError.getField() + ": " + fieldError.getDefaultMessage())
+                .orElse("La solicitud contiene datos inválidos");
+
+        return ResponseEntity
+                .badRequest()
+                .body(new ApiResponseWrapper<>(false, null, message, "VALIDATION_ERROR"));
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiResponseWrapper<Void>> handleUnreadableRequest(
+            HttpMessageNotReadableException ex) {
+        return ResponseEntity
+                .badRequest()
+                .body(new ApiResponseWrapper<>(false, null, "El cuerpo de la solicitud no es válido", "INVALID_REQUEST"));
+    }
 
     @ExceptionHandler (AppException.class)
     public ResponseEntity<ApiResponseWrapper<Void>> handleAppException(

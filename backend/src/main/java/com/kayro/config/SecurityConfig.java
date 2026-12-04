@@ -65,6 +65,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                     // Endpoints públicos de autenticación
                     .requestMatchers("/api/auth/registro", "/api/auth/login").permitAll()
+                    .requestMatchers("/api/health", "/api/v").permitAll()
                     .requestMatchers("/ws/**").permitAll()
 
                         // Swagger y documentación

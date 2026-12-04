@@ -33,3 +33,29 @@ build/
 ### VS Code ###
 .vscode/
 
+
+# ==========================================
+# GRAPHIFY
+# ==========================================
+
+# Estado local e incremental
+graphify-out/manifest.json
+graphify-out/cost.json
+graphify-out/cache/
+
+# Datos temporales de extracción
+graphify-out/.graphify_root
+graphify-out/.graphify_python
+graphify-out/.graphify_detect.json
+graphify-out/.graphify_incremental.json
+graphify-out/.graphify_chunk_*.json
+graphify-out/.graphify_ast.json
+graphify-out/.graphify_extract.json
+graphify-out/.graphify_semantic.json
+graphify-out/.graphify_cached.json
+graphify-out/.graphify_uncached.txt
+graphify-out/.pkg_labels.json
+graphify-out/.pkg_summary.json
+
+# Respaldos y archivos temporales
+graphify-out/*.sig
