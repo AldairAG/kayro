@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { QRCodeSVG } from 'qrcode.react'
 
 type ParticipationPack = {
   id: string
@@ -283,6 +284,30 @@ function LicenciasScreen() {
               <p className="mt-1 text-sm leading-5 text-[color-mix(in_srgb,var(--text-primary)_60%,var(--background))]">
                 Envía exactamente el monto indicado en USDT a la dirección de wallet configurada.
               </p>
+              <div className="mt-4 flex flex-col items-center rounded-2xl border border-(--border)/40 bg-(--background) p-4 text-center sm:flex-row sm:text-left">
+                <div className="grid h-44 w-44 shrink-0 place-items-center rounded-xl bg-white p-3">
+                  <QRCodeSVG
+                    value={walletAddress || 'PAGO-USDT-GENERICO'}
+                    size={152}
+                    level="M"
+                    fgColor="#1f2937"
+                    bgColor="#ffffff"
+                    marginSize={2}
+                    title="Código QR genérico de pago USDT"
+                  />
+                </div>
+                <div className="mt-4 sm:ml-5 sm:mt-0">
+                  <p className="text-sm font-semibold text-(--text-primary)">Código QR de pago</p>
+                  <p className="mt-1 text-xs leading-5 text-[color-mix(in_srgb,var(--text-primary)_60%,var(--background))]">
+                    QR genérico disponible para la compra. Escanéalo con tu billetera compatible.
+                  </p>
+                  {!walletAddress && (
+                    <p className="mt-2 text-xs font-medium text-(--error)">
+                      Este código es demostrativo hasta configurar la dirección USDT.
+                    </p>
+                  )}
+                </div>
+              </div>
               <div className="mt-4">
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <span className="text-xs font-medium text-[color-mix(in_srgb,var(--text-primary)_68%,var(--background))]">
