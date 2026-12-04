@@ -9,6 +9,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import com.kayro.domain.financiero.paquetes.Paquete;
 import com.kayro.domain.identidad.perfil.Perfil;
 import com.kayro.domain.identidad.usuario.enums.Rol;
 import com.kayro.domain.identidad.usuario.enums.TipoRango;
@@ -91,10 +92,20 @@ public class Usuario implements UserDetails {
     @Builder.Default
     private List<KycFile> kycFiles= new ArrayList<>();
 
+    @OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Paquete paquete;
+
     public void setPerfil(Perfil perfil) {
         this.perfil = perfil;
         if (perfil != null) {
             perfil.setUsuario(this);
+        }
+    }
+
+    public void setPaquete(Paquete paquete) {
+        this.paquete = paquete;
+        if (paquete != null) {
+            paquete.setUsuario(this);
         }
     }
 

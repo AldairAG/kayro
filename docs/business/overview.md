@@ -15,8 +15,9 @@ Aplicación web de **membresía / red**: autenticación, perfiles, red de referi
 | Listado de usuarios (filtros/specs) | Implementado |
 | Refresh token | No (un solo JWT Bearer) |
 | Recuperación de contraseña | UI parcial; flujo completo pendiente |
-| RBAC fino (`@PreAuthorize`) | Pendiente (hoy rol en JWT + rutas admin) |
-| Módulo financiera / pagos end-to-end | UI parcial; backend pendiente |
+| RBAC fino (`@PreAuthorize`) | Parcial (gestión de solicitudes de compra restringida a administradores) |
+| Solicitudes de compra de paquetes | Backend: crear, consultar, aprobar/rechazar y activar paquete |
+| Pagos end-to-end | Pendiente |
 
 ## Módulos previstos
 

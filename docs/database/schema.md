@@ -18,6 +18,11 @@ Usuario ↔ Usuario vía RelacionRed (closure: ancestro, descendiente, profundid
 | `Usuario` | `usuarios` — `username`, `email` (índices), password BCrypt, `rol`, `rango`, `visible`, `fechaRegistro`; implementa `UserDetails` |
 | `Perfil` | Datos personales (nombre, apellidos, teléfono, país, lada, foto) |
 | `RelacionRed` + `RelacionRedId` | Closure table ancestro–descendiente + `profundidad` |
+| `Solicitud` | `solicitudes` — datos comunes (`tipoSolicitud`, `fechaSolicitud`, `estadoSolicitud`, `descripcion`) |
+| `SolicitudCompraPaquete` | `solicitudes_compra_paquete` — subtipo unido por `id` (`JOINED`), `tipoPaquete`, `monto` y `usuario_id` |
+| `SolicitudRetiro` | `solicitudes_retiro` — subtipo unido a `solicitudes` por `id` (`JOINED`) |
+
+`Paquete` se vincula 1:1 con `Usuario` por `usuario_id`. Cada usuario puede registrar solicitudes de compra de paquete; al aprobar una pendiente, se actualiza su paquete activo con el tipo solicitado. Las solicitudes se conservan como historial en las tablas de solicitudes.
 
 Enums relevantes: `Rol`, `TipoRango` en `domain/identidad/usuario/enums`.
 
