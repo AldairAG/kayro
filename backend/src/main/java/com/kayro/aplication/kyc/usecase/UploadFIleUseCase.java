@@ -7,10 +7,10 @@ import org.springframework.stereotype.Service;
 import com.kayro.aplication.kyc.dto.SaveFile;
 import com.kayro.domain.identidad.auth.AuthService;
 import com.kayro.domain.identidad.usuario.Usuario;
-import com.kayro.domain.kyc.FileStorageService;
 import com.kayro.domain.kyc.KycFile;
 import com.kayro.domain.kyc.KycService;
 import com.kayro.domain.kyc.enums.EstadoKyc;
+import com.kayro.helpers.FileStorageService;
 
 import lombok.AllArgsConstructor;
 
