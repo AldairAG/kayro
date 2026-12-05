@@ -1,67 +1,7 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
-
-type ParticipationPack = {
-  id: string
-  name: string
-  description: string
-  price: number
-  benefits: string[]
-  available: boolean
-  featured?: boolean
-}
-
-const participationPacks: ParticipationPack[] = [
-  {
-    id: 'pack-300',
-    name: 'Pack 300',
-    description: 'Participaciones para iniciar tu actividad.',
-    price: 300,
-    benefits: ['300 participaciones', 'Acceso a la plataforma', 'Soporte estándar'],
-    available: true,
-  },
-  {
-    id: 'pack-700',
-    name: 'Pack 700',
-    description: 'Más participaciones para impulsar tu actividad.',
-    price: 700,
-    benefits: ['700 participaciones', 'Acceso a la plataforma', 'Soporte estándar'],
-    available: true,
-  },
-  {
-    id: 'pack-1200',
-    name: 'Pack 1,200',
-    description: 'Un paquete ampliado para seguir creciendo.',
-    price: 1200,
-    benefits: ['1,200 participaciones', 'Acceso a la plataforma', 'Soporte estándar'],
-    available: true,
-  },
-  {
-    id: 'pack-3000',
-    name: 'Pack 3,000',
-    description: 'Una opción avanzada para mayor alcance.',
-    price: 3000,
-    benefits: ['3,000 participaciones', 'Acceso a la plataforma', 'Soporte prioritario'],
-    available: true,
-    featured: true,
-  },
-  {
-    id: 'pack-10000',
-    name: 'Pack 10,000',
-    description: 'Participaciones para equipos y comunidades.',
-    price: 10000,
-    benefits: ['10,000 participaciones', 'Acceso a la plataforma', 'Soporte prioritario'],
-    available: true,
-  },
-  {
-    id: 'pack-30000',
-    name: 'Pack 30,000',
-    description: 'El pack más completo para máximo alcance.',
-    price: 30000,
-    benefits: ['30,000 participaciones', 'Acceso a la plataforma', 'Atención preferente'],
-    available: true,
-  },
-]
+import { participationPacks, type ParticipationPack } from '../../domain/packs'
+import { useSolicitudCompraPaquete } from '../hooks/useSolicitudCompraPaquete'
 
 const walletAddress = import.meta.env.VITE_USDT_WALLET_ADDRESS?.trim() ?? ''
 
@@ -69,7 +9,20 @@ function LicenciasScreen() {
   const [selectedPack, setSelectedPack] = useState<ParticipationPack | null>(null)
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState('')
-  const [confirmed, setConfirmed] = useState(false)
+  const { mias, miasStatus, status, error, crear, cargarMias, clearFeedback } =
+    useSolicitudCompraPaquete()
+
+  useEffect(() => {
+    if (miasStatus === 'idle') void cargarMias()
+  }, [cargarMias, miasStatus])
+
+  const solicitudPendiente = selectedPack
+    ? mias.find(
+        (solicitud) =>
+          solicitud.tipoPaquete === selectedPack.tipoPaquete && solicitud.estado === 'PENDIENTE',
+      )
+    : undefined
+  const submitting = status === 'loading'
 
   useEffect(() => {
     if (!selectedPack) return
@@ -85,8 +38,13 @@ function LicenciasScreen() {
   const openPurchase = (pack: ParticipationPack) => {
     setCopied(false)
     setCopyError('')
-    setConfirmed(false)
+    clearFeedback()
     setSelectedPack(pack)
+  }
+
+  const confirmarSolicitud = () => {
+    if (!selectedPack || submitting || solicitudPendiente) return
+    void crear(selectedPack.tipoPaquete)
   }
 
   const copyWalletAddress = async () => {
@@ -337,21 +295,38 @@ function LicenciasScreen() {
             <div className="mt-6 flex items-center justify-between gap-4 rounded-xl border border-[color-mix(in_srgb,var(--premium)_35%,var(--background))] bg-[color-mix(in_srgb,var(--premium)_8%,var(--background))] px-4 py-3">
               <span className="text-sm font-medium text-(--text-primary)">Estado de la solicitud</span>
               <span className="rounded-full bg-(--background) px-3 py-1 text-xs font-semibold text-[color-mix(in_srgb,var(--text-primary)_72%,var(--background))]">
-                {confirmed ? 'Confirmación local' : 'Pendiente de pago'}
+                {solicitudPendiente ? 'Pendiente de revisión' : 'Pendiente de pago'}
               </span>
             </div>
 
-            <p className="mt-3 text-xs leading-5 text-[color-mix(in_srgb,var(--text-primary)_58%,var(--background))]">
-              La confirmación es solo visual en esta pantalla; no se procesa el pago ni se
-              envía una solicitud al servidor.
-            </p>
+            {solicitudPendiente ? (
+              <p role="status" className="mt-3 text-xs leading-5 text-(--secundario)">
+                Solicitud #{solicitudPendiente.id} enviada. Un administrador verificará tu pago y
+                activará el pack.
+              </p>
+            ) : (
+              <p className="mt-3 text-xs leading-5 text-[color-mix(in_srgb,var(--text-primary)_58%,var(--background))]">
+                Después de transferir, confirma la solicitud para que un administrador valide el
+                pago.
+              </p>
+            )}
+            {status === 'failed' && error && (
+              <p role="alert" className="mt-2 text-xs text-(--error)">{error}</p>
+            )}
             <button
               type="button"
-              onClick={() => setConfirmed(true)}
-              disabled={confirmed}
-              className="mt-5 w-full rounded-xl bg-(--quinario) px-4 py-3 text-sm font-semibold text-(--background) transition hover:bg-(--secundario) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primario) disabled:cursor-default disabled:opacity-65"
+              onClick={confirmarSolicitud}
+              disabled={submitting || Boolean(solicitudPendiente)}
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-(--quinario) px-4 py-3 text-sm font-semibold text-(--background) transition hover:bg-(--secundario) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primario) disabled:cursor-default disabled:opacity-65"
             >
-              {confirmed ? 'Solicitud confirmada en esta sesión' : 'Confirmar solicitud'}
+              {submitting && (
+                <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-white/35 border-t-white" />
+              )}
+              {submitting
+                ? 'Enviando solicitud…'
+                : solicitudPendiente
+                  ? 'Solicitud enviada'
+                  : 'Confirmar solicitud'}
             </button>
           </section>
         </div>

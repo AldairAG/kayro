@@ -4,6 +4,8 @@ import authReducer from '../features/identidad/auth/store/auth.slice'
 import perfilReducer from '../features/identidad/perfil/store/perfil.slice'
 import redReducer from '../features/identidad/red/store/red.slice'
 import usuarioReducer from '../features/identidad/usuario/store/usuario.slice'
+import paquetesReducer from '../features/financiera/paquetes/store/paquetes.slice'
+import adminSolicitudesReducer from '../features/admin/store/adminSolicitudes.slice'
 
 export const store = configureStore({
   reducer: {
@@ -11,6 +13,8 @@ export const store = configureStore({
     perfil: perfilReducer,
     red: redReducer,
     usuario: usuarioReducer,
+    paquetes: paquetesReducer,
+    adminSolicitudes: adminSolicitudesReducer,
   },
 })
 

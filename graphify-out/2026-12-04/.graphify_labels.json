@@ -165,5 +165,12 @@
   "163": "frontend_src_features_identidad_perfil_store_perfil_slice_clearperfilfeedback",
   "164": "recordToolUse.ps1",
   "165": "ref:stylesheet:frontend/src/index.css",
-  "166": "standardcopyoption"
+  "166": "standardcopyoption",
+  "167": "JwtHelper.java",
+  "168": "GetSolicitudesCompraPaqueteByCurrentUserQuery.java",
+  "169": "AprobarSolicitudCompraPaqueteUseCase.java",
+  "170": "UsuarioRepository",
+  "171": "SolicitudCompraPaqueteRepository.java",
+  "172": ".toDto",
+  "173": ".getAuthorities"
 }

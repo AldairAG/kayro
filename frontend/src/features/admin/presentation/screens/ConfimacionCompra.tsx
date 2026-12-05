@@ -1,125 +1,32 @@
 import { useEffect, useState } from 'react'
+import type { EstadoSolicitud } from '../../domain/solicitudCompraPaquete.dto'
+import { useAdminSolicitudesCompra } from '../hooks/useAdminSolicitudesCompra'
 
-type PaymentStatus = 'pending' | 'approved' | 'completed' | 'rejected'
-type PaymentStatusFilter = PaymentStatus | 'all'
+type PaymentStatusFilter = EstadoSolicitud | 'all'
 type PaymentTypeFilter = 'all' | 'USDT'
 type PageSize = 5 | 10 | 25 | 50
 
-type PaymentRequest = {
-  id: string
-  username: string
-  email: string
-  pack: 'Pack 300' | 'Pack 700' | 'Pack 1,200' | 'Pack 3,000' | 'Pack 10,000' | 'Pack 30,000'
-  amount: number
-  status: PaymentStatus
-  submittedAt: string
-  reference: string
-  currency: 'USDT'
+const statusLabels: Record<EstadoSolicitud, string> = {
+  PENDIENTE: 'Pendiente',
+  APROBADA: 'Aprobada',
+  RECHAZADA: 'Rechazada',
 }
 
-const demoPayments: PaymentRequest[] = [
-  {
-    id: 'DEMO-1042',
-    username: 'lucia.demo',
-    email: 'lucia.ejemplo@kayro.test',
-    pack: 'Pack 300',
-    amount: 300,
-    status: 'pending',
-    submittedAt: '2026-11-25T10:20:00',
-    reference: 'DEMO-REF-1042',
-    currency: 'USDT',
-  },
-  {
-    id: 'DEMO-1041',
-    username: 'marcos.demo',
-    email: 'marcos.ejemplo@kayro.test',
-    pack: 'Pack 700',
-    amount: 700,
-    status: 'pending',
-    submittedAt: '2026-11-24T16:45:00',
-    reference: 'DEMO-REF-1041',
-    currency: 'USDT',
-  },
-  {
-    id: 'DEMO-1040',
-    username: 'ana.demo',
-    email: 'ana.ejemplo@kayro.test',
-    pack: 'Pack 1,200',
-    amount: 1200,
-    status: 'approved',
-    submittedAt: '2026-11-23T09:10:00',
-    reference: 'DEMO-REF-1040',
-    currency: 'USDT',
-  },
-  {
-    id: 'DEMO-1039',
-    username: 'diego.demo',
-    email: 'diego.ejemplo@kayro.test',
-    pack: 'Pack 3,000',
-    amount: 3000,
-    status: 'completed',
-    submittedAt: '2026-11-22T13:30:00',
-    reference: 'DEMO-REF-1039',
-    currency: 'USDT',
-  },
-  {
-    id: 'DEMO-1038',
-    username: 'sofia.demo',
-    email: 'sofia.ejemplo@kayro.test',
-    pack: 'Pack 10,000',
-    amount: 10000,
-    status: 'rejected',
-    submittedAt: '2026-11-21T11:05:00',
-    reference: 'DEMO-REF-1038',
-    currency: 'USDT',
-  },
-  {
-    id: 'DEMO-1037',
-    username: 'raul.demo',
-    email: 'raul.ejemplo@kayro.test',
-    pack: 'Pack 30,000',
-    amount: 30000,
-    status: 'pending',
-    submittedAt: '2026-11-20T08:55:00',
-    reference: 'DEMO-REF-1037',
-    currency: 'USDT',
-  },
-  {
-    id: 'DEMO-1036',
-    username: 'ines.demo',
-    email: 'ines.ejemplo@kayro.test',
-    pack: 'Pack 300',
-    amount: 300,
-    status: 'completed',
-    submittedAt: '2026-11-19T15:15:00',
-    reference: 'DEMO-REF-1036',
-    currency: 'USDT',
-  },
+const statusStyles: Record<EstadoSolicitud, string> = {
+  PENDIENTE: 'bg-[color-mix(in_srgb,var(--premium)_16%,var(--background))] text-[color-mix(in_srgb,var(--text-primary)_82%,var(--background))]',
+  APROBADA: 'bg-[color-mix(in_srgb,var(--primario)_12%,var(--background))] text-(--secundario)',
+  RECHAZADA: 'bg-[color-mix(in_srgb,var(--error)_10%,var(--background))] text-(--error)',
+}
+
+const summaryCards: { status: EstadoSolicitud | 'all'; label: string; tone: string }[] = [
+  { status: 'all', label: 'Solicitudes totales', tone: 'text-(--text-primary)' },
+  { status: 'PENDIENTE', label: 'Pendientes (página)', tone: 'text-[color-mix(in_srgb,var(--text-primary)_82%,var(--background))]' },
+  { status: 'APROBADA', label: 'Aprobadas (página)', tone: 'text-(--secundario)' },
+  { status: 'RECHAZADA', label: 'Rechazadas (página)', tone: 'text-(--error)' },
 ]
 
-const statusLabels: Record<PaymentStatus, string> = {
-  pending: 'Pendiente',
-  approved: 'Aprobado',
-  completed: 'Completado',
-  rejected: 'Rechazado',
-}
-
-const statusStyles: Record<PaymentStatus, string> = {
-  pending: 'bg-[color-mix(in_srgb,var(--premium)_16%,var(--background))] text-[color-mix(in_srgb,var(--text-primary)_82%,var(--background))]',
-  approved: 'bg-[color-mix(in_srgb,var(--info)_12%,var(--background))] text-(--info)',
-  completed: 'bg-[color-mix(in_srgb,var(--primario)_12%,var(--background))] text-(--secundario)',
-  rejected: 'bg-[color-mix(in_srgb,var(--error)_10%,var(--background))] text-(--error)',
-}
-
-const summaryCards: { status: PaymentStatus | 'all'; label: string; tone: string }[] = [
-  { status: 'all', label: 'Pagos cargados', tone: 'text-(--text-primary)' },
-  { status: 'pending', label: 'Pendientes', tone: 'text-[color-mix(in_srgb,var(--text-primary)_82%,var(--background))]' },
-  { status: 'approved', label: 'Aprobados', tone: 'text-(--info)' },
-  { status: 'completed', label: 'Completados', tone: 'text-(--secundario)' },
-  { status: 'rejected', label: 'Rechazados', tone: 'text-(--error)' },
-]
-
-function formatDate(value: string) {
+function formatDate(value: string | null) {
+  if (!value) return '—'
   return new Intl.DateTimeFormat('es-MX', {
     dateStyle: 'medium',
     timeStyle: 'short',
@@ -127,79 +34,47 @@ function formatDate(value: string) {
 }
 
 function ConfimacionCompra() {
-  const [payments, setPayments] = useState<PaymentRequest[]>([])
-  const [loadStatus, setLoadStatus] = useState<'loading' | 'error' | 'success'>('loading')
-  const [loadError, setLoadError] = useState('')
-  const [actionError, setActionError] = useState('')
-  const [action, setAction] = useState<{ id: string; status: 'approved' | 'rejected' } | null>(null)
+  const {
+    solicitudes: payments,
+    totalElements,
+    totalPages,
+    status,
+    error: loadError,
+    accion: action,
+    accionError: actionError,
+    cargar,
+    aprobar,
+    rechazar,
+    clearAccionError,
+  } = useAdminSolicitudesCompra()
   const [statusFilter, setStatusFilter] = useState<PaymentStatusFilter>('all')
   const [typeFilter, setTypeFilter] = useState<PaymentTypeFilter>('all')
-  const [pageSize, setPageSize] = useState<PageSize>(5)
+  const [pageSize, setPageSize] = useState<PageSize>(10)
   const [currentPage, setCurrentPage] = useState(1)
-  const [reloadKey, setReloadKey] = useState(0)
+
+  const loadStatus = status === 'failed' ? 'error' : status === 'succeeded' ? 'success' : 'loading'
 
   useEffect(() => {
-    let active = true
-    const timer = window.setTimeout(() => {
-      if (!active) return
-
-      try {
-        setPayments([...demoPayments])
-        setLoadError('')
-        setLoadStatus('success')
-      } catch {
-        setLoadError('No se pudieron cargar las solicitudes de demostración.')
-        setLoadStatus('error')
-      }
-    }, 350)
-
-    return () => {
-      active = false
-      window.clearTimeout(timer)
-    }
-  }, [reloadKey])
+    void cargar(currentPage - 1, pageSize)
+  }, [cargar, currentPage, pageSize])
 
   const filteredPayments = payments.filter(
-    (payment) =>
-      (statusFilter === 'all' || payment.status === statusFilter) &&
-      (typeFilter === 'all' || payment.currency === typeFilter),
+    (payment) => statusFilter === 'all' || payment.estado === statusFilter,
   )
-  const totalPages = Math.max(1, Math.ceil(filteredPayments.length / pageSize))
   const visiblePage = Math.min(currentPage, totalPages)
-  const pagePayments = filteredPayments.slice(
-    (visiblePage - 1) * pageSize,
-    visiblePage * pageSize,
-  )
-  const firstItem = filteredPayments.length === 0 ? 0 : (visiblePage - 1) * pageSize + 1
-  const lastItem = Math.min(visiblePage * pageSize, filteredPayments.length)
+  const pagePayments = filteredPayments
+  const firstItem = payments.length === 0 ? 0 : (visiblePage - 1) * pageSize + 1
+  const lastItem = (visiblePage - 1) * pageSize + payments.length
   const pageNumbers = Array.from({ length: totalPages }, (_, index) => index + 1)
 
   function refreshPayments() {
     if (loadStatus === 'loading' || action) return
-    setLoadStatus('loading')
-    setLoadError('')
-    setReloadKey((key) => key + 1)
+    void cargar(currentPage - 1, pageSize)
   }
 
-  function updateStatus(paymentId: string, nextStatus: 'approved' | 'rejected') {
-    setActionError('')
-    setAction({ id: paymentId, status: nextStatus })
-
-    window.setTimeout(() => {
-      try {
-        setPayments((currentPayments) =>
-          currentPayments.map((payment) =>
-            payment.id === paymentId ? { ...payment, status: nextStatus } : payment,
-          ),
-        )
-        setAction(null)
-      } catch {
-        setActionError(
-          `No se pudo ${nextStatus === 'approved' ? 'aprobar' : 'rechazar'} la solicitud. Inténtalo de nuevo.`,
-        )
-        setAction(null)
-      }
-    }, 300)
+  function updateStatus(paymentId: number, nextStatus: 'aprobar' | 'rechazar') {
+    if (action) return
+    void (nextStatus === 'aprobar' ? aprobar(paymentId) : rechazar(paymentId))
   }
 
   return (
@@ -248,9 +123,8 @@ function ConfimacionCompra() {
             </svg>
           </span>
           <p className="text-sm leading-6 text-(--text-primary)">
-            <strong>Modo demostración:</strong> las solicitudes son ejemplos; aprobar o
-            rechazar solo cambia el estado en esta vista. No hay pagos ni cambios guardados
-            en el servidor. El único activo mostrado es USDT.
+            Verifica la transferencia en USDT antes de aprobar. Aprobar activa el pack del
+            usuario; rechazar cierra la solicitud. Ambas acciones son definitivas.
           </p>
         </div>
 
@@ -259,7 +133,7 @@ function ConfimacionCompra() {
             <p role="alert" className="text-sm leading-6 text-(--error)">{actionError}</p>
             <button
               type="button"
-              onClick={() => setActionError('')}
+              onClick={() => clearAccionError()}
               aria-label="Cerrar alerta de acción"
               className="rounded-lg px-2 py-1 text-sm font-semibold text-(--error) hover:bg-(--error)/10 focus-visible:outline-2 focus-visible:outline-(--error)"
             >
@@ -268,12 +142,12 @@ function ConfimacionCompra() {
           </div>
         )}
 
-        <section aria-label="Resumen de pagos" className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <section aria-label="Resumen de pagos" className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {summaryCards.map((card) => {
             const count =
               card.status === 'all'
-                ? payments.length
-                : payments.filter((payment) => payment.status === card.status).length
+                ? totalElements
+                : payments.filter((payment) => payment.estado === card.status).length
             return (
               <article key={card.status} className="rounded-2xl border border-[color-mix(in_srgb,var(--border)_25%,var(--background))] bg-(--background) p-4 shadow-[0_12px_30px_-24px_color-mix(in_srgb,var(--quinario)_35%,transparent)] sm:p-5">
                 <p className="text-xs font-medium leading-5 text-[color-mix(in_srgb,var(--text-primary)_62%,var(--background))]">
@@ -315,10 +189,9 @@ function ConfimacionCompra() {
                   className="h-10 w-full rounded-xl border border-[color-mix(in_srgb,var(--border)_35%,var(--background))] bg-(--background) px-3 text-sm text-(--text-primary) outline-none focus:border-(--primario) focus:ring-4 focus:ring-[color-mix(in_srgb,var(--primario)_10%,transparent)]"
                 >
                   <option value="all">Todos los estados</option>
-                  <option value="pending">Pendientes</option>
-                  <option value="approved">Aprobados</option>
-                  <option value="completed">Completados</option>
-                  <option value="rejected">Rechazados</option>
+                  <option value="PENDIENTE">Pendientes</option>
+                  <option value="APROBADA">Aprobadas</option>
+                  <option value="RECHAZADA">Rechazadas</option>
                 </select>
               </div>
               <div>
@@ -344,7 +217,7 @@ function ConfimacionCompra() {
           {loadStatus === 'loading' && (
             <div role="status" className="flex flex-col items-center justify-center gap-3 px-5 py-14">
               <span aria-hidden="true" className="h-8 w-8 animate-spin rounded-full border-2 border-[color-mix(in_srgb,var(--primario)_18%,var(--background))] border-t-(--primario)" />
-              <p className="text-sm text-[color-mix(in_srgb,var(--text-primary)_60%,var(--background))]">Cargando solicitudes de demostración…</p>
+              <p className="text-sm text-[color-mix(in_srgb,var(--text-primary)_60%,var(--background))]">Cargando solicitudes…</p>
             </div>
           )}
 
@@ -391,52 +264,54 @@ function ConfimacionCompra() {
                         className="text-[color-mix(in_srgb,var(--text-primary)_78%,var(--background))] transition-colors hover:bg-(--surface)"
                       >
                         <td className="whitespace-nowrap px-5 py-4">
-                          <p className="font-mono text-xs font-semibold text-(--text-primary)">{payment.id}</p>
+                          <p className="font-mono text-xs font-semibold text-(--text-primary)">#{payment.id}</p>
                         </td>
                         <td className="px-5 py-4">
                           <p className="font-medium text-(--text-primary)">{payment.username}</p>
-                          <p className="mt-1 max-w-44 break-all text-xs text-[color-mix(in_srgb,var(--text-primary)_58%,var(--background))]">
-                            {payment.email}
-                          </p>
+                          {payment.usuarioId !== null && (
+                            <p className="mt-1 text-xs text-[color-mix(in_srgb,var(--text-primary)_58%,var(--background))]">
+                              ID {payment.usuarioId}
+                            </p>
+                          )}
                         </td>
                         <td className="whitespace-nowrap px-5 py-4 font-medium text-(--text-primary)">
                           {payment.pack}
                         </td>
                         <td className="whitespace-nowrap px-5 py-4 font-semibold text-(--text-primary)">
-                          {payment.amount} {payment.currency}
+                          {payment.monto.toLocaleString('es-MX')} USDT
                         </td>
                         <td className="px-5 py-4">
-                          <span className="max-w-32 break-all font-mono text-xs text-[color-mix(in_srgb,var(--text-primary)_68%,var(--background))]">
-                            {payment.reference}
+                          <span className="block max-w-48 text-xs text-[color-mix(in_srgb,var(--text-primary)_68%,var(--background))]">
+                            {payment.descripcion || '—'}
                           </span>
                         </td>
                         <td className="whitespace-nowrap px-5 py-4 text-xs">
-                          {formatDate(payment.submittedAt)}
+                          {formatDate(payment.fechaSolicitud)}
                         </td>
                         <td className="whitespace-nowrap px-5 py-4">
-                          <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusStyles[payment.status]}`}>
-                            {statusLabels[payment.status]}
+                          <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusStyles[payment.estado]}`}>
+                            {statusLabels[payment.estado]}
                           </span>
                         </td>
                         <td className="px-5 py-4">
-                          {payment.status === 'pending' ? (
+                          {payment.estado === 'PENDIENTE' ? (
                             <div className="flex justify-end gap-2">
                               <button
                                 type="button"
-                                onClick={() => updateStatus(payment.id, 'rejected')}
+                                onClick={() => updateStatus(payment.id, 'rechazar')}
                                 disabled={Boolean(action)}
                                 className="inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[color-mix(in_srgb,var(--error)_35%,var(--background))] px-3 text-xs font-semibold text-(--error) transition hover:bg-[color-mix(in_srgb,var(--error)_6%,var(--background))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--error) disabled:cursor-not-allowed disabled:opacity-55"
                               >
-                                {action?.id === payment.id && action.status === 'rejected' ? <span aria-hidden="true" className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-(--error)/30 border-t-(--error)" /> : null}
+                                {action?.id === payment.id && action.tipo === 'rechazar' ? <span aria-hidden="true" className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-(--error)/30 border-t-(--error)" /> : null}
                                 Rechazar
                               </button>
                               <button
                                 type="button"
-                                onClick={() => updateStatus(payment.id, 'approved')}
+                                onClick={() => updateStatus(payment.id, 'aprobar')}
                                 disabled={Boolean(action)}
                                 className="inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-(--quinario) px-3 text-xs font-semibold text-(--background) transition hover:bg-(--secundario) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primario) disabled:cursor-not-allowed disabled:opacity-55"
                               >
-                                {action?.id === payment.id && action.status === 'approved' ? <span aria-hidden="true" className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/35 border-t-white" /> : null}
+                                {action?.id === payment.id && action.tipo === 'aprobar' ? <span aria-hidden="true" className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/35 border-t-white" /> : null}
                                 Aprobar
                               </button>
                             </div>
@@ -457,7 +332,7 @@ function ConfimacionCompra() {
                 className="flex flex-col gap-4 border-t border-[color-mix(in_srgb,var(--border)_20%,var(--background))] px-4 py-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between"
               >
                 <p className="text-xs text-[color-mix(in_srgb,var(--text-primary)_60%,var(--background))]">
-                  Mostrando {firstItem}–{lastItem} de {filteredPayments.length}
+                  Mostrando {firstItem}–{lastItem} de {totalElements}
                 </p>
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:justify-end">
                   <div className="flex flex-wrap items-center justify-center gap-1">

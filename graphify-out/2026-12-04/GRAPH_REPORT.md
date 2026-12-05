@@ -1,12 +1,12 @@
 # Graph Report - kayro  (2026-12-04)
 
 ## Corpus Check
-- 177 files · ~84,592 words
+- 193 files · ~85,916 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1250 nodes · 1998 edges · 167 communities (81 shown, 86 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 76 edges (avg confidence: 0.8)
+- 1372 nodes · 2360 edges · 174 communities (88 shown, 86 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 97 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
@@ -173,120 +173,127 @@
 - [[_COMMUNITY_frontend_src_features_identidad_perfil_store_perfil_slice_clearperfilfeedback|frontend_src_features_identidad_perfil_store_perfil_slice_clearperfilfeedback]]
 - [[_COMMUNITY_refstylesheetfrontendsrcindex.css|ref:stylesheet:frontend/src/index.css]]
 - [[_COMMUNITY_standardcopyoption|standardcopyoption]]
+- [[_COMMUNITY_JwtHelper.java|JwtHelper.java]]
+- [[_COMMUNITY_GetSolicitudesCompraPaqueteByCurrentUserQuery.java|GetSolicitudesCompraPaqueteByCurrentUserQuery.java]]
+- [[_COMMUNITY_AprobarSolicitudCompraPaqueteUseCase.java|AprobarSolicitudCompraPaqueteUseCase.java]]
+- [[_COMMUNITY_UsuarioRepository|UsuarioRepository]]
+- [[_COMMUNITY_SolicitudCompraPaqueteRepository.java|SolicitudCompraPaqueteRepository.java]]
+- [[_COMMUNITY_.toDto|.toDto]]
+- [[_COMMUNITY_.getAuthorities|.getAuthorities]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `Usuario` - 29 edges
-2. `KycFile` - 25 edges
-3. `ApiResponseWrapper` - 25 edges
-4. `ApiBase` - 25 edges
-5. `JwtHelper` - 21 edges
-6. `AuthService` - 19 edges
-7. `UsuarioService` - 19 edges
-8. `UsuarioDto` - 16 edges
-9. `KycFileDto` - 16 edges
-10. `RelacionRed` - 16 edges
+1. `Usuario` - 33 edges
+2. `ApiResponseWrapper` - 33 edges
+3. `SolicitudCompraPaqueteDto` - 29 edges
+4. `SolicitudCompraPaquete` - 25 edges
+5. `AuthService` - 25 edges
+6. `KycFile` - 25 edges
+7. `ApiBase` - 25 edges
+8. `SolicitudCompraPaqueteService` - 24 edges
+9. `UsuarioService` - 23 edges
+10. `AppException` - 23 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `AuthController` --references--> `RegisterUseCase`  [EXTRACTED]
-  backend/src/main/java/com/kayro/aplication/identidad/controller/AuthController.java → backend/src/main/java/com/kayro/aplication/identidad/usecase/RegisterUseCase.java
-- `UsuarioController` --references--> `GetAllUsuariosQuery`  [EXTRACTED]
-  backend/src/main/java/com/kayro/aplication/identidad/controller/UsuarioController.java → backend/src/main/java/com/kayro/aplication/identidad/query/GetAllUsuariosQuery.java
-- `UsuarioDto` --references--> `Rol`  [EXTRACTED]
-  backend/src/main/java/com/kayro/aplication/identidad/dto/UsuarioDto.java → backend/src/main/java/com/kayro/domain/identidad/usuario/enums/Rol.java
-- `GetRedQuery` --references--> `RedService`  [EXTRACTED]
-  backend/src/main/java/com/kayro/aplication/identidad/query/GetRedQuery.java → backend/src/main/java/com/kayro/domain/identidad/red/RedService.java
-- `EditarPerfilUseCase` --references--> `AuthService`  [EXTRACTED]
-  backend/src/main/java/com/kayro/aplication/identidad/usecase/EditarPerfilUseCase.java → backend/src/main/java/com/kayro/domain/identidad/auth/AuthService.java
+- `SolicitudCompraPaqueteController` --references--> `GetSolicitudesCompraPaqueteByCurrentUserQuery`  [EXTRACTED]
+  backend/src/main/java/com/kayro/aplication/financiero/controller/SolicitudCompraPaqueteController.java → backend/src/main/java/com/kayro/aplication/financiero/query/GetSolicitudesCompraPaqueteByCurrentUserQuery.java
+- `SolicitudCompraPaqueteController` --references--> `GetSolicitudesCompraPaqueteQuery`  [EXTRACTED]
+  backend/src/main/java/com/kayro/aplication/financiero/controller/SolicitudCompraPaqueteController.java → backend/src/main/java/com/kayro/aplication/financiero/query/GetSolicitudesCompraPaqueteQuery.java
+- `SolicitudCompraPaqueteController` --references--> `AprobarSolicitudCompraPaqueteUseCase`  [EXTRACTED]
+  backend/src/main/java/com/kayro/aplication/financiero/controller/SolicitudCompraPaqueteController.java → backend/src/main/java/com/kayro/aplication/financiero/usecase/AprobarSolicitudCompraPaqueteUseCase.java
+- `SolicitudCompraPaqueteController` --references--> `CrearSolicitudCompraPaqueteUseCase`  [EXTRACTED]
+  backend/src/main/java/com/kayro/aplication/financiero/controller/SolicitudCompraPaqueteController.java → backend/src/main/java/com/kayro/aplication/financiero/usecase/CrearSolicitudCompraPaqueteUseCase.java
+- `SolicitudCompraPaqueteController` --references--> `RechazarSolicitudCompraPaqueteUseCase`  [EXTRACTED]
+  backend/src/main/java/com/kayro/aplication/financiero/controller/SolicitudCompraPaqueteController.java → backend/src/main/java/com/kayro/aplication/financiero/usecase/RechazarSolicitudCompraPaqueteUseCase.java
 
 ## Import Cycles
 - 4-file cycle: `frontend/src/app/api/apiBase.ts -> frontend/src/features/identidad/auth/store/auth.slice.ts -> frontend/src/features/identidad/auth/application/usecase/login.ts -> frontend/src/features/identidad/auth/infrastructure/authApi.ts -> frontend/src/app/api/apiBase.ts`
 - 4-file cycle: `frontend/src/app/api/apiBase.ts -> frontend/src/features/identidad/auth/store/auth.slice.ts -> frontend/src/features/identidad/auth/application/usecase/register.ts -> frontend/src/features/identidad/auth/infrastructure/authApi.ts -> frontend/src/app/api/apiBase.ts`
 
-## Communities (167 total, 86 thin omitted)
+## Communities (174 total, 86 thin omitted)
 
 ### Community 0 - "Frontend Auth UI"
-Cohesion: 0.07
-Nodes (42): LoginCredentials, loginUser, RegisterCredentials, registerUser, AuthRequestDto, AuthResponseDto, AuthSessionDto, LoginRequestDto (+34 more)
+Cohesion: 0.14
+Nodes (21): LoginCredentials, loginUser, RegisterCredentials, registerUser, AuthRequestDto, AuthResponseDto, AuthSessionDto, LoginRequestDto (+13 more)
 
 ### Community 1 - "API Client Base"
-Cohesion: 0.10
-Nodes (12): api, ApiBase, ApiErrorPayload, getApiErrorNotification(), isApiErrorPayload(), PUBLIC_ROUTES, storage, WebSessionStorageWrapper (+4 more)
+Cohesion: 0.09
+Nodes (14): api, ApiBase, ApiErrorNotification, ApiErrorPayload, getApiErrorNotification(), isApiErrorPayload(), PUBLIC_ROUTES, storage (+6 more)
 
 ### Community 2 - "Frontend Dependencies"
 Cohesion: 0.05
 Nodes (43): dependencies, axios, react, react-dom, react-redux, react-router-dom, @reduxjs/toolkit, tailwindcss (+35 more)
 
 ### Community 3 - "Kayro Brand Assets"
-Cohesion: 0.10
-Nodes (19): Header(), HeaderProps, AdminView, SidebarAdmin(), SidebarAdminProps, SidebarUsuarioProps, UsuarioView, views (+11 more)
+Cohesion: 0.11
+Nodes (18): Header(), HeaderProps, AdminView, SidebarAdmin(), SidebarAdminProps, SidebarUsuarioProps, UsuarioView, views (+10 more)
 
 ### Community 4 - "Architecture Concepts"
 Cohesion: 0.04
 Nodes (47): 10. Recursos y Referencias, 1. Visión General del Workspace, 2.1 Stack Tecnológico, 2.2 Estructura de Carpetas, 2.3 Gestión de Estado (Redux Toolkit), 2.4 Routing, 2.5 Estilos y marca, 2.6 Cliente HTTP (`ApiBase`) (+39 more)
 
 ### Community 5 - "Auth Error Codes"
-Cohesion: 0.08
-Nodes (23): AuthErrors, AllArgsConstructor, Getter, AllArgsConstructor, Getter, UsuarioErrors, AllArgsConstructor, Getter (+15 more)
+Cohesion: 0.07
+Nodes (29): AuthErrors, AllArgsConstructor, Getter, AllArgsConstructor, Getter, SolicitudCompraPaqueteErrors, AllArgsConstructor, Getter (+21 more)
 
 ### Community 6 - "Auth Screen Layout"
-Cohesion: 0.19
-Nodes (7): AuthLayout(), AuthLayoutProps, AuthField(), AuthFieldProps, ForgotPasswordScreenProps, LoginScreenProps, RegisterScreenProps
+Cohesion: 0.06
+Nodes (30): Atom motif, Three elliptical atomic orbitals, Central circular nucleus, Cyan fill (#00D8FF), Iconify logos mark, React brand / technology mark, React logo, demoPayments (+22 more)
 
 ### Community 7 - "Perfil Red Repositories"
 Cohesion: 0.08
 Nodes (25): For /graphify add and --watch, For /graphify query, For the commit hook and native AGENTS.md integration, For --update and --cluster-only, /graphify, Graphify Cloud (hosted), Honesty Rules, Interpreter guard for subcommands (+17 more)
 
 ### Community 8 - "JPA Domain Entities"
-Cohesion: 0.13
-Nodes (20): AllArgsConstructor, Boolean, Builder, Data, Entity, List, LocalDateTime, Long (+12 more)
+Cohesion: 0.12
+Nodes (22): AllArgsConstructor, Boolean, Builder, Data, Entity, List, LocalDateTime, Long (+14 more)
 
 ### Community 10 - "Spring Security Config"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (20): abstracthttpconfigurer, arrays, AuthenticationConfiguration, AuthenticationProvider, AuthenticationManager, Configuration, PasswordEncoder, SecurityConfig (+12 more)
 
 ### Community 11 - "Usuario Controller API"
-Cohesion: 0.06
-Nodes (41): AllArgsConstructor, GetMapping, List, Long, PerfilDto, PutMapping, RequestMapping, ResponseEntity (+33 more)
+Cohesion: 0.18
+Nodes (13): actualizarPerfil, ActualizarPerfilDto, PerfilDto, UsuarioPerfilDto, Perfil, PerfilFormValues, mapUsuarioDtoToPerfil(), actualizarPerfil() (+5 more)
 
 ### Community 12 - "User List Filtering"
-Cohesion: 0.06
-Nodes (41): arraylist, GetAllUsuariosQuery, AllArgsConstructor, Service, UsuarioDto, AllArgsConstructor, PasswordEncoder, Service (+33 more)
+Cohesion: 0.05
+Nodes (53): arraylist, GetSolicitudesCompraPaqueteQuery, AllArgsConstructor, Service, Transactional, AllArgsConstructor, GetMapping, List (+45 more)
 
 ### Community 13 - "Auth Login Controller"
-Cohesion: 0.10
-Nodes (25): authentication, AuthController, AllArgsConstructor, PostMapping, RequestMapping, ResponseEntity, RestController, AuthRequest (+17 more)
+Cohesion: 0.07
+Nodes (40): authentication, AuthController, AllArgsConstructor, PostMapping, RequestMapping, ResponseEntity, RestController, AuthRequest (+32 more)
 
 ### Community 14 - "Frontend Perfil Layer"
 Cohesion: 0.22
-Nodes (12): AllArgsConstructor, GetMapping, PostMapping, PutMapping, RequestMapping, Resource, ResponseEntity, RestController (+4 more)
+Nodes (12): AllArgsConstructor, GetMapping, PostMapping, PreAuthorize, PutMapping, RequestMapping, Resource, ResponseEntity (+4 more)
 
 ### Community 15 - "TS App Compiler Options"
-Cohesion: 0.18
-Nodes (6): AuthView, ParticipationPack, participationPacks, useRed(), niveles, RedScreen()
+Cohesion: 0.25
+Nodes (11): AllArgsConstructor, GetMapping, List, Long, PostMapping, PreAuthorize, RequestMapping, ResponseEntity (+3 more)
 
 ### Community 16 - "TS Node Compiler Options"
 Cohesion: 0.12
 Nodes (16): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib, module, moduleDetection, noEmit, noFallthroughCasesInSwitch (+8 more)
 
 ### Community 17 - "GitHub Deploy Workflow"
-Cohesion: 0.17
-Nodes (13): Override, JwtAuthenticationFilter, FilterChain, HttpServletRequest, HttpServletResponse, jwtexception, OncePerRequestFilter, RequiredArgsConstructor (+5 more)
+Cohesion: 0.24
+Nodes (10): Override, JwtAuthenticationFilter, FilterChain, HttpServletRequest, HttpServletResponse, jwtexception, OncePerRequestFilter, RequiredArgsConstructor (+2 more)
 
 ### Community 18 - "Backend DTO Mappers"
-Cohesion: 0.16
-Nodes (11): Perfil, PerfilDto, PerfilMapper, PerfilDto, UsuarioDto, getCosto(), getNombre(), getValor() (+3 more)
+Cohesion: 0.33
+Nodes (7): getCosto(), getNombre(), getValor(), Integer, String, TipoPaquete, String
 
 ### Community 19 - "JWT Auth Filter"
-Cohesion: 0.15
-Nodes (17): Long, Service, String, UserDetails, JwtHelper, Claims, Date, decoders (+9 more)
+Cohesion: 0.28
+Nodes (7): Long, String, UserDetails, JwtHelper, Claims, Map, Object
 
 ### Community 20 - "Payment Confirmation UI"
-Cohesion: 0.17
-Nodes (9): demoPayments, PageSize, PaymentRequest, PaymentStatus, PaymentStatusFilter, PaymentTypeFilter, statusLabels, statusStyles (+1 more)
+Cohesion: 0.21
+Nodes (11): AllArgsConstructor, Data, NoArgsConstructor, SolicitudCompraPaqueteRequest, CrearSolicitudCompraPaqueteUseCase, AllArgsConstructor, Service, Transactional (+3 more)
 
 ### Community 21 - "File Storage Service"
-Cohesion: 0.12
-Nodes (16): AllArgsConstructor, Service, UploadFIleUseCase, Long, Usuario, FileStorageService, MultipartFile, Resource (+8 more)
+Cohesion: 0.10
+Nodes (18): PerfilDto, UsuarioDto, AllArgsConstructor, Service, UploadFIleUseCase, Usuario, Long, FileStorageService (+10 more)
 
 ### Community 22 - "Favicon Brand Mark"
 Cohesion: 0.24
@@ -297,12 +304,12 @@ Cohesion: 0.44
 Nodes (11): Bluesky icon (#bluesky-icon), brand social media icons, Discord icon (#discord-icon), Documentation icon (#documentation-icon), near-black fill #08060d, GitHub icon (#github-icon), Social profile icon (#social-icon), purple stroke #aa3bff (+3 more)
 
 ### Community 24 - "Auth Service JWT"
-Cohesion: 0.29
-Nodes (8): AuthService, AllArgsConstructor, Override, Service, String, UserDetails, UserDetailsService, usernamenotfoundexception
+Cohesion: 0.25
+Nodes (9): AuthService, AllArgsConstructor, Override, Service, String, UserDetails, securitycontextholder, UserDetailsService (+1 more)
 
 ### Community 25 - "JWT Helper Utils"
 Cohesion: 0.06
-Nodes (40): Long, Perfil, PerfilRepository, Integer, List, Long, RedRepository, List (+32 more)
+Nodes (43): Integer, Usuario, UsuarioDto, UsuarioMapper, GetRedQuery, AllArgsConstructor, List, Long (+35 more)
 
 ### Community 26 - "Frontend README Tooling"
 Cohesion: 0.40
@@ -313,36 +320,36 @@ Cohesion: 0.28
 Nodes (9): obtenerUsuarios, FiltroUsuariosDto, UsuarioDto, Usuario, mapUsuarioDto(), obtenerUsuarios(), initialState, usuarioSlice (+1 more)
 
 ### Community 28 - "WebSocket STOMP Config"
-Cohesion: 0.20
-Nodes (12): AllArgsConstructor, Boolean, Builder, Data, Entity, LocalDateTime, Long, Usuario (+4 more)
+Cohesion: 0.29
+Nodes (10): AllArgsConstructor, Boolean, Builder, Data, Entity, LocalDateTime, Long, NoArgsConstructor (+2 more)
 
 ### Community 29 - "JWT Helper Imports"
-Cohesion: 0.20
-Nodes (13): AllArgsConstructor, Builder, Data, Entity, Long, NoArgsConstructor, String, Usuario (+5 more)
+Cohesion: 0.24
+Nodes (11): AllArgsConstructor, Builder, Data, Entity, Long, NoArgsConstructor, String, Usuario (+3 more)
 
 ### Community 30 - "Vite Logo Asset"
-Cohesion: 0.27
-Nodes (11): TipoSolicitud, AllArgsConstructor, Builder, Data, Entity, LocalDateTime, Long, NoArgsConstructor (+3 more)
+Cohesion: 0.29
+Nodes (11): AllArgsConstructor, Builder, Data, Entity, LocalDateTime, Long, NoArgsConstructor, String (+3 more)
 
 ### Community 31 - "Hero Visual Asset"
 Cohesion: 0.44
 Nodes (8): Solid black background, Dashed vertical connecting lines, Hero visual, Isometric stacked platforms, Layer stack platform motif, Purple crystalline glow, Solid glowing bottom slab, Wireframe top layer
 
 ### Community 32 - "Frontend Red Network"
-Cohesion: 0.26
-Nodes (8): AllArgsConstructor, Builder, Data, LocalDateTime, Long, String, KycFileDto, KycFileMapper
+Cohesion: 0.19
+Nodes (13): AllArgsConstructor, Builder, Data, LocalDateTime, Long, String, KycFileDto, KycFileMapper (+5 more)
 
 ### Community 33 - "Auth Success Messages"
-Cohesion: 0.35
-Nodes (6): UsuariosScreen(), usePerfil(), PerfilScreen(), useUsuarios(), AppDispatch, RootState
+Cohesion: 0.16
+Nodes (12): AuthView, UsuariosScreen(), usePerfil(), PerfilScreen(), useRed(), niveles, RedScreen(), useUsuarios() (+4 more)
 
 ### Community 34 - "Frontend Index Shell"
-Cohesion: 0.27
-Nodes (6): AllArgsConstructor, List, Long, Service, String, KycService
+Cohesion: 0.19
+Nodes (10): FindKycFileByCurrentUser, AllArgsConstructor, List, Service, AllArgsConstructor, List, Long, Service (+2 more)
 
 ### Community 35 - "React Logo Asset"
-Cohesion: 0.54
-Nodes (7): Atom motif, Three elliptical atomic orbitals, Central circular nucleus, Cyan fill (#00D8FF), Iconify logos mark, React brand / technology mark, React logo
+Cohesion: 0.17
+Nodes (9): SolicitudCompraPaqueteMapper, AllArgsConstructor, Long, Service, Transactional, RechazarSolicitudCompraPaqueteUseCase, ExtendWith, Test (+1 more)
 
 ### Community 36 - "Vite React Plugins"
 Cohesion: 0.20
@@ -358,7 +365,7 @@ Nodes (4): String, KayroApplication, springapplication, SpringBootApplication
 
 ### Community 39 - "Spring Boot Tests"
 Cohesion: 0.60
-Nodes (3): KayroApplicationTests, SpringBootTest, Test
+Nodes (3): Test, KayroApplicationTests, SpringBootTest
 
 ### Community 53 - "KycFile"
 Cohesion: 0.31
@@ -393,8 +400,8 @@ Cohesion: 0.29
 Nodes (6): AGENTS.md — Kayro, Arranque, Comandos, Fuentes de verdad, Reglas duras, Stack real (no usar el stack Node/Express legacy)
 
 ### Community 61 - "FindKycFileByEstado.java"
-Cohesion: 0.48
-Nodes (5): FindKycFileByEstado, AllArgsConstructor, List, Service, EstadoKyc
+Cohesion: 0.22
+Nodes (10): Data, Double, Entity, EqualsAndHashCode, Table, Usuario, SolicitudCompraPaquete, AprobarSolicitudCompraPaqueteUseCaseTest (+2 more)
 
 ### Community 62 - "Comando: `desarrollo-backend`"
 Cohesion: 0.29
@@ -413,8 +420,8 @@ Cohesion: 0.29
 Nodes (7): Conceptos, Consulta, Fuera de alcance actual, Implicaciones técnicas, Negocio — Red de referidos, Objetivo, Reglas al registrar
 
 ### Community 66 - "KycVerificationCard.tsx"
-Cohesion: 0.29
-Nodes (5): acceptedTypes, DocumentErrors, DocumentId, DocumentNames, documents
+Cohesion: 0.30
+Nodes (8): obtenerRed, RedUsuarioDto, RedUsuario, mapRedUsuarioDto(), obtenerRed(), initialState, redSlice, RedState
 
 ### Community 67 - "graphify reference: query, path, explain"
 Cohesion: 0.33
@@ -425,8 +432,8 @@ Cohesion: 0.53
 Nodes (4): Data, MultipartFile, SaveFile, TipoKycFile
 
 ### Community 69 - "FindKycFileByCurrentUser.java"
-Cohesion: 0.53
-Nodes (4): FindKycFileByCurrentUser, AllArgsConstructor, List, Service
+Cohesion: 0.24
+Nodes (8): Long, Perfil, PerfilRepository, List, Long, String, KycFIlesRepository, JpaRepository
 
 ### Community 70 - "Comando: `desarrollo-fullstack`"
 Cohesion: 0.33
@@ -449,8 +456,8 @@ Cohesion: 0.33
 Nodes (6): Arquitectura, Datos y contratos, Decisiones, Documentación Kayro, Negocio, Para el agente (empezar aquí)
 
 ### Community 75 - "ApiErrorToast.tsx"
-Cohesion: 0.40
-Nodes (3): ApiErrorNotification, ToastMessage, store
+Cohesion: 0.29
+Nodes (10): AllArgsConstructor, Builder, Data, Double, LocalDateTime, Long, String, SolicitudCompraPaqueteDto (+2 more)
 
 ### Community 76 - "Comando: `desarrollo-dtos`"
 Cohesion: 0.40
@@ -481,8 +488,8 @@ Cohesion: 0.50
 Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphify reference: incremental update and cluster-only
 
 ### Community 83 - "SolicitudCompraLicencia"
-Cohesion: 0.83
-Nodes (3): Entity, Table, SolicitudCompraLicencia
+Cohesion: 0.27
+Nodes (6): AllArgsConstructor, List, Long, Pageable, Service, SolicitudCompraPaqueteService
 
 ### Community 84 - "SolicitudRetiro"
 Cohesion: 0.83
@@ -492,6 +499,34 @@ Nodes (3): Entity, Table, SolicitudRetiro
 Cohesion: 0.50
 Nodes (4): Base de datos — Persistencia JPA, Modelo actual (Identidad), Reglas para agentes, Variables
 
+### Community 167 - "JwtHelper.java"
+Cohesion: 0.18
+Nodes (10): Service, Date, decoders, Function, hashmap, jwts, Key, keys (+2 more)
+
+### Community 168 - "GetSolicitudesCompraPaqueteByCurrentUserQuery.java"
+Cohesion: 0.33
+Nodes (6): GetSolicitudesCompraPaqueteByCurrentUserQuery, AllArgsConstructor, List, Service, Transactional, Long
+
+### Community 169 - "AprobarSolicitudCompraPaqueteUseCase.java"
+Cohesion: 0.33
+Nodes (6): AprobarSolicitudCompraPaqueteUseCase, AllArgsConstructor, Long, Service, Transactional, localdatetime
+
+### Community 170 - "UsuarioRepository"
+Cohesion: 0.39
+Nodes (6): Long, String, Usuario, UsuarioRepository, JpaSpecificationExecutor, Optional
+
+### Community 171 - "SolicitudCompraPaqueteRepository.java"
+Cohesion: 0.39
+Nodes (5): List, Long, Pageable, SolicitudCompraPaqueteRepository, Query
+
+### Community 172 - ".toDto"
+Cohesion: 0.40
+Nodes (3): Perfil, PerfilDto, PerfilMapper
+
+### Community 173 - ".getAuthorities"
+Cohesion: 0.50
+Nodes (3): Override, Collection, GrantedAuthority
+
 ## Knowledge Gaps
 - **363 isolated node(s):** `recordToolUse.sh script`, `com:kayro`, `AuthSucces`, `GetReferidodByProfundidadQuery`, `CambiarPasswordUseCase` (+358 more)
   These have ≤1 connection - possible missing edges or undocumented components.
@@ -500,17 +535,17 @@ Nodes (4): Base de datos — Persistencia JPA, Modelo actual (Identidad), Reglas
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Page` connect `User List Filtering` to `API Client Base`?**
-  _High betweenness centrality (0.081) - this node is a cross-community bridge._
-- **Why does `ApiResponseWrapper` connect `Auth Error Codes` to `API Client Base`, `Usuario Controller API`, `Auth Login Controller`, `Frontend Perfil Layer`?**
-  _High betweenness centrality (0.072) - this node is a cross-community bridge._
-- **Why does `ApiBase` connect `API Client Base` to `Frontend Auth UI`, `Auth Success Messages`, `Maven Wrapper Script`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
+- **Why does `Page` connect `User List Filtering` to `API Client Base`, `SolicitudCompraLicencia`, `SolicitudCompraPaqueteRepository.java`, `TS App Compiler Options`?**
+  _High betweenness centrality (0.118) - this node is a cross-community bridge._
+- **Why does `ApiResponseWrapper` connect `Auth Error Codes` to `API Client Base`, `User List Filtering`, `Auth Login Controller`, `Frontend Perfil Layer`, `TS App Compiler Options`?**
+  _High betweenness centrality (0.076) - this node is a cross-community bridge._
+- **Why does `react` connect `Frontend Dependencies` to `Auth Screen Layout`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Are the 3 inferred relationships involving `Usuario` (e.g. with `.approvalReplacesCurrentPackageAndMarksRequestApproved()` and `.createsPendingRequestWithCalculatedAmountAndDescription()`) actually correct?**
+  _`Usuario` has 3 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 4 inferred relationships involving `SolicitudCompraPaquete` (e.g. with `.execute()` and `.approvalReplacesCurrentPackageAndMarksRequestApproved()`) actually correct?**
+  _`SolicitudCompraPaquete` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `recordToolUse.sh script`, `com:kayro`, `AuthSucces` to the rest of the system?**
   _376 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Frontend Auth UI` be split into smaller, more focused modules?**
-  _Cohesion score 0.06586538461538462 - nodes in this community are weakly interconnected._
-- **Should `API Client Base` be split into smaller, more focused modules?**
-  _Cohesion score 0.1048780487804878 - nodes in this community are weakly interconnected._
-- **Should `Frontend Dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.05314009661835749 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1425287356321839 - nodes in this community are weakly interconnected._
