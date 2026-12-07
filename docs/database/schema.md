@@ -26,6 +26,24 @@ Usuario ↔ Usuario vía RelacionRed (closure: ancestro, descendiente, profundid
 
 Enums relevantes: `Rol`, `TipoRango` en `domain/identidad/usuario/enums`.
 
+## Modelo Support
+
+```text
+SupportCategory 1──* SupportTicket
+SupportTicket 1──* SupportMessage 1──* SupportAttachment
+SupportTicket 1──* SupportAssignment
+```
+
+| Entidad | Tabla / notas |
+|---------|----------------|
+| `SupportCategory` | `support_categories` — `name`, `description`, `active` |
+| `SupportTicket` | `support_tickets` — `user_id` (Long, sin FK JPA a Usuario), `subject`, `status`, `priority`, `category_id`, timestamps, `resolved_at`; índices `user_id`, `status` |
+| `SupportMessage` | `support_messages` — `ticket_id`, `sender_id` (Long), `content`, `type`, `created_at`, `read_at` |
+| `SupportAttachment` | `support_attachments` — `message_id`, `fileName`, `fileUrl`, `contentType`, `uploaded_at` |
+| `SupportAssignment` | `support_assignments` — `ticket_id`, `admin_id` (Long, admin Identity), `assigned_at`, `ended_at` |
+
+Enums: `TicketStatus`, `TicketPriority`, `MessageType` en `domain/support/enums`. Identity solo se referencia por IDs; no hay `@ManyToOne` a `Usuario`.
+
 ## Reglas para agentes
 
 1. Persistencia vía entidades + `JpaRepository` / `JpaSpecificationExecutor` en **Domain** (estilo actual del repo).

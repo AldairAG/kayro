@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/domain/hisotrial/Transaccion.java": {
-    "mtime": 1796666375.0135968,
-    "seen": 1796666436.634027,
-    "ast_hash": "45e6f986d1f9800f21c3948885d01e4d",
+    "mtime": 1796667749.3225596,
+    "seen": 1796668357.0037885,
+    "ast_hash": "ea5da33c0db9b998e8e13b41e9d435a8",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/domain/hisotrial/TransaccionRepository.java": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/domain/hisotrial/enums/ConceptoTransaccion.java": {
-    "mtime": 1796667086.7130075,
-    "seen": 1796667221.1905205,
-    "ast_hash": "3b9dc6cb6be3cb452f18666779434ce0",
+    "mtime": 1796668298.848743,
+    "seen": 1796668357.0037975,
+    "ast_hash": "9a43f8966f005390f285a0d11c5f1a8e",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/domain/hisotrial/enums/TipoTransaccion.java": {
@@ -498,9 +498,9 @@
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/domain/identidad/usuario/Usuario.java": {
-    "mtime": 1796664409.5015283,
-    "seen": 1796666436.6340432,
-    "ast_hash": "d3be33165338bab3d45eb349880dcd07",
+    "mtime": 1796667495.470158,
+    "seen": 1796668357.0038233,
+    "ast_hash": "0fda042e19dafbda27e65b5167676ab2",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/domain/identidad/usuario/UsuarioRepository.java": {
@@ -1467,6 +1467,90 @@
     "mtime": 1796667107.929523,
     "seen": 1796667221.1906385,
     "ast_hash": "1f0c7f6331d65ac679d47feccae353e5",
+    "semantic_hash": ""
+  },
+  "backend/src/main/java/com/kayro/aplication/financiero/controller/FacturaController.java": {
+    "mtime": 1796668313.9846103,
+    "seen": 1796668357.0034268,
+    "ast_hash": "9e602d809bc4803733b8a1a6e648e777",
+    "semantic_hash": ""
+  },
+  "backend/src/main/java/com/kayro/aplication/financiero/dto/CrearFacturaRequest.java": {
+    "mtime": 1796668300.1547384,
+    "seen": 1796668357.0034556,
+    "ast_hash": "0bb739824bdd9b9784d410cf3f91ff76",
+    "semantic_hash": ""
+  },
+  "backend/src/main/java/com/kayro/aplication/financiero/dto/FacturaDto.java": {
+    "mtime": 1796668301.100473,
+    "seen": 1796668357.0034611,
+    "ast_hash": "fe97f6c9f2e69c1b73744ed5e048f5d3",
+    "semantic_hash": ""
+  },
+  "backend/src/main/java/com/kayro/aplication/financiero/dto/PagarFacturaRequest.java": {
+    "mtime": 1796668300.4608781,
+    "seen": 1796668357.0034668,
+    "ast_hash": "45ea930f885ee13eb47186b7a0e8fe37",
+    "semantic_hash": ""
+  },
+  "backend/src/main/java/com/kayro/aplication/financiero/mapper/FacturaMapper.java": {
+    "mtime": 1796668311.4950354,
+    "seen": 1796668357.0035355,
+    "ast_hash": "e611911ac11c3707c39920e8ef1cd079",
+    "semantic_hash": ""
+  },
+  "backend/src/main/java/com/kayro/aplication/financiero/query/GetMisFacturasQuery.java": {
+    "mtime": 1796668307.62773,
+    "seen": 1796668357.0035613,
+    "ast_hash": "4976e35635ea828eae4700bd303acded",
+    "semantic_hash": ""
+  },
+  "backend/src/main/java/com/kayro/aplication/financiero/usecase/CrearFacturaUseCase.java": {
+    "mtime": 1796668328.8500538,
+    "seen": 1796668357.0036037,
+    "ast_hash": "9175bf60c3e806b26380442b31a9f2e1",
+    "semantic_hash": ""
+  },
+  "backend/src/main/java/com/kayro/aplication/financiero/usecase/PagarFacturaUseCase.java": {
+    "mtime": 1796668307.007744,
+    "seen": 1796668357.0036132,
+    "ast_hash": "623ab7a576b294d7990cdd31b8c7d1fc",
+    "semantic_hash": ""
+  },
+  "backend/src/main/java/com/kayro/domain/financiero/facturas/Factura.java": {
+    "mtime": 1796668328.8500538,
+    "seen": 1796668357.0037158,
+    "ast_hash": "57dd09e1acdc5e8aebea4e2114d7ce25",
+    "semantic_hash": ""
+  },
+  "backend/src/main/java/com/kayro/domain/financiero/facturas/FacturaRepository.java": {
+    "mtime": 1796668296.7299116,
+    "seen": 1796668357.003719,
+    "ast_hash": "015d26e7e76f511eb87a0a08f336e9f2",
+    "semantic_hash": ""
+  },
+  "backend/src/main/java/com/kayro/domain/financiero/facturas/FacturaService.java": {
+    "mtime": 1796668297.4869857,
+    "seen": 1796668357.003722,
+    "ast_hash": "7781c8440a2201b1031773a78dd76d99",
+    "semantic_hash": ""
+  },
+  "backend/src/main/java/com/kayro/domain/financiero/facturas/error/FacturaErrors.java": {
+    "mtime": 1796668298.3450506,
+    "seen": 1796668357.0037246,
+    "ast_hash": "54e345c237fd902da19894f8773e0abe",
+    "semantic_hash": ""
+  },
+  "backend/src/test/java/com/kayro/aplication/financiero/usecase/CrearFacturaUseCaseTest.java": {
+    "mtime": 1796668317.0369644,
+    "seen": 1796668357.0038657,
+    "ast_hash": "e4e5725554f8bf80c806991ea66358df",
+    "semantic_hash": ""
+  },
+  "backend/src/test/java/com/kayro/aplication/financiero/usecase/PagarFacturaUseCaseTest.java": {
+    "mtime": 1796668328.8605835,
+    "seen": 1796668357.0038712,
+    "ast_hash": "b7c56530be3407e063d728c2f71eb87f",
     "semantic_hash": ""
   },
   "frontend/package-lock.json": {
