@@ -9,7 +9,9 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+import com.kayro.domain.financiero.facturas.Factura;
 import com.kayro.domain.financiero.paquetes.Paquete;
+import com.kayro.domain.financiero.wallet.Wallet;
 import com.kayro.domain.identidad.perfil.Perfil;
 import com.kayro.domain.identidad.usuario.enums.Rol;
 import com.kayro.domain.identidad.usuario.enums.TipoRango;
@@ -83,6 +85,10 @@ public class Usuario implements UserDetails {
     @Builder.Default
     private List<Usuario> referidosDirectos = new ArrayList<>();
 
+    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<Factura> facturas = new ArrayList<>();
+
     // RELACIONES
 
     @OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -94,6 +100,15 @@ public class Usuario implements UserDetails {
 
     @OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     private Paquete paquete;
+
+    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<Wallet> wallets = new ArrayList<>();
+
+    public void addWallet(Wallet wallet) {
+        this.wallets.add(wallet);
+        wallet.setUsuario(this);
+    }
 
     public void setPerfil(Perfil perfil) {
         this.perfil = perfil;
@@ -107,6 +122,11 @@ public class Usuario implements UserDetails {
         if (paquete != null) {
             paquete.setUsuario(this);
         }
+    }
+
+    public void addFactura(Factura factura) {
+        this.facturas.add(factura);
+        factura.setUsuario(this);
     }
 
     // UserDetails implementation

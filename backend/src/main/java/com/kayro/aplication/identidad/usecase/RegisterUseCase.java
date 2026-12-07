@@ -1,5 +1,6 @@
 package com.kayro.aplication.identidad.usecase;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -8,6 +9,8 @@ import org.springframework.stereotype.Service;
 import com.kayro.aplication.identidad.dto.AuthRequest;
 import com.kayro.aplication.identidad.dto.JwtResponse;
 import com.kayro.aplication.identidad.error.AuthErrors;
+import com.kayro.domain.financiero.wallet.Wallet;
+import com.kayro.domain.financiero.wallet.enums.TipoWallet;
 import com.kayro.domain.identidad.perfil.Perfil;
 import com.kayro.domain.identidad.red.RedService;
 import com.kayro.domain.identidad.usuario.Usuario;
@@ -67,6 +70,25 @@ public class RegisterUseCase {
                 .rango(TipoRango.RANGO_0)
                 .patrocinador(patrocinador)
                 .build();
+
+        Wallet walletDividendo = Wallet.builder()
+                .nombre("Dividendo")
+                .tipo(TipoWallet.WALLET_DIVIDENDO)
+                .saldo(BigDecimal.ZERO)
+                .activo(true)
+                .esInteresCompuesto(true)
+                .build();
+                
+        Wallet walletComision = Wallet.builder()
+                .nombre("Comision")
+                .tipo(TipoWallet.WALLET_COMISION)
+                .saldo(BigDecimal.ZERO)
+                .activo(true)
+                .esInteresCompuesto(true)
+                .build();
+                
+        usuario.addWallet(walletDividendo);
+        usuario.addWallet(walletComision);
         
         usuario.setPerfil(perfil);
 
