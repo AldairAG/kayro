@@ -1,0 +1,311 @@
+@startuml Soporte - secuencia
+title Soporte (tickets) — entrada / salida
+
+actor "Usuario" as User
+actor "Administrador" as Admin
+participant "Frontend" as FE
+participant "API support\n/api/support" as API
+database "Persistencia" as DB
+participant "FileStorage\nuploads/support" as FS
+
+== Administrar categorías (admin) ==
+
+Admin -> FE: Alta / edición de categoría
+FE -> API: POST /categories  o  PATCH /categories/{categoryId}
+note right of FE
+  **Entra (crear)**
+  name
+  description (opcional)
+
+  **Entra (actualizar)**
+  categoryId (path)
+  name? / description? / active?
+  (JWT ROLE_ADMINISTRADOR)
+end note
+
+API -> DB: Guarda SupportCategory
+
+alt OK 201 / 200
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    id, name, description, active
+  end note
+  FE --> Admin: Categoría guardada
+else Error
+  API --> FE: success false + codeError + message
+  note left of API
+    SUPPORT_CATEGORIA_NO_ENCONTRADA
+    401 / 403 / validacion body
+  end note
+end
+
+== Listar categorías activas ==
+
+User -> FE: Abrir formulario de ticket
+FE -> API: GET /categories JWT
+note right of FE
+  **Entra**
+  (solo JWT)
+end note
+
+alt OK 200
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    List<SupportCategoryDto>
+    solo active = true
+    id, name, description, active
+  end note
+end
+
+== Crear ticket ==
+
+User -> FE: Asunto + categoría + descripción
+FE -> API: POST /tickets JWT + body
+note right of FE
+  **Entra**
+  subject
+  categoryId
+  description
+  priority? (default MEDIUM)
+end note
+
+API -> DB: Valida categoría activa
+API -> DB: Guarda SupportTicket OPEN
+API -> DB: Guarda primer SupportMessage TEXT
+note right of API
+  ticket.userId = currentUserId
+  status = OPEN
+  mensaje.senderId = currentUserId
+  mensaje.content = description
+end note
+
+alt OK 201
+  API --> FE: envelope success
+  note left of API
+    **Sale (data) SupportTicketDto detalle**
+    id, userId, subject
+    status = OPEN
+    priority, categoryId, categoryName
+    createdAt, updatedAt, resolvedAt = null
+    messages[] (mensaje inicial TEXT)
+    assignments[] (vacío)
+
+    **Efectos laterales**
+    SupportTicket + SupportMessage persistidos
+  end note
+  FE --> User: Ticket creado
+else Error
+  API --> FE: success false + codeError + message
+  note left of API
+    SUPPORT_CATEGORIA_NO_ENCONTRADA
+    SUPPORT_CATEGORIA_INACTIVA
+    401 JWT / validacion body
+  end note
+  FE --> User: Mostrar error
+end
+
+== Listar / detalle ==
+
+User -> FE: Ver mis tickets
+FE -> API: GET /tickets/mios JWT
+note right of FE
+  **Entra**
+  (solo JWT)
+end note
+
+alt OK 200
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    List resumen SupportTicketDto
+    (sin messages / assignments)
+  end note
+end
+
+Admin -> FE: Inbox de soporte
+FE -> API: GET /tickets?status=&pagina=&tamanio=
+note right of FE
+  **Entra**
+  status? (TicketStatus)
+  pagina (default 0)
+  tamanio (default 10)
+  JWT ROLE_ADMINISTRADOR
+end note
+
+alt OK 200
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    Page<SupportTicketDto> resumen
+  end note
+end
+
+User -> FE: Abrir ticket
+FE -> API: GET /tickets/{ticketId} JWT
+note right of FE
+  **Entra**
+  ticketId (path)
+  (dueño del ticket o ADMINISTRADOR)
+end note
+
+alt OK 200
+  API --> FE: envelope success
+  note left of API
+    **Sale (data) detalle**
+    ticket + messages[] + attachments[]
+    + assignments[] (adminId, assignedAt, endedAt)
+  end note
+else Error
+  API --> FE: success false + codeError
+  note left of API
+    SUPPORT_TICKET_NO_ENCONTRADO
+    SUPPORT_ACCESO_DENEGADO
+  end note
+end
+
+== Cambiar estado (admin) ==
+
+Admin -> FE: Cambia estado del ticket
+FE -> API: PATCH /tickets/{ticketId}/status JWT + body
+note right of FE
+  **Entra**
+  ticketId (path)
+  status (TicketStatus)
+  JWT ROLE_ADMINISTRADOR
+end note
+
+API -> DB: Valida transición permitida
+note right of API
+  OPEN → IN_PROGRESS
+  IN_PROGRESS → WAITING_USER | RESOLVED
+  WAITING_USER → IN_PROGRESS | RESOLVED
+  RESOLVED → CLOSED
+  CLOSED → (terminal)
+end note
+
+alt status = IN_PROGRESS
+  API -> DB: Cierra assignment activo (endedAt)
+  API -> DB: Crea SupportAssignment adminId = currentUser
+else status = RESOLVED
+  API -> DB: set resolvedAt
+else status = CLOSED
+  API -> DB: Cierra assignment activo
+end
+
+API -> DB: Actualiza ticket.status + updatedAt
+
+alt OK 200
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    SupportTicketDto detalle
+    status actualizado
+    assignments[] si hubo IN_PROGRESS
+
+    **Efectos laterales**
+    SupportAssignment histórico
+    resolvedAt si RESOLVED
+  end note
+  FE --> Admin: Estado actualizado
+else Error
+  API --> FE: success false + codeError + message
+  note left of API
+    SUPPORT_TICKET_NO_ENCONTRADO
+    SUPPORT_TRANSICION_ESTADO_INVALIDA
+    401 / 403
+  end note
+end
+
+== Conversación (mensajes) ==
+
+User -> FE: Responde en su ticket
+Admin -> FE: Contesta el ticket
+FE -> API: POST /tickets/{ticketId}/messages JWT + body
+note right of FE
+  **Entra**
+  ticketId (path)
+  content
+  (dueño → mensaje de usuario;
+   ADMINISTRADOR → respuesta de staff)
+end note
+
+API -> DB: Valida acceso y ticket no CLOSED/RESOLVED
+API -> DB: Guarda SupportMessage TEXT
+note right of API
+  Si usuario responde en WAITING_USER
+  → status pasa a IN_PROGRESS
+end note
+
+alt OK 201
+  API --> FE: envelope success
+  note left of API
+    **Sale (data) SupportMessageDto**
+    id, ticketId, senderId
+    content, type = TEXT
+    createdAt, readAt = null
+    attachments[] (vacío)
+
+    **Efectos laterales**
+    ticket.updatedAt
+    posible status WAITING_USER → IN_PROGRESS
+  end note
+else Error
+  API --> FE: success false + codeError + message
+  note left of API
+    SUPPORT_TICKET_NO_ENCONTRADO
+    SUPPORT_TICKET_CERRADO
+    SUPPORT_ACCESO_DENEGADO
+    401 / validacion body
+  end note
+end
+
+== Adjuntar archivo a mensaje ==
+
+User -> FE: Adjunta archivo
+FE -> API: POST /messages/{messageId}/attachments\nmultipart file
+note right of FE
+  **Entra**
+  messageId (path)
+  file (multipart)
+  (emisor del mensaje, dueño del ticket o admin)
+end note
+
+API -> FS: storeFile(..., dir = support)
+API -> DB: Guarda SupportAttachment
+API -> DB: ticket.updatedAt
+
+alt OK 201
+  API --> FE: envelope success
+  note left of API
+    **Sale (data) SupportAttachmentDto**
+    id, messageId
+    fileName, fileUrl (support/...)
+    contentType, uploadedAt
+
+    **Efectos laterales**
+    archivo físico en uploads/support
+  end note
+else Error
+  API --> FE: success false + codeError + message
+  note left of API
+    SUPPORT_MENSAJE_NO_ENCONTRADO
+    SUPPORT_ARCHIVO_INVALIDO
+    SUPPORT_TICKET_CERRADO
+    SUPPORT_ACCESO_DENEGADO
+  end note
+end
+
+== Cierre ==
+
+note over User, DB
+  Flujo típico de estados:
+  OPEN → IN_PROGRESS → (WAITING_USER ↔ IN_PROGRESS)
+  → RESOLVED → CLOSED
+
+  Support solo guarda userId / senderId / adminId (Long).
+  Identity es dueña de Usuario; no hay FK JPA a Usuario.
+end note
+
+@enduml

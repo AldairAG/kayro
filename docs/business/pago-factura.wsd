@@ -1,0 +1,121 @@
+@startuml Pago con factura - secuencia
+title Pago con factura — entrada / salida
+
+actor "Beneficiario" as Ben
+actor "Pagador" as Pag
+participant "Frontend" as FE
+participant "API facturas\n/api/financiero/facturas" as API
+database "Persistencia" as DB
+
+== Crear factura ==
+
+Ben -> FE: Selecciona tipoPaquete
+FE -> API: POST / JWT + body
+note right of FE
+  **Entra**
+  tipoPaquete
+end note
+
+API -> DB: Guarda Factura PENDIENTE
+note right of API
+  monto = costo + (costo * 0.05)
+  codigo = fac-XXXX (post-id)
+end note
+
+alt OK 201
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    id, codigo
+    monto, tipoPaquete
+    estadoSolicitud = PENDIENTE
+    createdAt, updatedAt
+    beneficiarioId, beneficiarioUsername
+    pagadorId / pagadorUsername = null
+  end note
+  FE --> Ben: Muestra codigo de factura
+else Error
+  API --> FE: success false + codeError + message
+  note left of API
+    401 JWT
+    validacion body (tipoPaquete)
+  end note
+  FE --> Ben: Mostrar error
+end
+
+== Pagar factura ==
+
+Pag -> FE: Ingresa codigo + elige wallet
+FE -> API: POST /pagar JWT + body + header
+note right of FE
+  **Entra**
+  codigo
+  walletId
+  Accept-Language (opcional, default en)
+end note
+
+API -> DB: Carga Factura por codigo
+API -> DB: Valida PENDIENTE / no propia / saldo
+API -> DB: Debita wallet del pagador
+API -> DB: Actualiza Paquete del beneficiario
+API -> DB: Crea Transaccion PAGO_FACTURA (historial pagador)
+API -> DB: Factura APROBADA + set pagador
+
+alt OK 200
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    id, codigo
+    monto, tipoPaquete
+    estadoSolicitud = APROBADA
+    createdAt, updatedAt
+    beneficiarioId, beneficiarioUsername
+    pagadorId, pagadorUsername
+
+    **Efectos laterales**
+    wallet.saldo -= monto
+    beneficiario.paquete = tipoPaquete
+    historial pagador:
+      concepto PAGO_FACTURA
+      tipo RETIRO
+      descripcion ES/EN
+      (ej. pago factura fac-0105 para luis luna)
+  end note
+  FE --> Pag: Pago confirmado
+else Error
+  API --> FE: success false + codeError + message
+  note left of API
+    FACTURA_NO_ENCONTRADA
+    FACTURA_NO_PENDIENTE
+    PAGO_PROPIA_FACTURA
+    FACTURA_SALDO_INSUFICIENTE
+    WALLET_NO_PERTENECE_AL_USUARIO
+    WALLET_NO_ENCONTRADA
+    401 JWT / validacion body
+  end note
+  FE --> Pag: Mostrar error
+end
+
+== Listar mis facturas (generadas) ==
+
+Ben -> FE: Ver mis facturas
+FE -> API: GET /mias JWT
+note right of FE
+  **Entra**
+  (solo JWT)
+end note
+
+alt OK 200
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    List<FacturaDto>
+    (mismas campos que crear/pagar)
+  end note
+  FE --> Ben: Lista de facturas
+else Error
+  API --> FE: 401 JWT
+  FE --> Ben: Mostrar error
+end
+
+@enduml

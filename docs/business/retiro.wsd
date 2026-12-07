@@ -1,0 +1,188 @@
+@startuml Retiro - secuencia
+title Solicitud de retiro — entrada / salida
+
+actor "Usuario" as User
+actor "Administrador" as Admin
+participant "Frontend" as FE
+participant "API retiros\n/api/financiero/solicitudes/retiro" as API
+database "Persistencia" as DB
+
+== Crear solicitud de retiro ==
+
+User -> FE: Elige wallet + monto a retirar
+FE -> API: POST / JWT + body
+note right of FE
+  **Entra**
+  walletId
+  monto (> 0)
+end note
+
+API -> DB: Carga wallet del current user
+API -> DB: Valida pertenencia y saldo >= monto
+note right of API
+  COMISION = 0.05 (final)
+  comision = monto * 0.05
+  montoNeto = monto - comision
+end note
+API -> DB: Debita wallet.saldo -= monto
+API -> DB: Guarda SolicitudRetiro PENDIENTE
+note right of API
+  Persiste también saldoAnterior
+  (saldo antes del débito)
+end note
+
+alt OK 201
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    id
+    tipoSolicitud = RETIRO
+    monto, comision, montoNeto
+    estadoSolicitud = PENDIENTE
+    descripcion, fechaSolicitud
+    walletId, tipoWallet
+    usuarioId, username
+
+    **Efectos laterales**
+    wallet.saldo -= monto
+    (aún no hay Transaccion en historial)
+  end note
+  FE --> User: Solicitud creada / pendiente
+else Error
+  API --> FE: success false + codeError + message
+  note left of API
+    SALDO_INSUFICIENTE
+    WALLET_NO_ENCONTRADA
+    WALLET_NO_PERTENECE_AL_USUARIO
+    401 JWT / validacion body
+  end note
+  FE --> User: Mostrar error
+end
+
+== Aprobar solicitud (admin) ==
+
+Admin -> FE: Aprueba solicitud pendiente
+FE -> API: PATCH /{solicitudId}/aprobar JWT
+note right of FE
+  **Entra**
+  solicitudId (path)
+  (JWT con ROLE_ADMINISTRADOR)
+end note
+
+API -> DB: Carga SolicitudRetiro
+API -> DB: Valida estado PENDIENTE
+API -> DB: Crea Transaccion historial
+API -> DB: Solicitud APROBADA
+
+alt OK 200
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    mismos campos SolicitudRetiroDto
+    estadoSolicitud = APROBADA
+
+    **Efectos laterales**
+    Transaccion:
+      tipo = RETIRO
+      concepto =
+        RETIRO_WALLET_DIVIDENDO
+        o RETIRO_WALLET_COMISION
+      monto = solicitud.monto
+      saldoAnterior / saldoPosterior
+      usuario + wallet
+    (saldo wallet ya fue debitado al crear)
+  end note
+  FE --> Admin: Retiro aprobado
+else Error
+  API --> FE: success false + codeError + message
+  note left of API
+    SOLICITUD_RETIRO_NO_ENCONTRADA
+    SOLICITUD_RETIRO_NO_PENDIENTE
+    401 / 403 (no admin)
+  end note
+  FE --> Admin: Mostrar error
+end
+
+== Rechazar solicitud (admin) ==
+
+Admin -> FE: Rechaza solicitud pendiente
+FE -> API: PATCH /{solicitudId}/rechazar JWT
+note right of FE
+  **Entra**
+  solicitudId (path)
+  (JWT con ROLE_ADMINISTRADOR)
+end note
+
+API -> DB: Carga SolicitudRetiro
+API -> DB: Valida estado PENDIENTE
+API -> DB: Restituye wallet.saldo += monto
+API -> DB: Solicitud RECHAZADA
+
+alt OK 200
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    mismos campos SolicitudRetiroDto
+    estadoSolicitud = RECHAZADA
+
+    **Efectos laterales**
+    wallet.saldo += solicitud.monto
+    (no se crea Transaccion)
+  end note
+  FE --> Admin: Retiro rechazado / saldo devuelto
+else Error
+  API --> FE: success false + codeError + message
+  note left of API
+    SOLICITUD_RETIRO_NO_ENCONTRADA
+    SOLICITUD_RETIRO_NO_PENDIENTE
+    401 / 403 (no admin)
+  end note
+  FE --> Admin: Mostrar error
+end
+
+== Listar mis solicitudes ==
+
+User -> FE: Ver mis retiros
+FE -> API: GET /mias JWT
+note right of FE
+  **Entra**
+  (solo JWT)
+end note
+
+alt OK 200
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    List<SolicitudRetiroDto>
+  end note
+  FE --> User: Lista de solicitudes propias
+else Error
+  API --> FE: 401 JWT
+  FE --> User: Mostrar error
+end
+
+== Listar solicitudes (admin) ==
+
+Admin -> FE: Ver cola de retiros
+FE -> API: GET /?pagina&tamanio JWT
+note right of FE
+  **Entra**
+  pagina (default 0)
+  tamanio (default 10, max 100)
+  (JWT con ROLE_ADMINISTRADOR)
+end note
+
+alt OK 200
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    Page<SolicitudRetiroDto>
+    (PENDIENTE primero, luego fecha ASC)
+  end note
+  FE --> Admin: Lista paginada
+else Error
+  API --> FE: 401 / 403
+  FE --> Admin: Mostrar error
+end
+
+@enduml

@@ -1,0 +1,224 @@
+@startuml Interes compuesto - flujo
+title Interés compuesto — entrada / salida
+
+' Fuente de verdad actual (código):
+' - domain/financiero/interescompuesto/InteresCompuesto (stub, sin @Entity ni use cases)
+' - Wallet.esInteresCompuesto (ambas wallets al registrar)
+' - ConceptoTransaccion.PAGO_INTERES_COMPUESTO
+' API / controllers / jobs: aún no implementados — este diagrama documenta el flujo de negocio previsto.
+
+actor "Usuario" as User
+actor "Sistema\n(job / scheduler)" as Job
+actor "Administrador" as Admin
+participant "Frontend" as FE
+participant "API interes compuesto\n(previsto)" as API
+database "Persistencia\nInteresCompuesto" as DB
+participant "Wallet\nesInteresCompuesto" as W
+participant "Historial\nTransaccion" as H
+
+note over DB
+  **Modelo InteresCompuesto**
+  id, saldo, interes, acumulado
+  fechaInicio, fechaFin, activo
+  createdAt, updatedAt
+end note
+
+== Prerrequisitos ==
+
+User -> DB: Usuario con Paquete activo (opcional de negocio)
+User -> W: Wallet con esInteresCompuesto = true
+note right of W
+  Al registro (RegisterUseCase):
+  WALLET_DIVIDENDO.esInteresCompuesto = true
+  WALLET_COMISION.esInteresCompuesto = true
+end note
+
+== Abrir ciclo de interés compuesto ==
+
+User -> FE: Activar / abrir ciclo
+FE -> API: POST / (previsto) JWT + body
+note right of FE
+  **Entra**
+  walletId
+  saldoInicial (> 0)
+  interes          ' tasa del ciclo (fracción o %)
+  fechaInicio
+  fechaFin         ' vencimiento del ciclo
+end note
+
+API -> W: Valida wallet del usuario y esInteresCompuesto
+API -> W: (opcional) reserva / debita capital del wallet hacia el ciclo
+API -> DB: Crea InteresCompuesto
+
+alt OK
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    id
+    saldo = saldoInicial
+    interes
+    acumulado = 0
+    fechaInicio, fechaFin
+    activo = true
+    createdAt, updatedAt
+
+    **Efectos laterales (si se reserva capital)**
+    wallet.saldo -= saldoInicial
+  end note
+  FE --> User: Ciclo abierto
+else Error
+  API --> FE: success false + codeError + message
+  note left of API
+    WALLET_NO_ENCONTRADA
+    WALLET_NO_PERTENECE_AL_USUARIO
+    WALLET_NO_INTERES_COMPUESTO
+    SALDO_INSUFICIENTE
+    FECHAS_INVALIDAS
+    401 JWT / validacion body
+  end note
+  FE --> User: Mostrar error
+end
+
+== Capitalizar (ciclo periódico) ==
+
+Job -> API: Ejecutar capitalización (previsto: cron)
+note right of Job
+  **Entra**
+  (gatillo sistema)
+  InteresCompuesto activo
+  con now ∈ [fechaInicio, fechaFin]
+end note
+
+API -> DB: Carga ciclos activos a capitalizar
+API -> DB: Por cada ciclo calcula y persiste
+
+note right of API
+  **Cálculo (compuesto)**
+  interesGenerado = saldo * interes
+  acumulado = acumulado + interesGenerado
+  saldo     = saldo + interesGenerado
+  updatedAt = now
+end note
+
+alt OK
+  API --> Job: ciclos actualizados
+  note left of API
+    **Sale (por ciclo)**
+    id
+    saldo       (capital ya capitalizado)
+    interes     (tasa usada)
+    acumulado   (interés total ganado)
+    activo = true
+    updatedAt
+
+    **No sale dinero a wallet todavía**
+    (solo crece el ciclo)
+  end note
+else Sin ciclos / error
+  API --> Job: nada que capitalizar / log error
+end
+
+== Consultar ciclo(s) ==
+
+User -> FE: Ver mi interés compuesto
+FE -> API: GET /mios (previsto) JWT
+note right of FE
+  **Entra**
+  (solo JWT)
+  filtros opcionales: activo, id
+end note
+
+alt OK
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    List / detalle InteresCompuesto:
+    id, saldo, interes, acumulado
+    fechaInicio, fechaFin, activo
+    createdAt, updatedAt
+  end note
+  FE --> User: Estado del ciclo
+else Error
+  API --> FE: 401 JWT
+  FE --> User: Mostrar error
+end
+
+== Cerrar ciclo / pagar interés ==
+
+alt Cierre automático por vencimiento
+  Job -> API: Liquidar ciclos con fechaFin <= now
+else Cierre manual (admin o usuario, según regla)
+  Admin -> FE: Liquidar ciclo
+  FE -> API: POST /{id}/liquidar (previsto) JWT
+end
+
+note right of FE
+  **Entra**
+  interesCompuestoId
+  (JWT; rol según regla de negocio)
+end note
+
+API -> DB: Carga InteresCompuesto activo
+API -> DB: Valida fechaFin / estado
+API -> W: Acredita en wallet origen (esInteresCompuesto)
+API -> H: Crea Transaccion
+API -> DB: Marca ciclo cerrado
+
+alt OK
+  API --> FE: envelope success
+  note left of API
+    **Sale (data)**
+    id
+    saldo          ' capital final del ciclo
+    interes
+    acumulado      ' interés total liquidado / capitalizado
+    fechaInicio, fechaFin
+    activo = false
+    updatedAt
+
+    **Efectos laterales**
+    wallet.saldo += montoLiquidado
+      (regla típica: acumulado, o saldo completo
+       si el capital estaba reservado en el ciclo)
+
+    historial Transaccion:
+      concepto = PAGO_INTERES_COMPUESTO
+      tipo     = DEPOSITO / INGRESO
+      monto, saldoAnterior, saldoPosterior
+      usuario, wallet
+  end note
+  FE --> User: Pago de interés confirmado
+else Error
+  API --> FE: success false + codeError + message
+  note left of API
+    INTERES_NO_ENCONTRADO
+    INTERES_NO_ACTIVO
+    INTERES_NO_VENCIDO
+    WALLET_NO_ENCONTRADA
+    401 / 403 / validacion
+  end note
+  FE --> User: Mostrar error
+end
+
+== Resumen entra → sale ==
+
+note across
+  **Abrir**
+  Entra: walletId, saldoInicial, interes, fechas
+  Sale: InteresCompuesto activo (acumulado = 0)
+
+  **Capitalizar**
+  Entra: ciclo activo + gatillo job
+  Sale: saldo↑ acumulado↑ (sin movimiento wallet)
+
+  **Consultar**
+  Entra: JWT (+ id / filtro)
+  Sale: saldo, interes, acumulado, fechas, activo
+
+  **Liquidar / pagar**
+  Entra: interesCompuestoId
+  Sale: ciclo inactivo + wallet↑ + Transaccion
+       concepto PAGO_INTERES_COMPUESTO
+end note
+
+@enduml
