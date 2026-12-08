@@ -9,6 +9,9 @@ export const routes = {
     perfil: 'perfil',
     red: 'red',
     licencias: 'licencias',
+    retiro: 'retiro',
+    facturas: 'facturas',
+    transferencias: 'transferencias',
   },
   admin: {
     usuarios: 'usuarios',

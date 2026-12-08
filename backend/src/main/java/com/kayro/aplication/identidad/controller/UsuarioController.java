@@ -5,8 +5,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.kayro.aplication.identidad.dto.PerfilDto;
 import com.kayro.aplication.identidad.dto.UsuarioDto;
+import com.kayro.aplication.identidad.dto.UsuarioActualDto;
 import com.kayro.aplication.identidad.query.GetAllUsuariosQuery;
 import com.kayro.aplication.identidad.query.GetRedQuery;
+import com.kayro.aplication.identidad.query.GetUsuarioActualQuery;
 import com.kayro.aplication.identidad.usecase.EditarPerfilUseCase;
 import com.kayro.helpers.ApiResponseWrapper;
 import com.kayro.shared.dto.FiltroDto;
@@ -32,6 +34,14 @@ public class UsuarioController {
     private final GetRedQuery getRedQuery;
 
     private final EditarPerfilUseCase editarPerfilUseCase;
+
+    private final GetUsuarioActualQuery getUsuarioActualQuery;
+
+    @GetMapping("/me")
+    public ResponseEntity<ApiResponseWrapper<UsuarioActualDto>> obtenerUsuarioActual() {
+        UsuarioActualDto usuario = getUsuarioActualQuery.execute();
+        return ResponseEntity.ok(new ApiResponseWrapper<>(true, usuario, "Usuario obtenido exitosamente", null));
+    }
 
     @PutMapping ("/perfil")
     public ResponseEntity<ApiResponseWrapper<UsuarioDto>> editarPerfil(@RequestBody PerfilDto perfilDto) {

@@ -63,7 +63,7 @@ Rutas en `routes.ts` + `App.tsx`:
 | Área | Rutas |
 |------|-------|
 | Pública | `/`, `/login`, `/register`, `/forgot-password`, `/:inviterUsername` |
-| Usuario | `/usuario/perfil`, `/usuario/red`, `/usuario/licencias` |
+| Usuario | `/usuario/perfil`, `/usuario/red`, `/usuario/licencias`, `/usuario/retiro`, `/usuario/facturas`, `/usuario/transferencias` |
 | Admin | `/admin/usuarios`, `/admin/pagos` (`ROLE_ADMINISTRADOR`) |
 
 Tras login, redirección por rol JWT (`jwtRole.ts`): admin → `/admin/usuarios`; resto → `/usuario/perfil`.  

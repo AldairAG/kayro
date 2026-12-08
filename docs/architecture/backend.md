@@ -48,6 +48,7 @@ backend/src/main/java/com/kayro/
 |--------|------|------|------|
 | POST | `/api/auth/registro` | público | `RegisterUseCase` |
 | POST | `/api/auth/login` | público | `LoginUseCase` |
+| GET | `/api/usuario/me` | JWT | `GetUsuarioActualQuery` |
 | PUT | `/api/usuario/perfil` | JWT | `EditarPerfilUseCase` |
 | GET | `/api/usuario/red/{usuarioId}` | JWT | `GetRedQuery` |
 | GET | `/api/usuario/` | JWT | `GetAllUsuariosQuery` |

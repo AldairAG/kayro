@@ -13,6 +13,9 @@ const views: { id: UsuarioView; label: string }[] = [
   { id: routes.usuario.perfil, label: 'Mi perfil' },
   { id: routes.usuario.red, label: 'Mi red' },
   { id: routes.usuario.licencias, label: 'Packs' },
+  { id: routes.usuario.retiro, label: 'Retiros' },
+  { id: routes.usuario.facturas, label: 'Facturas' },
+  { id: routes.usuario.transferencias, label: 'Transferir' },
 ]
 
 function SidebarUsuario({ activeView, collapsed, onNavigate, onToggle }: SidebarUsuarioProps) {
@@ -89,10 +92,25 @@ function SidebarUsuario({ activeView, collapsed, onNavigate, onToggle }: Sidebar
                     <circle cx="18" cy="18" r="2.5" />
                     <path d="m10.9 7.3-3.8 8.4m5.9-8.4 3.8 8.4M8.5 18h7" />
                   </>
-                ) : (
+                ) : id === routes.usuario.licencias ? (
                   <>
                     <path d="M4 8.5 12 4l8 4.5-8 4.5-8-4.5Z" />
                     <path d="M4 12.5 12 17l8-4.5M4 16.5 12 21l8-4.5" />
+                  </>
+                ) : id === routes.usuario.retiro ? (
+                  <>
+                    <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
+                    <path d="M5 16v4h14v-4" />
+                  </>
+                ) : id === routes.usuario.facturas ? (
+                  <>
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z" />
+                    <path d="M4 6h13m-8 4h7m-7 4h7" />
+                  </>
+                ) : (
+                  <>
+                    <path d="M4 8h13m0 0-3-3m3 3-3 3" />
+                    <path d="M20 16H7m0 0 3-3m-3 3 3 3" />
                   </>
                 )}
               </svg>

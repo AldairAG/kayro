@@ -1,7 +1,7 @@
 import { apiBase } from '../../../../app/api/apiBase'
-import type { FiltroUsuariosDto, UsuarioDto } from '../domain/usuario.dto'
-import type { Usuario } from '../domain/usuario.types'
-import { mapUsuarioDto } from './usuario.mapper'
+import type { FiltroUsuariosDto, UsuarioActualDto, UsuarioDto } from '../domain/usuario.dto'
+import type { Usuario, UsuarioActual } from '../domain/usuario.types'
+import { mapUsuarioActualDto, mapUsuarioDto } from './usuario.mapper'
 
 const pageSize = 100
 
@@ -30,4 +30,14 @@ export async function obtenerUsuarios(): Promise<Usuario[]> {
 
     pagina += 1
   }
+}
+
+export async function obtenerUsuarioActual(): Promise<UsuarioActual> {
+  const response = await apiBase.get<UsuarioActualDto>('/usuario/me')
+
+  if (!response.success || !response.data) {
+    throw new Error(response.message || 'No se pudo cargar el usuario actual.')
+  }
+
+  return mapUsuarioActualDto(response.data)
 }

@@ -1,8 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useDispatch } from 'react-redux'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import type { AppDispatch } from '../store'
 import Header from '../components/nav/header'
 import SidebarUsuario from '../components/nav/sidebarUsuario'
 import { routes } from '../routes'
+import { obtenerUsuarioActual } from '../features/identidad/usuario/application/query/obtenerUsuarioActual'
 
 type UsuarioView = (typeof routes.usuario)[keyof typeof routes.usuario]
 
@@ -11,6 +14,7 @@ type LayoutUsuarioProps = {
 }
 
 function LayoutUsuario({ onLogout }: LayoutUsuarioProps) {
+  const dispatch = useDispatch<AppDispatch>()
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
@@ -19,7 +23,17 @@ function LayoutUsuario({ onLogout }: LayoutUsuarioProps) {
       ? routes.usuario.red
       : location.pathname.endsWith(`/${routes.usuario.licencias}`)
         ? routes.usuario.licencias
-        : routes.usuario.perfil
+        : location.pathname.endsWith(`/${routes.usuario.retiro}`)
+          ? routes.usuario.retiro
+          : location.pathname.endsWith(`/${routes.usuario.facturas}`)
+            ? routes.usuario.facturas
+            : location.pathname.endsWith(`/${routes.usuario.transferencias}`)
+              ? routes.usuario.transferencias
+              : routes.usuario.perfil
+
+  useEffect(() => {
+    void dispatch(obtenerUsuarioActual())
+  }, [dispatch])
 
   return (
     <div className="min-h-screen bg-(--surface)">

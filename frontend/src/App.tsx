@@ -11,6 +11,9 @@ import PerfilScreen from './features/identidad/perfil/presentation/screens/Perfi
 import RedScreen from './features/identidad/red/presentation/screens/RedScreen'
 import UsuariosScreen from './features/admin/presentation/screens/UsuariosScreen'
 import LicenciasScreen from './features/financiera/paquetes/presentation/screens/Licencias'
+import RetiroScreen from './features/financiera/retiro/presentation/screens/RetiroScreen'
+import FacturaScreen from './features/financiera/factura/presentation/screens/FacturaScreen'
+import TransferenciasScreen from './features/financiera/transferencias/presentation/screens/TransferenciasScreens'
 import ConfimacionCompra from './features/admin/presentation/screens/ConfimacionCompra'
 import LandingPage from './pages/auth/ladingPage'
 import { routes } from './routes'
@@ -77,6 +80,9 @@ function AppRoutes() {
         <Route path={routes.usuario.perfil} element={<PerfilScreen />} />
         <Route path={routes.usuario.red} element={<RedScreen />} />
         <Route path={routes.usuario.licencias} element={<LicenciasScreen />} />
+        <Route path={routes.usuario.retiro} element={<RetiroScreen />} />
+        <Route path={routes.usuario.facturas} element={<FacturaScreen />} />
+        <Route path={routes.usuario.transferencias} element={<TransferenciasScreen />} />
       </Route>
       <Route
         path="/admin"
