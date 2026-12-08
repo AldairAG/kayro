@@ -14,6 +14,10 @@ import LicenciasScreen from './features/financiera/paquetes/presentation/screens
 import RetiroScreen from './features/financiera/retiro/presentation/screens/RetiroScreen'
 import FacturaScreen from './features/financiera/factura/presentation/screens/FacturaScreen'
 import TransferenciasScreen from './features/financiera/transferencias/presentation/screens/TransferenciasScreens'
+import SoporteScreen from './features/support/presentation/screens/SoporteScreen'
+import SoporteAdminScreen from './features/admin/support/presentation/screens/SoporteAdminScreen'
+import RetiroAdminScreen from './features/admin/financiera/retiro/presentation/screens/RetiroAdminScreen'
+import HistorialScreen from './features/historial/presentation/screens/HistorialScreen'
 import ConfimacionCompra from './features/admin/presentation/screens/ConfimacionCompra'
 import LandingPage from './pages/auth/ladingPage'
 import { routes } from './routes'
@@ -83,6 +87,8 @@ function AppRoutes() {
         <Route path={routes.usuario.retiro} element={<RetiroScreen />} />
         <Route path={routes.usuario.facturas} element={<FacturaScreen />} />
         <Route path={routes.usuario.transferencias} element={<TransferenciasScreen />} />
+        <Route path={routes.usuario.soporte} element={<SoporteScreen />} />
+        <Route path={routes.usuario.historial} element={<HistorialScreen />} />
       </Route>
       <Route
         path="/admin"
@@ -97,6 +103,8 @@ function AppRoutes() {
         <Route index element={<Navigate to={routes.admin.usuarios} replace />} />
         <Route path={routes.admin.usuarios} element={<UsuariosScreen />} />
         <Route path={routes.admin.pagos} element={<ConfimacionCompra />} />
+        <Route path={routes.admin.soporte} element={<SoporteAdminScreen />} />
+        <Route path={routes.admin.retiros} element={<RetiroAdminScreen />} />
       </Route>
       <Route
         path="/:inviterUsername"

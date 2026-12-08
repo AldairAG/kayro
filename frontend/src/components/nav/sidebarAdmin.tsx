@@ -7,6 +7,8 @@ type SidebarAdminProps = {
   collapsed: boolean
   onNavigateToUsers: () => void
   onNavigateToPayments: () => void
+  onNavigateToSupport: () => void
+  onNavigateToWithdrawals: () => void
   onToggle: () => void
 }
 
@@ -15,6 +17,8 @@ function SidebarAdmin({
   collapsed,
   onNavigateToUsers,
   onNavigateToPayments,
+  onNavigateToSupport,
+  onNavigateToWithdrawals,
   onToggle,
 }: SidebarAdminProps) {
   const navButtonClass = (isActive: boolean) =>
@@ -109,6 +113,52 @@ function SidebarAdmin({
               <path d="m15 15 1.5 1.5L20 13" />
             </svg>
             {!collapsed && <span className="ml-3 truncate">Gestión de Pagos</span>}
+          </button>
+          <button
+            type="button"
+            onClick={onNavigateToSupport}
+            aria-current={activeView === routes.admin.soporte ? 'page' : undefined}
+            aria-label="Soporte"
+            title={collapsed ? 'Soporte' : undefined}
+            className={navButtonClass(activeView === routes.admin.soporte)}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0"
+            >
+              <path d="M4 13v-2a8 8 0 0 1 16 0v2" />
+              <path d="M4 13H3v4h4v-4H4Zm16 0h1v4h-4v-4h3Zm-12 8h5" />
+            </svg>
+            {!collapsed && <span className="ml-3 truncate">Soporte</span>}
+          </button>
+          <button
+            type="button"
+            onClick={onNavigateToWithdrawals}
+            aria-current={activeView === routes.admin.retiros ? 'page' : undefined}
+            aria-label="Solicitudes de retiro"
+            title={collapsed ? 'Solicitudes de retiro' : undefined}
+            className={navButtonClass(activeView === routes.admin.retiros)}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0"
+            >
+              <path d="M3 9h18M5 9v10m4-10v10m6-10v10m4-10v10M3 20h18M12 3 3 8h18l-9-5Z" />
+              <path d="M12 12v4m-2-2 2 2 2-2" />
+            </svg>
+            {!collapsed && <span className="ml-3 truncate">Retiros</span>}
           </button>
         </div>
       </nav>

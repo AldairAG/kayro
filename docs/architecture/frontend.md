@@ -53,7 +53,7 @@ No llamar Axios desde componentes; no poner reglas de negocio en el slice.
 
 ## Estado global
 
-Reducers: `auth`, `perfil`, `red`, `usuario`.  
+Reducers: `auth`, `perfil`, `red`, `usuario`, `historial`.
 `apiBase.setStore(store)` para leer el token desde Redux.
 
 ## Auth / routing
@@ -63,8 +63,8 @@ Rutas en `routes.ts` + `App.tsx`:
 | Área | Rutas |
 |------|-------|
 | Pública | `/`, `/login`, `/register`, `/forgot-password`, `/:inviterUsername` |
-| Usuario | `/usuario/perfil`, `/usuario/red`, `/usuario/licencias`, `/usuario/retiro`, `/usuario/facturas`, `/usuario/transferencias` |
-| Admin | `/admin/usuarios`, `/admin/pagos` (`ROLE_ADMINISTRADOR`) |
+| Usuario | `/usuario/perfil`, `/usuario/red`, `/usuario/licencias`, `/usuario/retiro`, `/usuario/facturas`, `/usuario/transferencias`, `/usuario/soporte`, `/usuario/historial` |
+| Admin | `/admin/usuarios`, `/admin/pagos`, `/admin/soporte`, `/admin/retiros` (`ROLE_ADMINISTRADOR`) |
 
 Tras login, redirección por rol JWT (`jwtRole.ts`): admin → `/admin/usuarios`; resto → `/usuario/perfil`.  
 Un **401** limpia sesión y dispara `logout` (sin refresh token).

@@ -12,9 +12,13 @@ export const routes = {
     retiro: 'retiro',
     facturas: 'facturas',
     transferencias: 'transferencias',
+    soporte: 'soporte',
+    historial: 'historial',
   },
   admin: {
     usuarios: 'usuarios',
     pagos: 'pagos',
+    soporte: 'soporte',
+    retiros: 'retiros',
   },
 } as const

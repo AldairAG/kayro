@@ -16,6 +16,8 @@ const views: { id: UsuarioView; label: string }[] = [
   { id: routes.usuario.retiro, label: 'Retiros' },
   { id: routes.usuario.facturas, label: 'Facturas' },
   { id: routes.usuario.transferencias, label: 'Transferir' },
+  { id: routes.usuario.soporte, label: 'Soporte' },
+  { id: routes.usuario.historial, label: 'Historial' },
 ]
 
 function SidebarUsuario({ activeView, collapsed, onNavigate, onToggle }: SidebarUsuarioProps) {
@@ -107,10 +109,20 @@ function SidebarUsuario({ activeView, collapsed, onNavigate, onToggle }: Sidebar
                     <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z" />
                     <path d="M4 6h13m-8 4h7m-7 4h7" />
                   </>
-                ) : (
+                ) : id === routes.usuario.transferencias ? (
                   <>
                     <path d="M4 8h13m0 0-3-3m3 3-3 3" />
                     <path d="M20 16H7m0 0 3-3m-3 3 3 3" />
+                  </>
+                ) : id === routes.usuario.soporte ? (
+                  <>
+                    <path d="M12 18v.01M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1.9-1.7 1.3-1.7 2.7" />
+                    <circle cx="12" cy="12" r="9" />
+                  </>
+                ) : (
+                  <>
+                    <path d="M3 12a9 9 0 1 0 2.64-6.36L3 8" />
+                    <path d="M3 3v5h5m4-1v5l3 2" />
                   </>
                 )}
               </svg>

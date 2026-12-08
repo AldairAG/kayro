@@ -29,7 +29,11 @@ function LayoutUsuario({ onLogout }: LayoutUsuarioProps) {
             ? routes.usuario.facturas
             : location.pathname.endsWith(`/${routes.usuario.transferencias}`)
               ? routes.usuario.transferencias
-              : routes.usuario.perfil
+              : location.pathname.endsWith(`/${routes.usuario.soporte}`)
+                ? routes.usuario.soporte
+                  : location.pathname.endsWith(`/${routes.usuario.historial}`)
+                    ? routes.usuario.historial
+                    : routes.usuario.perfil
 
   useEffect(() => {
     void dispatch(obtenerUsuarioActual())

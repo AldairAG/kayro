@@ -1,56 +1,56 @@
-# Graph Report - kayro  (2026-12-07)
+# Graph Report - kayro  (2026-12-08)
 
 ## Corpus Check
-- 292 files · ~48,442 words
+- 336 files · ~60,895 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 6, .wsd 5, .properties 2)
 
 ## Summary
-- 1763 nodes · 4877 edges · 174 communities (75 shown, 99 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 192 edges (avg confidence: 0.85)
+- 2008 nodes · 5628 edges · 178 communities (78 shown, 100 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 212 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8713e42f`
+- Built from commit: `05c98bfc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - Frontend Auth UI
-- API Client Base
-- eslint.config.js
+- ApiBase
+- package.json
 - Kayro Brand Assets
 - Architecture Concepts
 - ApiResponseWrapper
 - AuthScreen.tsx
 - solicitudCompraPaqueteAdminApi.ts
-- Usuario
+- Usuario.java
 - Spring Security Config
-- Usuario Controller API
-- @reduxjs/toolkit
-- lombok.Data
-- org.springframework.http.ResponseEntity
-- AuthService
+- KycVerificationCard.tsx
+- HistorialScreen.tsx
+- SoporteAdminScreen.tsx
+- AgregarMensajeUseCase.java
+- PagarFacturaUseCase.java
 - TS Node Compiler Options
 - JwtAuthenticationFilter.java
-- org.springframework.transaction.annotation.Transactional
+- org.springframework.data.domain.Page
 - JWT Auth Filter
-- SupportMapper.java
-- useSolicitudRetiro.ts
+- AppException
+- main.tsx
 - Favicon Brand Mark
 - Social Icon Sprite
-- FacturaScreen.tsx
-- useSolicitudCompraPaquete.ts
+- useSoporte.ts
+- useFacturas.ts
 - useTransferencias.ts
-- org.springframework.data.domain.Page
+- org.springframework.transaction.annotation.Transactional
 - environment
 - AppError
 - with
 - Hero Visual Asset
-- FiltroDto
-- lombok.NoArgsConstructor
-- lombok.AllArgsConstructor
-- AppException
+- supportApi.ts
+- useSolicitudCompraPaquete.ts
+- LoginUseCase.java
+- Usuario
 - Vite React Plugins
 - TipoRango Enum
 - Spring Boot Entry
@@ -74,10 +74,10 @@
 - Comando: `desarrollo-frontend`
 - Comando: `testing`
 - Negocio — Red de referidos
-- react-redux
+- adminRetiros.slice.ts
 - vite.svg
-- CrearTicketUseCase.java
-- UsuarioController.java
+- RetiroScreen
+- FiltroDto
 - Comando: `desarrollo-fullstack`
 - Comando: `redisenar`
 - Protocolo — Definition of Done
@@ -88,25 +88,26 @@
 - Comando: `jpa-persistencia`
 - Agente Kayro — Catálogo de comandos
 - Negocio — Visión
-- SupportErrors
-- SolicitudRetiro
-- org.springframework.web.bind.annotation.RequestMapping
-- org.springframework.data.jpa.repository.JpaRepository
+- KAYRO_transparente.webp
+- UsuarioDto
+- RelacionRed
+- GetHistorialTransaccionesByCurrentUserQuery.java
+- GetHistorialTransaccionesByCurrentUserQueryTest.java
 - Base de datos — Persistencia JPA
 - auditoria-seguridad
 - desarrollo-backend
 - desarrollo-dtos
 - desarrollo-frontend
 - desarrollo-fullstack
-- devDependencies
+- lombok.Data
 - allowBuilds
 - jpa-persistencia
 - redisenar
 - testing
 - preflight.md
-- UsuarioService.java
+- SoporteAdminScreen.tsx
 - ActualizarKycFileUseCase.java
-- org.junit.jupiter.api.Test
+- adminSoporte.slice.ts
 - Access Token
 - ApiResponse
 - AutenticacionMiddleware
@@ -141,7 +142,7 @@
 - Usuario Aggregate
 - Vite
 - Zod
-- Factura
+- FacturaScreen.tsx
 - Babel plugin (React Compiler)
 - ESLint
 - eslint-plugin-react-dom
@@ -155,17 +156,19 @@
 - tseslint.configs.strictTypeChecked
 - tseslint.configs.stylisticTypeChecked
 - type-aware lint rules
-- index.ts
-- ConceptoTransaccion
-- package.json
-- redApi.ts
+- perfil.slice.ts
+- .handleAppException
+- react
+- SupportErrors
 - dependencies
+- Licencias.tsx
+- SidebarAdminProps
+- redApi.ts
+- AuthSucces
 - AuthErrors
-- FacturaErrors
-- TipoTransaccion
-- UsuarioService
+- lombok.AllArgsConstructor
+- LoginScreenProps
 - vite.config.ts
-- WalletErrors
 - scripts
 
 ## God Nodes (most connected - your core abstractions)
@@ -173,97 +176,97 @@
 2. `ApiResponseWrapper` - 59 edges
 3. `AppException` - 56 edges
 4. `AuthService` - 49 edges
-5. `SupportTicket` - 33 edges
-6. `ApiBase` - 30 edges
-7. `react` - 30 edges
-8. `Wallet` - 29 edges
-9. `@reduxjs/toolkit` - 29 edges
-10. `TipoPaquete` - 28 edges
+5. `@reduxjs/toolkit` - 45 edges
+6. `react` - 38 edges
+7. `ApiBase` - 34 edges
+8. `SupportTicket` - 33 edges
+9. `Wallet` - 29 edges
+10. `RootState` - 29 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `AuthenticationRoute()` --calls--> `AuthScreen()`  [EXTRACTED]
-  frontend/src/App.tsx → frontend/src/features/identidad/auth/presentation/screens/AuthScreen.tsx
-- `AppRoutes()` --calls--> `FacturaScreen()`  [EXTRACTED]
-  frontend/src/App.tsx → frontend/src/features/financiera/factura/presentation/screens/FacturaScreen.tsx
-- `AppRoutes()` --calls--> `LicenciasScreen()`  [EXTRACTED]
-  frontend/src/App.tsx → frontend/src/features/financiera/paquetes/presentation/screens/Licencias.tsx
-- `AppRoutes()` --calls--> `RetiroScreen()`  [EXTRACTED]
-  frontend/src/App.tsx → frontend/src/features/financiera/retiro/presentation/screens/RetiroScreen.tsx
-- `AppRoutes()` --calls--> `TransferenciasScreen()`  [EXTRACTED]
-  frontend/src/App.tsx → frontend/src/features/financiera/transferencias/presentation/screens/TransferenciasScreens.tsx
+- `obtenerMisTickets()` --indirect_call--> `mapSupportTicketDto()`  [INFERRED]
+  frontend/src/features/support/infrastructure/supportApi.ts → frontend/src/features/support/infrastructure/support.mapper.ts
+- `SolicitudCompraPaquete` --references--> `TipoPaquete`  [EXTRACTED]
+  backend/src/main/java/com/kayro/domain/financiero/solicitud/SolicitudCompraPaquete.java → backend/src/main/java/com/kayro/domain/financiero/paquetes/enums/TipoPaquete.java
+- `SolicitudCompraPaquete` --inherits--> `Solicitud`  [EXTRACTED]
+  backend/src/main/java/com/kayro/domain/financiero/solicitud/SolicitudCompraPaquete.java → backend/src/main/java/com/kayro/domain/financiero/solicitud/Solicitud.java
+- `SolicitudCompraPaquete` --references--> `Usuario`  [EXTRACTED]
+  backend/src/main/java/com/kayro/domain/financiero/solicitud/SolicitudCompraPaquete.java → backend/src/main/java/com/kayro/domain/identidad/usuario/Usuario.java
+- `SolicitudCompraPaqueteRequest` --references--> `TipoPaquete`  [EXTRACTED]
+  backend/src/main/java/com/kayro/aplication/financiero/dto/SolicitudCompraPaqueteRequest.java → backend/src/main/java/com/kayro/domain/financiero/paquetes/enums/TipoPaquete.java
 
 ## Import Cycles
 - None detected.
 
-## Communities (174 total, 99 thin omitted)
+## Communities (178 total, 100 thin omitted)
 
 ### Community 0 - "Frontend Auth UI"
-Cohesion: 0.13
-Nodes (21): apiBase, LoginCredentials, loginUser, RegisterCredentials, registerUser, AuthRequestDto, AuthResponseDto, AuthSessionDto (+13 more)
-
-### Community 1 - "API Client Base"
-Cohesion: 0.08
-Nodes (17): api, API_ERROR_EVENT, ApiBase, ApiErrorNotification, ApiErrorPayload, getApiErrorNotification(), isApiErrorPayload(), isPublicRoute() (+9 more)
-
-### Community 2 - "eslint.config.js"
 Cohesion: 0.15
-Nodes (12): eslint@^10.14.0, @eslint/js@^10.0.1, eslint-plugin-react-hooks@^7.1.1, eslint-plugin-react-refresh@^0.5.7, globals@^17.13.0, typescript-eslint@^8.72.1, eslint, @eslint/js (+4 more)
+Nodes (17): LoginCredentials, loginUser, RegisterCredentials, registerUser, AuthRequestDto, AuthResponseDto, AuthSessionDto, LoginRequestDto (+9 more)
+
+### Community 1 - "ApiBase"
+Cohesion: 0.09
+Nodes (14): api, ApiBase, ApiErrorPayload, getApiErrorNotification(), isApiErrorPayload(), isPublicRoute(), PUBLIC_ROUTES, storage (+6 more)
+
+### Community 2 - "package.json"
+Cohesion: 0.09
+Nodes (31): devDependencies, @babel/core@^7.29.7, babel-plugin-react-compiler@^1.0.0, eslint@^10.14.0, @eslint/js@^10.0.1, eslint-plugin-react-hooks@^7.1.1, eslint-plugin-react-refresh@^0.5.7, globals@^17.13.0 (+23 more)
 
 ### Community 3 - "Kayro Brand Assets"
-Cohesion: 0.06
-Nodes (32): react-router-dom@^7.18.7, App(), AppRoutes(), handleLogout(), AuthenticationRoute(), AuthView, Header(), HeaderProps (+24 more)
+Cohesion: 0.09
+Nodes (27): AppRoutes(), handleLogout(), AuthenticationRoute(), AuthView, Header(), HeaderProps, AdminView, SidebarAdmin() (+19 more)
 
 ### Community 4 - "Architecture Concepts"
 Cohesion: 0.04
 Nodes (47): 10. Recursos y Referencias, 1. Visión General del Workspace, 2.1 Stack Tecnológico, 2.2 Estructura de Carpetas, 2.3 Gestión de Estado (Redux Toolkit), 2.4 Routing, 2.5 Estilos y marca, 2.6 Cliente HTTP (`ApiBase`) (+39 more)
 
+### Community 5 - "ApiResponseWrapper"
+Cohesion: 0.10
+Nodes (9): FacturaController, TransferenciaController, HistorialController, AuthController, KycFileController, SistemaController, SupportCategoryController, SupportMessageController (+1 more)
+
 ### Community 6 - "AuthScreen.tsx"
-Cohesion: 0.07
-Nodes (22): solid black background, Kayro brand, global connectivity theme, stylized Earth globe, halftone-dot oceans, KAYRO logo / brand mark, metallic emerald-to-lime green, orbiting metallic swooshes (+14 more)
+Cohesion: 0.10
+Nodes (15): AuthLayout(), AuthLayoutProps, AuthField(), AuthFieldProps, AuthScreen(), AuthScreenProps, AuthView, ForgotPasswordScreen() (+7 more)
 
 ### Community 7 - "solicitudCompraPaqueteAdminApi.ts"
 Cohesion: 0.10
 Nodes (33): ObtenerSolicitudesArgs, obtenerSolicitudesCompraPaquete, aprobarSolicitudCompraPaquete, rechazarSolicitudCompraPaquete, EstadoSolicitud, PageMetadataDto, SolicitudCompraPaqueteDto, SolicitudesPageDto (+25 more)
 
-### Community 8 - "Usuario"
-Cohesion: 0.12
-Nodes (10): TransferenciaDto, TransferenciaMapper, Paquete, TipoWallet, WALLET_COMISION, WALLET_DIVIDENDO, Wallet, Transaccion (+2 more)
+### Community 11 - "KycVerificationCard.tsx"
+Cohesion: 0.16
+Nodes (9): acceptedTypes, DocumentErrors, DocumentId, DocumentNames, documents, KycVerificationCard(), PerfilForm(), usePerfil() (+1 more)
 
-### Community 11 - "Usuario Controller API"
-Cohesion: 0.08
-Nodes (22): actualizarPerfil, ActualizarPerfilDto, PerfilDto, UsuarioPerfilDto, Perfil, PerfilFormValues, mapUsuarioDtoToPerfil(), actualizarPerfil() (+14 more)
+### Community 12 - "HistorialScreen.tsx"
+Cohesion: 0.10
+Nodes (30): obtenerHistorialTransacciones, ConceptoTransaccion, HistorialPageDto, HistorialPageMetadataDto, HistorialQueryDto, LocalDateTimeDto, TipoTransaccion, TipoWallet (+22 more)
 
-### Community 12 - "@reduxjs/toolkit"
-Cohesion: 0.17
-Nodes (20): obtenerMisFacturas, crearFactura, pagarFactura, CrearFacturaRequestDto, EstadoFactura, FacturaDto, PagarFacturaRequestDto, TipoPaqueteFactura (+12 more)
+### Community 13 - "SoporteAdminScreen.tsx"
+Cohesion: 0.10
+Nodes (25): allowedTransitions, EMPTY_TICKETS, priorityLabels, statusLabels, TicketComposer, TicketStatusDraft, adjuntarArchivo, AdjuntarArchivoArgs (+17 more)
 
-### Community 13 - "lombok.Data"
-Cohesion: 0.13
-Nodes (15): PerfilActualDto, UsuarioActualDto, WalletDto, SupportAssignmentDto, SupportAttachmentDto, SupportMessageDto, InteresCompuesto, Solicitud (+7 more)
+### Community 14 - "AgregarMensajeUseCase.java"
+Cohesion: 0.14
+Nodes (7): AgregarMensajeRequest, SupportAttachmentDto, SupportMessageDto, MessageType, SYSTEM, TEXT, SupportMessage
 
-### Community 14 - "org.springframework.http.ResponseEntity"
-Cohesion: 0.15
-Nodes (3): KycFileController, SupportCategoryController, SupportTicketController
-
-### Community 15 - "AuthService"
-Cohesion: 0.17
-Nodes (10): FacturaController, CrearFacturaRequest, FacturaDto, PagarFacturaRequest, FacturaMapper, GetMisFacturasQuery, CrearFacturaUseCase, PagarFacturaUseCase (+2 more)
+### Community 15 - "PagarFacturaUseCase.java"
+Cohesion: 0.05
+Nodes (28): CrearFacturaRequest, FacturaDto, FacturaMapper, Factura, FacturaRepository, TipoPaquete, TIPO0, TIPO1 (+20 more)
 
 ### Community 16 - "TS Node Compiler Options"
 Cohesion: 0.12
 Nodes (16): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib, module, moduleDetection, noEmit, noFallthroughCasesInSwitch (+8 more)
 
-### Community 18 - "org.springframework.transaction.annotation.Transactional"
-Cohesion: 0.18
-Nodes (15): SolicitudRetiroController, SolicitudRetiroDto, SolicitudRetiroMapper, GetSolicitudesRetiroByCurrentUserQuery, GetSolicitudesRetiroQuery, RechazarSolicitudRetiroUseCase, EstadoSolicitud, APROBADA (+7 more)
+### Community 18 - "org.springframework.data.domain.Page"
+Cohesion: 0.06
+Nodes (33): SolicitudRetiroController, SolicitudRetiroDto, SolicitudRetiroRequest, SolicitudRetiroMapper, GetSolicitudesRetiroQuery, AprobarSolicitudRetiroUseCase, CrearSolicitudRetiroUseCase, RechazarSolicitudRetiroUseCase (+25 more)
 
-### Community 20 - "SupportMapper.java"
-Cohesion: 0.14
-Nodes (10): SupportCategoryDto, SupportTicketDto, SupportMapper, GetCategoriasActivasQuery, GetCategoriasAdminQuery, ActualizarCategoriaUseCase, CrearCategoriaUseCase, SupportCategory (+2 more)
+### Community 20 - "AppException"
+Cohesion: 0.15
+Nodes (11): ActualizarCategoriaRequest, CrearCategoriaRequest, SupportCategoryDto, SupportMapper, GetCategoriasActivasQuery, ActualizarCategoriaUseCase, CrearCategoriaUseCase, SupportCategory (+3 more)
 
-### Community 21 - "useSolicitudRetiro.ts"
-Cohesion: 0.14
-Nodes (20): obtenerMisSolicitudesRetiro, crearSolicitudRetiro, CrearSolicitudRetiroDto, EstadoSolicitudRetiro, SolicitudRetiroDto, TipoWalletRetiro, SolicitudRetiro, mapFechaSolicitud() (+12 more)
+### Community 21 - "main.tsx"
+Cohesion: 0.28
+Nodes (6): API_ERROR_EVENT, ApiErrorNotification, App(), ApiErrorToast(), ToastMessage, store
 
 ### Community 22 - "Favicon Brand Mark"
 Cohesion: 0.24
@@ -273,29 +276,29 @@ Nodes (11): alpha mask clipped to mark, blurred ellipse glow overlays, cyan acce
 Cohesion: 0.44
 Nodes (11): Bluesky icon (#bluesky-icon), brand social media icons, Discord icon (#discord-icon), Documentation icon (#documentation-icon), near-black fill #08060d, GitHub icon (#github-icon), Social profile icon (#social-icon), purple stroke #aa3bff (+3 more)
 
-### Community 24 - "FacturaScreen.tsx"
-Cohesion: 0.38
-Nodes (3): FacturaScreen(), formatAmount(), formatDate()
+### Community 24 - "useSoporte.ts"
+Cohesion: 0.15
+Nodes (14): obtenerCategoriasSoporte, obtenerDetalleTicket, obtenerMisTickets, AgregarMensajeArgs, crearTicket, AgregarMensajeRequestDto, CrearTicketRequestDto, SupportCategory (+6 more)
 
-### Community 25 - "useSolicitudCompraPaquete.ts"
-Cohesion: 0.13
-Nodes (19): obtenerMisSolicitudes, crearSolicitudCompraPaquete, ParticipationPack, participationPacks, EstadoSolicitud, SolicitudCompraPaqueteDto, SolicitudCompraPaqueteRequestDto, TipoPaquete (+11 more)
+### Community 25 - "useFacturas.ts"
+Cohesion: 0.17
+Nodes (19): obtenerMisFacturas, crearFactura, pagarFactura, CrearFacturaRequestDto, EstadoFactura, FacturaDto, PagarFacturaRequestDto, TipoPaqueteFactura (+11 more)
 
 ### Community 26 - "useTransferencias.ts"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (18): transferirInterno, TipoWalletTransferencia, TransferenciaDto, TransferenciaRequestDto, Transferencia, mapDate(), mapTransferenciaDto(), transferir() (+10 more)
 
-### Community 27 - "org.springframework.data.domain.Page"
-Cohesion: 0.07
-Nodes (27): SolicitudCompraPaqueteController, SolicitudCompraPaqueteDto, SolicitudCompraPaqueteRequest, SolicitudCompraPaqueteMapper, GetSolicitudesCompraPaqueteByCurrentUserQuery, GetSolicitudesCompraPaqueteQuery, AprobarSolicitudCompraPaqueteUseCase, CrearSolicitudCompraPaqueteUseCase (+19 more)
+### Community 27 - "org.springframework.transaction.annotation.Transactional"
+Cohesion: 0.18
+Nodes (10): SolicitudCompraPaqueteController, SolicitudCompraPaqueteDto, SolicitudCompraPaqueteRequest, SolicitudCompraPaqueteMapper, GetSolicitudesCompraPaqueteByCurrentUserQuery, GetSolicitudesCompraPaqueteQuery, AprobarSolicitudCompraPaqueteUseCase, CrearSolicitudCompraPaqueteUseCase (+2 more)
 
 ### Community 28 - "environment"
 Cohesion: 0.08
 Nodes (26): VITE_API_BASE_URL, build, environment, networks, ports, restart, args, context (+18 more)
 
 ### Community 29 - "AppError"
-Cohesion: 0.18
-Nodes (11): TransferenciaErrors, SALDO_INSUFICIENTE, TRANSFERENCIA_A_SI_MISMO, UsuarioErrors, USUARIO_NO_ENCONTRADO, KycFileErrors, DOCUMENTO_NO_ENCONTRADO, DOCUMENTOS_NO_ENCONTRADOS (+3 more)
+Cohesion: 0.11
+Nodes (22): FacturaErrors, FACTURA_NO_ENCONTRADA, FACTURA_NO_PENDIENTE, PAGO_PROPIA_FACTURA, SALDO_INSUFICIENTE, SolicitudCompraPaqueteErrors, SOLICITUD_NO_ENCONTRADA, SOLICITUD_NO_PENDIENTE (+14 more)
 
 ### Community 30 - "with"
 Cohesion: 0.12
@@ -305,25 +308,25 @@ Nodes (16): runs-on, steps, jobs, deploy, name, on, push, branches (+8 more)
 Cohesion: 0.44
 Nodes (8): Solid black background, Dashed vertical connecting lines, Hero visual, Isometric stacked platforms, Layer stack platform motif, Purple crystalline glow, Solid glowing bottom slab, Wireframe top layer
 
-### Community 33 - "lombok.NoArgsConstructor"
-Cohesion: 0.18
-Nodes (6): SolicitudRetiroRequest, TransferenciaRequest, ActualizarCategoriaRequest, AgregarMensajeRequest, CambiarEstadoTicketRequest, CrearCategoriaRequest
+### Community 32 - "supportApi.ts"
+Cohesion: 0.17
+Nodes (23): apiBase, cambiarEstadoTicketAdmin(), obtenerTicketsAdmin(), CambiarEstadoTicketRequestDto, LocalDateTimeDto, SupportAssignmentDto, SupportAttachmentDto, SupportCategoryDto (+15 more)
 
-### Community 34 - "lombok.AllArgsConstructor"
-Cohesion: 0.16
-Nodes (17): GetMisTicketsQuery, GetTicketDetalleQuery, GetTicketsAdminQuery, AdjuntarArchivoUseCase, AgregarMensajeUseCase, CambiarEstadoTicketUseCase, CrearTicketUseCase, TicketStatus (+9 more)
+### Community 33 - "useSolicitudCompraPaquete.ts"
+Cohesion: 0.20
+Nodes (16): obtenerMisSolicitudes, crearSolicitudCompraPaquete, EstadoSolicitud, SolicitudCompraPaqueteDto, SolicitudCompraPaqueteRequestDto, TipoPaquete, SolicitudCompraPaquete, mapFechaSolicitud() (+8 more)
 
-### Community 35 - "AppException"
-Cohesion: 0.24
-Nodes (5): CrearSolicitudRetiroUseCase, TransferirInternoUseCase, WalletService, TransaccionService, AppException
+### Community 35 - "Usuario"
+Cohesion: 0.10
+Nodes (16): TransferenciaDto, TransferenciaRequest, TransferenciaMapper, JwtResponse, TipoWallet, WALLET_COMISION, WALLET_DIVIDENDO, Wallet (+8 more)
 
 ### Community 36 - "Vite React Plugins"
 Cohesion: 0.20
 Nodes (9): Acceso | Kayro, Kayro, lang=es, /src/main.tsx, div#root, theme-color #102b49, Expanding the ESLint configuration, React Compiler (+1 more)
 
 ### Community 39 - "KycFile"
-Cohesion: 0.08
-Nodes (18): KycFileDto, SaveFile, KycFileMapper, FindKycFileByCurrentUser, FindKycFileByEstado, UploadFIleUseCase, EstadoKyc, APROBADO (+10 more)
+Cohesion: 0.12
+Nodes (16): KycFileDto, SaveFile, KycFileMapper, FindKycFileByCurrentUser, FindKycFileByEstado, EstadoKyc, APROBADO, PENDIENTE (+8 more)
 
 ### Community 53 - "admin copy/presentation/screens/ConfimacionCompra.tsx"
 Cohesion: 0.15
@@ -334,8 +337,8 @@ Cohesion: 0.20
 Nodes (10): ADR-001 — Dos apps independientes (sin monorepo contracts), ADR-002 — Clean Architecture pragmática en Spring, ADR-003 — Features por capas en frontend, ADR-004 — Frontera API = DTOs duales (+ OpenAPI futuro), ADR-005 — CQRS ligero, ADR-006 — Auth JWT Bearer único, ADR-007 — Red como closure table, ADR-008 — Persistencia Hibernate ddl-auto (transitorio) (+2 more)
 
 ### Community 55 - "usuarioApi.ts"
-Cohesion: 0.25
-Nodes (12): FiltroUsuariosDto, UsuarioActualDto, UsuarioDto, Usuario, UsuarioActual, mapUsuarioActualDto(), mapUsuarioDto(), obtenerUsuarioActual() (+4 more)
+Cohesion: 0.24
+Nodes (13): obtenerUsuarios, FiltroUsuariosDto, UsuarioActualDto, UsuarioDto, Usuario, UsuarioActual, mapUsuarioActualDto(), mapUsuarioDto() (+5 more)
 
 ### Community 57 - "Checklist"
 Cohesion: 0.22
@@ -354,8 +357,8 @@ Cohesion: 0.29
 Nodes (6): AGENTS.md — Kayro, Arranque, Comandos, Fuentes de verdad, Reglas duras, Stack real (no usar el stack Node/Express legacy)
 
 ### Community 61 - "SupportTicket"
-Cohesion: 0.17
-Nodes (3): SupportAssignment, SupportAssignmentRepository, SupportTicket
+Cohesion: 0.09
+Nodes (19): SupportTicketController, CambiarEstadoTicketRequest, CrearTicketRequest, SupportTicketDto, GetTicketsAdminQuery, CambiarEstadoTicketUseCase, TicketPriority, HIGH (+11 more)
 
 ### Community 62 - "Comando: `desarrollo-backend`"
 Cohesion: 0.29
@@ -373,21 +376,17 @@ Nodes (6): Comando: `testing`, Estado del repo, Prioridad de cobertura, Procedim
 Cohesion: 0.29
 Nodes (7): Conceptos, Consulta, Fuera de alcance actual, Implicaciones técnicas, Negocio — Red de referidos, Objetivo, Reglas al registrar
 
-### Community 66 - "react-redux"
-Cohesion: 0.25
-Nodes (6): react-dom@^19.3.1, react-redux@^9.3.1, ApiErrorToast(), store, react-dom, react-redux
+### Community 66 - "adminRetiros.slice.ts"
+Cohesion: 0.07
+Nodes (48): obtenerSolicitudesRetiroAdmin, aprobarSolicitudRetiroAdmin, rechazarSolicitudRetiroAdmin, AccionSolicitudRetiro, AccionSolicitudRetiroArgs, ObtenerSolicitudesRetiroArgs, SolicitudesRetiroPageDto, SolicitudesRetiroPageMetadataDto (+40 more)
 
 ### Community 67 - "vite.svg"
 Cohesion: 0.42
 Nodes (9): Blurred gradient ellipses, Vite brand, Cyan glow accents (#00c2ff), Dark-mode aware parenthesis fill, Lilac soft highlights (#eee6ff), Vite logo, Flanking parentheses, Purple brand fill (#9135ff / #8900ff) (+1 more)
 
-### Community 68 - "CrearTicketUseCase.java"
-Cohesion: 0.14
-Nodes (11): CrearTicketRequest, MessageType, SYSTEM, TEXT, TicketPriority, HIGH, LOW, MEDIUM (+3 more)
-
-### Community 69 - "UsuarioController.java"
-Cohesion: 0.13
-Nodes (9): UsuarioController, PerfilDto, UsuarioDto, PerfilMapper, UsuarioMapper, GetAllUsuariosQuery, GetRedQuery, GetUsuarioActualQuery (+1 more)
+### Community 68 - "RetiroScreen"
+Cohesion: 0.43
+Nodes (4): formatAmount(), formatDate(), RetiroScreen(), walletName()
 
 ### Community 70 - "Comando: `desarrollo-fullstack`"
 Cohesion: 0.33
@@ -429,93 +428,109 @@ Nodes (5): Agente Kayro — Catálogo de comandos, Catálogo, Contexto obligator
 Cohesion: 0.40
 Nodes (5): Módulo actual: Identidad, Módulos previstos, Negocio — Visión, Qué es Kayro, Reglas de producto para agentes
 
-### Community 80 - "SupportErrors"
-Cohesion: 0.22
-Nodes (9): SupportErrors, ACCESO_DENEGADO, ARCHIVO_INVALIDO, CATEGORIA_INACTIVA, CATEGORIA_NO_ENCONTRADA, MENSAJE_NO_ENCONTRADO, TICKET_CERRADO, TICKET_NO_ENCONTRADO (+1 more)
+### Community 80 - "KAYRO_transparente.webp"
+Cohesion: 0.40
+Nodes (9): solid black background, Kayro brand, global connectivity theme, stylized Earth globe, halftone-dot oceans, KAYRO logo / brand mark, metallic emerald-to-lime green, orbiting metallic swooshes (+1 more)
 
-### Community 82 - "SolicitudRetiro"
-Cohesion: 0.24
-Nodes (3): AprobarSolicitudRetiroUseCase, SolicitudRetiro, SolicitudRetiroRepository
+### Community 81 - "UsuarioDto"
+Cohesion: 0.17
+Nodes (6): PerfilDto, UsuarioDto, PerfilMapper, UsuarioMapper, Perfil, UsuarioMapperTest
 
-### Community 83 - "org.springframework.web.bind.annotation.RequestMapping"
-Cohesion: 0.11
-Nodes (14): TransferenciaController, AuthController, AuthRequest, JwtResponse, AuthSucces, LOGIN_EXITOSO, OPERACION_EXITOSA, PERFIL_COMPLETADO (+6 more)
+### Community 82 - "RelacionRed"
+Cohesion: 0.21
+Nodes (3): RedRepository, RelacionRed, RelacionRedId
 
-### Community 84 - "org.springframework.data.jpa.repository.JpaRepository"
-Cohesion: 0.08
-Nodes (10): WalletRepository, TransaccionRepository, PerfilRepository, RedRepository, RedService, RelacionRed, RelacionRedId, UsuarioRepository (+2 more)
+### Community 83 - "GetHistorialTransaccionesByCurrentUserQuery.java"
+Cohesion: 0.15
+Nodes (4): TransaccionHistorialDto, TransaccionHistorialMapper, HistorialErrors, FILTRO_INVALIDO
+
+### Community 84 - "GetHistorialTransaccionesByCurrentUserQueryTest.java"
+Cohesion: 0.10
+Nodes (3): GetHistorialTransaccionesByCurrentUserQuery, GetHistorialTransaccionesByCurrentUserQueryTest, KayroApplicationTests
 
 ### Community 85 - "Base de datos — Persistencia JPA"
 Cohesion: 0.50
 Nodes (4): Base de datos — Persistencia JPA, Modelo actual (Identidad), Reglas para agentes, Variables
 
-### Community 91 - "devDependencies"
-Cohesion: 0.18
-Nodes (11): devDependencies, babel-plugin-react-compiler@^1.0.0, @types/babel__core@^7.20.5, @types/node@^24.19.2, @types/react-dom@^19.3.0, typescript@~6.0.3, babel-plugin-react-compiler, @types/babel__core (+3 more)
+### Community 91 - "lombok.Data"
+Cohesion: 0.11
+Nodes (11): PagarFacturaRequest, AuthRequest, PerfilActualDto, UsuarioActualDto, WalletDto, SupportAssignmentDto, InteresCompuesto, Rol (+3 more)
 
-### Community 161 - "index.ts"
-Cohesion: 0.19
-Nodes (12): react@^19.3.1, UsuariosScreen(), UsuariosScreen(), obtenerRed, useRed(), niveles, RedScreen(), obtenerUsuarios (+4 more)
+### Community 97 - "SoporteAdminScreen.tsx"
+Cohesion: 0.23
+Nodes (9): formatDate(), SoporteAdminScreen(), clearSelectedFile(), handleFilterChange(), handlePageChange(), handleReply(), handleRetryAttachment(), loadTickets() (+1 more)
 
-### Community 162 - "ConceptoTransaccion"
+### Community 99 - "adminSoporte.slice.ts"
+Cohesion: 0.25
+Nodes (12): obtenerTicketsAdmin, sameQuery(), cambiarEstadoTicketAdmin, AdminTicketPageQuery, CambiarEstadoTicketArgs, useSoporteAdmin(), adminSoporteSlice, AdminSoporteState (+4 more)
+
+### Community 147 - "FacturaScreen.tsx"
+Cohesion: 0.38
+Nodes (3): FacturaScreen(), formatAmount(), formatDate()
+
+### Community 161 - "perfil.slice.ts"
+Cohesion: 0.15
+Nodes (13): actualizarPerfil, ActualizarPerfilDto, PerfilDto, UsuarioPerfilDto, Perfil, PerfilFormValues, mapUsuarioDtoToPerfil(), actualizarPerfil() (+5 more)
+
+### Community 163 - "react"
+Cohesion: 0.21
+Nodes (10): UsuariosScreen(), UsuariosScreen(), obtenerRed, useRed(), niveles, RedScreen(), useUsuarios(), AppDispatch (+2 more)
+
+### Community 164 - "SupportErrors"
 Cohesion: 0.22
-Nodes (8): ConceptoTransaccion, DEPOSITO, PAGO_DIVIDENDO, PAGO_FACTURA, PAGO_INTERES_COMPUESTO, RETIRO_WALLET_COMISION, RETIRO_WALLET_DIVIDENDO, TRANSFERENCIA_INTERNA
-
-### Community 163 - "package.json"
-Cohesion: 0.22
-Nodes (8): @babel/core@^7.29.7, @types/react@^19.3.0, name, private, type, version, @babel/core, @types/react
-
-### Community 164 - "redApi.ts"
-Cohesion: 0.53
-Nodes (4): RedUsuarioDto, RedUsuario, mapRedUsuarioDto(), obtenerRed()
+Nodes (9): SupportErrors, ACCESO_DENEGADO, ARCHIVO_INVALIDO, CATEGORIA_INACTIVA, CATEGORIA_NO_ENCONTRADA, MENSAJE_NO_ENCONTRADO, TICKET_CERRADO, TICKET_NO_ENCONTRADO (+1 more)
 
 ### Community 165 - "dependencies"
-Cohesion: 0.25
-Nodes (8): dependencies, axios@^1.21.1, qrcode.react@^4.2.0, @reduxjs/toolkit@^2.15.0, tailwindcss@^4.3.5, axios, qrcode.react, tailwindcss
+Cohesion: 0.18
+Nodes (11): dependencies, axios@^1.21.1, react@^19.3.1, react-dom@^19.3.1, react-redux@^9.3.1, react-router-dom@^7.18.7, @reduxjs/toolkit@^2.15.0, tailwindcss@^4.3.5 (+3 more)
 
-### Community 166 - "AuthErrors"
+### Community 166 - "Licencias.tsx"
+Cohesion: 0.22
+Nodes (5): qrcode.react@^4.2.0, ParticipationPack, participationPacks, LicenciasScreen(), qrcode.react
+
+### Community 169 - "redApi.ts"
+Cohesion: 0.32
+Nodes (7): RedUsuarioDto, RedUsuario, mapRedUsuarioDto(), obtenerRed(), initialState, redSlice, RedState
+
+### Community 171 - "AuthSucces"
+Cohesion: 0.25
+Nodes (7): AuthSucces, LOGIN_EXITOSO, OPERACION_EXITOSA, PERFIL_COMPLETADO, REGISTRO_EXITOSO, USUARIO_ACTUALIZADO, USUARIO_ELIMINADO
+
+### Community 172 - "AuthErrors"
 Cohesion: 0.29
 Nodes (6): AuthErrors, CREDENCIALES_INVALIDAS, EMAIL_Y_PASSWORD_REQUERIDOS, USUARIO_CORREO_YA_EXISTE, USUARIO_NO_ENCONTRADO, USUARIO_YA_EXISTE
 
-### Community 168 - "FacturaErrors"
-Cohesion: 0.33
-Nodes (5): FacturaErrors, FACTURA_NO_ENCONTRADA, FACTURA_NO_PENDIENTE, PAGO_PROPIA_FACTURA, SALDO_INSUFICIENTE
+### Community 173 - "lombok.AllArgsConstructor"
+Cohesion: 0.13
+Nodes (25): GetMisFacturasQuery, GetSolicitudesRetiroByCurrentUserQuery, CrearFacturaUseCase, PagarFacturaUseCase, TransferirInternoUseCase, UsuarioController, GetAllUsuariosQuery, GetRedQuery (+17 more)
 
-### Community 169 - "TipoTransaccion"
-Cohesion: 0.29
-Nodes (6): TipoTransaccion, EGRESO_TRANSFERENCIA, INGRESO, INGRESO_BONO, INGRESO_TRANSFERENCIA, RETIRO
-
-### Community 171 - "vite.config.ts"
+### Community 176 - "vite.config.ts"
 Cohesion: 0.29
 Nodes (6): @tailwindcss/vite@^4.3.5, vite@^6.4.1, @vitejs/plugin-react@^4.7.0, @tailwindcss/vite, vite, @vitejs/plugin-react
 
-### Community 172 - "WalletErrors"
-Cohesion: 0.50
-Nodes (3): WalletErrors, WALLET_NO_ENCONTRADA, WALLET_NO_PERTENECE_AL_USUARIO
-
-### Community 173 - "scripts"
+### Community 177 - "scripts"
 Cohesion: 0.40
 Nodes (5): scripts, build, dev, lint, preview
 
 ## Knowledge Gaps
-- **140 isolated node(s):** `TIPO0`, `TIPO1`, `TIPO2`, `TIPO3`, `TIPO4` (+135 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 591 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **99 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **141 isolated node(s):** `ADMINISTRADOR`, `USUARIO`, `SYSTEM`, `TEXT`, `CLOSED` (+136 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 664 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **100 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `SupportErrors` connect `SupportErrors` to `lombok.AllArgsConstructor`, `AppError`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **What connects `TIPO0`, `TIPO1`, `TIPO2` to the rest of the system?**
-  _140 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Frontend Auth UI` be split into smaller, more focused modules?**
-  _Cohesion score 0.12701612903225806 - nodes in this community are weakly interconnected._
-- **Why does `AuthService` connect `AuthService` to `lombok.AllArgsConstructor`, `AppException`, `CrearTicketUseCase.java`, `UsuarioController.java`, `KycFile`, `Usuario`, `Spring Security Config`, `UsuarioService`, `JwtAuthenticationFilter.java`, `org.springframework.transaction.annotation.Transactional`, `LoginUseCase.java`, `SupportMapper.java`, `org.springframework.data.domain.Page`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **Should `API Client Base` be split into smaller, more focused modules?**
-  _Cohesion score 0.08282828282828283 - nodes in this community are weakly interconnected._
-- **Why does `Usuario` connect `Usuario` to `FiltroDto`, `UsuarioService.java`, `lombok.AllArgsConstructor`, `AppException`, `lombok.NoArgsConstructor`, `UsuarioController.java`, `KycFile`, `UsuarioService`, `WalletErrors`, `lombok.Data`, `AuthService`, `LoginUseCase.java`, `org.springframework.transaction.annotation.Transactional`, `Factura`, `SolicitudRetiro`, `org.springframework.data.jpa.repository.JpaRepository`, `JWT Auth Filter`, `org.springframework.data.domain.Page`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
+- **Why does `@reduxjs/toolkit` connect `adminSoporte.slice.ts` to `Frontend Auth UI`, `useSolicitudCompraPaquete.ts`, `package.json`, `adminRetiros.slice.ts`, `perfil.slice.ts`, `dependencies`, `react`, `solicitudCompraPaqueteAdminApi.ts`, `redApi.ts`, `HistorialScreen.tsx`, `SoporteAdminScreen.tsx`, `usuarioApi.ts`, `useSoporte.ts`, `useFacturas.ts`, `useTransferencias.ts`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **What connects `ADMINISTRADOR`, `USUARIO`, `SYSTEM` to the rest of the system?**
+  _141 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `ApiBase` be split into smaller, more focused modules?**
+  _Cohesion score 0.09146341463414634 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `AuthScreen.tsx` to `package.json`, `Kayro Brand Assets`, `solicitudCompraPaqueteAdminApi.ts`, `KycVerificationCard.tsx`, `HistorialScreen.tsx`, `SoporteAdminScreen.tsx`, `FacturaScreen.tsx`, `main.tsx`, `useSoporte.ts`, `useFacturas.ts`, `useTransferencias.ts`, `useSolicitudCompraPaquete.ts`, `perfil.slice.ts`, `react`, `dependencies`, `Licencias.tsx`, `admin copy/presentation/screens/ConfimacionCompra.tsx`, `adminRetiros.slice.ts`, `RetiroScreen`, `adminSoporte.slice.ts`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
+- **Should `package.json` be split into smaller, more focused modules?**
+  _Cohesion score 0.0946969696969697 - nodes in this community are weakly interconnected._
+- **Why does `Usuario` connect `Usuario` to `LoginUseCase.java`, `FiltroDto`, `KycFile`, `Usuario.java`, `lombok.Data`, `.getAuthorities`, `lombok.AllArgsConstructor`, `AgregarMensajeUseCase.java`, `PagarFacturaUseCase.java`, `UsuarioDto`, `org.springframework.data.domain.Page`, `RelacionRed`, `JWT Auth Filter`, `AppException`, `org.springframework.transaction.annotation.Transactional`, `AppError`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `Kayro Brand Assets` be split into smaller, more focused modules?**
-  _Cohesion score 0.06386066763425254 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0859465737514518 - nodes in this community are weakly interconnected._

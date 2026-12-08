@@ -13,9 +13,13 @@ function LayoutAdmin({ onLogout }: LayoutAdminProps) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
-  const activeView: AdminView = location.pathname.endsWith(`/${routes.admin.pagos}`)
-    ? routes.admin.pagos
-    : routes.admin.usuarios
+  const activeView: AdminView = location.pathname.endsWith(`/${routes.admin.retiros}`)
+    ? routes.admin.retiros
+    : location.pathname.endsWith(`/${routes.admin.soporte}`)
+      ? routes.admin.soporte
+      : location.pathname.endsWith(`/${routes.admin.pagos}`)
+        ? routes.admin.pagos
+        : routes.admin.usuarios
 
   return (
     <div className="min-h-screen bg-(--surface)">
@@ -26,6 +30,8 @@ function LayoutAdmin({ onLogout }: LayoutAdminProps) {
           collapsed={sidebarCollapsed}
           onNavigateToUsers={() => navigate(routes.admin.usuarios, { relative: 'route' })}
           onNavigateToPayments={() => navigate(routes.admin.pagos, { relative: 'route' })}
+          onNavigateToSupport={() => navigate(routes.admin.soporte, { relative: 'route' })}
+          onNavigateToWithdrawals={() => navigate(routes.admin.retiros, { relative: 'route' })}
           onToggle={() => setSidebarCollapsed((collapsed) => !collapsed)}
         />
         <div className="min-w-0 flex-1">

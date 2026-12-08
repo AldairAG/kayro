@@ -52,6 +52,9 @@ backend/src/main/java/com/kayro/
 | PUT | `/api/usuario/perfil` | JWT | `EditarPerfilUseCase` |
 | GET | `/api/usuario/red/{usuarioId}` | JWT | `GetRedQuery` |
 | GET | `/api/usuario/` | JWT | `GetAllUsuariosQuery` |
+| GET | `/api/historial/mis-transacciones` | JWT | `GetHistorialTransaccionesByCurrentUserQuery` |
+
+El historial acepta `fechaInicio` y `fechaFin` (`yyyy-MM-dd`, inclusivas), `concepto` (enum `ConceptoTransaccion`), `pagina` (base 0) y `tamanio` (máximo 100). El usuario se determina desde `AuthService`; no se acepta un identificador de usuario en parámetros.
 
 Públicos adicionales en security: `/ws/**`, `/actuator/**`.
 

@@ -26,6 +26,14 @@ Usuario ↔ Usuario vía RelacionRed (closure: ancestro, descendiente, profundid
 
 Enums relevantes: `Rol`, `TipoRango` en `domain/identidad/usuario/enums`.
 
+## Modelo Historial financiero
+
+| Entidad | Tabla / notas |
+|---------|----------------|
+| `Transaccion` | `transacciones` — concepto y tipo, monto, saldos anterior/posterior, descripción, timestamps, `usuario_id` y `wallet_id`; consultada por usuario autenticado con filtros opcionales de fecha y concepto y paginación |
+
+Enums: `ConceptoTransaccion`, `TipoTransaccion` en `domain/hisotrial/enums`. El módulo reutiliza esta entidad y no requiere cambio de esquema para exponer el historial.
+
 ## Modelo Support
 
 ```text
