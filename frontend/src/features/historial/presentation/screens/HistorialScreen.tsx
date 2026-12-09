@@ -61,15 +61,17 @@ function isIncome(transaction: TransaccionHistorial): boolean {
 }
 
 function HistorialScreen() {
-  const { data, query, status, error, cargar } = useHistorial()
+  const { data, query, status, error, isAuthenticated, cargar } = useHistorial()
   const [fechaInicio, setFechaInicio] = useState('')
   const [fechaFin, setFechaFin] = useState('')
   const [concepto, setConcepto] = useState<ConceptoTransaccion | ''>('')
   const [filterError, setFilterError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (status === 'idle') void cargar({ pagina: 0, tamanio: 10 })
-  }, [cargar, status])
+    if (isAuthenticated && status === 'idle') {
+      void cargar({ pagina: 0, tamanio: 10 })
+    }
+  }, [cargar, isAuthenticated, status])
 
   const handleFilter = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()

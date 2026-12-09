@@ -51,6 +51,7 @@ function AuthenticationRoute({ initialView, sponsorUsername }: {
 function AppRoutes() {
   const dispatch = useDispatch<AppDispatch>()
   const role = useSelector((state: RootState) => state.auth.user?.rol)
+  const isAuthenticated = useSelector((state: RootState) => Boolean(state.auth.token))
   const navigate = useNavigate()
 
   function handleLogout() {
@@ -79,7 +80,11 @@ function AppRoutes() {
       />
       <Route
         path="/usuario"
-        element={<LayoutUsuario onLogout={handleLogout} />}
+        element={
+          isAuthenticated
+            ? <LayoutUsuario onLogout={handleLogout} />
+            : <Navigate to="/" replace />
+        }
       >
         <Route index element={<Navigate to={routes.usuario.dashboard} replace />} />
         <Route path={routes.usuario.dashboard} element={<Dashboard />} />

@@ -18,7 +18,10 @@ export const obtenerHistorialTransacciones = createAsyncThunk<
   }
 }, {
   condition: (query, { getState }) => {
-    const state = getState().historial
+    const rootState = getState()
+    if (!rootState.auth.token) return false
+
+    const state = rootState.historial
     const sameQuery =
       state.query.pagina === query.pagina &&
       state.query.tamanio === query.tamanio &&

@@ -10,6 +10,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.kayro.aplication.identidad.dto.AuthRequest;
 import com.kayro.aplication.identidad.dto.JwtResponse;
 import com.kayro.aplication.identidad.error.AuthErrors;
+import com.kayro.domain.financiero.paquetes.Paquete;
+import com.kayro.domain.financiero.paquetes.enums.TipoPaquete;
 import com.kayro.domain.financiero.wallet.Wallet;
 import com.kayro.domain.financiero.wallet.enums.TipoWallet;
 import com.kayro.domain.identidad.perfil.Perfil;
@@ -88,6 +90,12 @@ public class RegisterUseCase {
                 .activo(true)
                 .esInteresCompuesto(true)
                 .build();
+
+        Paquete paquete = Paquete.builder()
+                .tipoPaquete(TipoPaquete.TIPO0)
+                .activo(true)
+                .build();
+        usuario.setPaquete(paquete);
                 
         usuario.addWallet(walletDividendo);
         usuario.addWallet(walletComision);
