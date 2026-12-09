@@ -7,6 +7,7 @@ import { logout } from './features/identidad/auth/store/auth.slice'
 import AuthScreen from './features/identidad/auth/presentation/screens/AuthScreen'
 import LayoutAdmin from './layout/layoutAdmin'
 import LayoutUsuario from './layout/layoutUsuario'
+import Dashboard from './features/identidad/usuario/presentation/screens/Dashboard'
 import PerfilScreen from './features/identidad/perfil/presentation/screens/PerfilScreen'
 import RedScreen from './features/identidad/red/presentation/screens/RedScreen'
 import UsuariosScreen from './features/admin/presentation/screens/UsuariosScreen'
@@ -39,7 +40,7 @@ function AuthenticationRoute({ initialView, sponsorUsername }: {
       sponsorUsername={sponsor}
       onHome={() => navigate('/', { replace: true })}
       onAuthenticated={(role) =>
-        navigate(role === 'ROLE_ADMINISTRADOR' ? '/admin/usuarios' : '/usuario/perfil', {
+        navigate(role === 'ROLE_ADMINISTRADOR' ? '/admin/usuarios' : '/usuario/dashboard', {
           replace: true,
         })
       }
@@ -80,7 +81,8 @@ function AppRoutes() {
         path="/usuario"
         element={<LayoutUsuario onLogout={handleLogout} />}
       >
-        <Route index element={<Navigate to={routes.usuario.perfil} replace />} />
+        <Route index element={<Navigate to={routes.usuario.dashboard} replace />} />
+        <Route path={routes.usuario.dashboard} element={<Dashboard />} />
         <Route path={routes.usuario.perfil} element={<PerfilScreen />} />
         <Route path={routes.usuario.red} element={<RedScreen />} />
         <Route path={routes.usuario.licencias} element={<LicenciasScreen />} />

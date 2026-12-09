@@ -6,6 +6,7 @@ export const routes = {
     forgotPassword: 'forgot-password',
   },
   usuario: {
+    dashboard: 'dashboard',
     perfil: 'perfil',
     red: 'red',
     licencias: 'licencias',

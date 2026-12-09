@@ -19,7 +19,9 @@ function LayoutUsuario({ onLogout }: LayoutUsuarioProps) {
   const location = useLocation()
   const navigate = useNavigate()
   const activeView: UsuarioView =
-    location.pathname.endsWith(`/${routes.usuario.red}`)
+    location.pathname.endsWith(`/${routes.usuario.dashboard}`)
+      ? routes.usuario.dashboard
+      : location.pathname.endsWith(`/${routes.usuario.red}`)
       ? routes.usuario.red
       : location.pathname.endsWith(`/${routes.usuario.licencias}`)
         ? routes.usuario.licencias

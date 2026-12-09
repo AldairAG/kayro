@@ -63,10 +63,10 @@ Rutas en `routes.ts` + `App.tsx`:
 | Área | Rutas |
 |------|-------|
 | Pública | `/`, `/login`, `/register`, `/forgot-password`, `/:inviterUsername` |
-| Usuario | `/usuario/perfil`, `/usuario/red`, `/usuario/licencias`, `/usuario/retiro`, `/usuario/facturas`, `/usuario/transferencias`, `/usuario/soporte`, `/usuario/historial` |
+| Usuario | `/usuario/dashboard`, `/usuario/perfil`, `/usuario/red`, `/usuario/licencias`, `/usuario/retiro`, `/usuario/facturas`, `/usuario/transferencias`, `/usuario/soporte`, `/usuario/historial` |
 | Admin | `/admin/usuarios`, `/admin/pagos`, `/admin/soporte`, `/admin/retiros` (`ROLE_ADMINISTRADOR`) |
 
-Tras login, redirección por rol JWT (`jwtRole.ts`): admin → `/admin/usuarios`; resto → `/usuario/perfil`.  
+Tras login, redirección por rol JWT (`jwtRole.ts`): admin → `/admin/usuarios`; resto → `/usuario/dashboard`. La ruta `/usuario` también abre el dashboard.
 Un **401** limpia sesión y dispara `logout` (sin refresh token).
 
 ## Estilos y marca

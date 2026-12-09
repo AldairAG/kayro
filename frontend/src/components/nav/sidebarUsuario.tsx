@@ -10,6 +10,7 @@ type SidebarUsuarioProps = {
 }
 
 const views: { id: UsuarioView; label: string }[] = [
+  { id: routes.usuario.dashboard, label: 'Dashboard' },
   { id: routes.usuario.perfil, label: 'Mi perfil' },
   { id: routes.usuario.red, label: 'Mi red' },
   { id: routes.usuario.licencias, label: 'Packs' },
@@ -82,7 +83,12 @@ function SidebarUsuario({ activeView, collapsed, onNavigate, onToggle }: Sidebar
                 aria-hidden="true"
                 className="h-5 w-5 shrink-0"
               >
-                {id === routes.usuario.perfil ? (
+                {id === routes.usuario.dashboard ? (
+                  <>
+                    <path d="M3 10.5 12 3l9 7.5" />
+                    <path d="M5 9.5V21h14V9.5M9 21v-7h6v7" />
+                  </>
+                ) : id === routes.usuario.perfil ? (
                   <>
                     <circle cx="12" cy="8" r="3.5" />
                     <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
