@@ -222,9 +222,9 @@
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/aplication/identidad/dto/AuthRequest.java": {
-    "mtime": 1795546145.6075978,
-    "seen": 1796692571.6139488,
-    "ast_hash": "d139a040790d718da2f08bef623fa98f",
+    "mtime": 1796759559.454859,
+    "seen": 1796760075.9410973,
+    "ast_hash": "1ce77f5f0906c86ccafed2ece6a4bdaa",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/aplication/identidad/dto/JwtResponse.java": {
@@ -336,9 +336,9 @@
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/aplication/identidad/usecase/RegisterUseCase.java": {
-    "mtime": 1796699482.3379488,
-    "seen": 1796738812.6866827,
-    "ast_hash": "2bc84014ec3c6f34c3f78c7052a94a10",
+    "mtime": 1796759559.3878548,
+    "seen": 1796760075.9410973,
+    "ast_hash": "6bee23efa2def7ded9e6c30258978965",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/aplication/identidad/usecase/UpdateImgPerfilUseCase.java": {
@@ -714,14 +714,14 @@
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/domain/hisotrial/TransaccionRepository.java": {
-    "mtime": 1796741802.2859695,
-    "seen": 1796742016.968881,
+    "mtime": 1796758738.2178285,
+    "seen": 1796760075.9420962,
     "ast_hash": "ee0d8f337a270203340fb1ccafe8dd1e",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/domain/hisotrial/TransaccionService.java": {
-    "mtime": 1796741786.9600382,
-    "seen": 1796742016.968881,
+    "mtime": 1796758738.219829,
+    "seen": 1796760075.9420962,
     "ast_hash": "a73ab974202c6d98b1f424df35777fc7",
     "semantic_hash": ""
   },
@@ -792,15 +792,15 @@
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/domain/identidad/usuario/UsuarioRepository.java": {
-    "mtime": 1795546145.6435995,
-    "seen": 1796692571.6139488,
-    "ast_hash": "77f4221801fd31a074fbb37cce8ba46d",
+    "mtime": 1796759559.501863,
+    "seen": 1796760075.9420962,
+    "ast_hash": "787ff2010496801a50154904436bbb2a",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/domain/identidad/usuario/UsuarioService.java": {
-    "mtime": 1796412738.7810366,
-    "seen": 1796692571.6139488,
-    "ast_hash": "a4c7142e8a422e0c931f4ba8b27d2df7",
+    "mtime": 1796759559.5418656,
+    "seen": 1796760075.9420962,
+    "ast_hash": "eddeb7e04f253a69bcc43c6651d224fd",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/domain/identidad/usuario/enums/Rol.java": {
@@ -1074,8 +1074,8 @@
     "semantic_hash": ""
   },
   "frontend/src/App.tsx": {
-    "mtime": 1796746787.1592681,
-    "seen": 1796746821.9498613,
+    "mtime": 1796758738.2363875,
+    "seen": 1796760075.9420962,
     "ast_hash": "e3444b5db345db7c95396099fdf2668d",
     "semantic_hash": ""
   },
@@ -1110,14 +1110,14 @@
     "semantic_hash": ""
   },
   "frontend/src/components/nav/sidebarAdmin.tsx": {
-    "mtime": 1796745290.2981153,
-    "seen": 1796745476.0987418,
+    "mtime": 1796758738.2383893,
+    "seen": 1796760075.9420962,
     "ast_hash": "f9ce2f3e130d567fe6043528746e1bab",
     "semantic_hash": ""
   },
   "frontend/src/components/nav/sidebarUsuario.tsx": {
-    "mtime": 1796743118.7704468,
-    "seen": 1796743454.1406405,
+    "mtime": 1796758738.2403889,
+    "seen": 1796760075.9420962,
     "ast_hash": "136179e86d6f9095cd50025bf8ba1a9a",
     "semantic_hash": ""
   },
@@ -1272,15 +1272,15 @@
     "semantic_hash": ""
   },
   "frontend/src/features/identidad/auth/application/usecase/register.ts": {
-    "mtime": 1795761212.2151399,
-    "seen": 1796692571.6139488,
-    "ast_hash": "12d4adc52a1cbd668f5406b0ac089c41",
+    "mtime": 1796759559.628874,
+    "seen": 1796760075.9420962,
+    "ast_hash": "5435565453b445734f6aa9028906b6e8",
     "semantic_hash": ""
   },
   "frontend/src/features/identidad/auth/domain/auth.dto.ts": {
-    "mtime": 1795761212.0331252,
-    "seen": 1796692571.6139488,
-    "ast_hash": "65bf2c8cce0eff68615fd1017a24e894",
+    "mtime": 1796759559.5818686,
+    "seen": 1796760075.9420962,
+    "ast_hash": "339e30b143ede3e4138650ecf5cc7cf2",
     "semantic_hash": ""
   },
   "frontend/src/features/identidad/auth/infrastructure/authApi.ts": {
@@ -1536,14 +1536,14 @@
     "semantic_hash": ""
   },
   "frontend/src/layout/layoutAdmin.tsx": {
-    "mtime": 1796745290.2291088,
-    "seen": 1796745476.099742,
+    "mtime": 1796758738.3643975,
+    "seen": 1796760075.9430962,
     "ast_hash": "de2d0b736e5d02340912cbb67ae1cceb",
     "semantic_hash": ""
   },
   "frontend/src/layout/layoutUsuario.tsx": {
-    "mtime": 1796743118.6344383,
-    "seen": 1796743454.1406405,
+    "mtime": 1796758738.3663988,
+    "seen": 1796760075.9430962,
     "ast_hash": "d5a2ec830bf5ec6c140e6cdd24ac47bf",
     "semantic_hash": ""
   },
@@ -1560,14 +1560,14 @@
     "semantic_hash": ""
   },
   "frontend/src/routes.ts": {
-    "mtime": 1796745290.0390937,
-    "seen": 1796745476.099742,
+    "mtime": 1796758738.3693993,
+    "seen": 1796760075.9430962,
     "ast_hash": "d905830bfcfc333fe2417f2031797760",
     "semantic_hash": ""
   },
   "frontend/src/store/index.ts": {
-    "mtime": 1796746787.0882676,
-    "seen": 1796746821.950861,
+    "mtime": 1796758738.3713994,
+    "seen": 1796760075.9430962,
     "ast_hash": "919810cbe5fce74a7af19fec2c100605",
     "semantic_hash": ""
   },
@@ -1716,14 +1716,14 @@
     "semantic_hash": ""
   },
   "docs/architecture/backend.md": {
-    "mtime": 1796741804.697145,
-    "seen": 1796742016.9698818,
+    "mtime": 1796758738.2286613,
+    "seen": 1796760075.9430962,
     "ast_hash": "55c439f7855a2824925ba65562ebc3aa",
     "semantic_hash": ""
   },
   "docs/architecture/frontend.md": {
-    "mtime": 1796745290.3561187,
-    "seen": 1796745476.099742,
+    "mtime": 1796758738.2303872,
+    "seen": 1796760075.9430962,
     "ast_hash": "7873c62749bacb4a567d92dd089c3049",
     "semantic_hash": ""
   },
@@ -1746,8 +1746,8 @@
     "semantic_hash": ""
   },
   "docs/database/schema.md": {
-    "mtime": 1796741805.3487885,
-    "seen": 1796742016.9698818,
+    "mtime": 1796758738.2333868,
+    "seen": 1796760075.9430962,
     "ast_hash": "bde2676e2f76457e7064c4fbf268364b",
     "semantic_hash": ""
   },
@@ -1974,267 +1974,285 @@
     "semantic_hash": ""
   },
   "frontend/src/features/support/application/query/obtenerCategoriasSoporte.ts": {
-    "mtime": 1796738725.988868,
-    "seen": 1796738812.687686,
+    "mtime": 1796758738.3303962,
+    "seen": 1796760075.9430962,
     "ast_hash": "f761128bf291870c78c903ea6ac19277",
     "semantic_hash": ""
   },
   "frontend/src/features/support/application/query/obtenerDetalleTicket.ts": {
-    "mtime": 1796738726.242083,
-    "seen": 1796738812.687686,
+    "mtime": 1796758738.333401,
+    "seen": 1796760075.9430962,
     "ast_hash": "c3ad999cf7a7b1ecffa18a0d70f39758",
     "semantic_hash": ""
   },
   "frontend/src/features/support/application/query/obtenerMisTickets.ts": {
-    "mtime": 1796738726.1178799,
-    "seen": 1796738812.687686,
+    "mtime": 1796758738.3353968,
+    "seen": 1796760075.9430962,
     "ast_hash": "351bab1063afbf2635cc07feec943c66",
     "semantic_hash": ""
   },
   "frontend/src/features/support/application/usecase/adjuntarArchivo.ts": {
-    "mtime": 1796738459.537512,
-    "seen": 1796738812.687686,
+    "mtime": 1796758738.3383968,
+    "seen": 1796760075.9430962,
     "ast_hash": "d35e00da99ad1d64a8da58e386f54331",
     "semantic_hash": ""
   },
   "frontend/src/features/support/application/usecase/agregarMensaje.ts": {
-    "mtime": 1796738459.0605955,
-    "seen": 1796738812.687686,
+    "mtime": 1796758738.3403947,
+    "seen": 1796760075.9430962,
     "ast_hash": "25e29552d880e42cac39b72834290e73",
     "semantic_hash": ""
   },
   "frontend/src/features/support/application/usecase/crearTicket.ts": {
-    "mtime": 1796738458.6405644,
-    "seen": 1796738812.687686,
+    "mtime": 1796758738.3413959,
+    "seen": 1796760075.9430962,
     "ast_hash": "6475fa11e156e692ec61a1477321ad92",
     "semantic_hash": ""
   },
   "frontend/src/features/support/domain/support.dto.ts": {
-    "mtime": 1796744275.0988917,
-    "seen": 1796744720.5623693,
+    "mtime": 1796758738.3443954,
+    "seen": 1796760075.9430962,
     "ast_hash": "70067096ac30245c87ebd166a7cb4c74",
     "semantic_hash": ""
   },
   "frontend/src/features/support/domain/support.types.ts": {
-    "mtime": 1796744275.1528952,
-    "seen": 1796744720.5623693,
+    "mtime": 1796758738.3453956,
+    "seen": 1796760075.9430962,
     "ast_hash": "675a799b4f76caa5fa49d9ae7ee5cd2f",
     "semantic_hash": ""
   },
   "frontend/src/features/support/infrastructure/support.mapper.ts": {
-    "mtime": 1796744275.225443,
-    "seen": 1796744720.5623693,
+    "mtime": 1796758738.347396,
+    "seen": 1796760075.9430962,
     "ast_hash": "b292aea2dc484c5d31c3b0e1bb767427",
     "semantic_hash": ""
   },
   "frontend/src/features/support/infrastructure/supportApi.ts": {
-    "mtime": 1796738457.381774,
-    "seen": 1796738812.687686,
+    "mtime": 1796758738.3503966,
+    "seen": 1796760075.9430962,
     "ast_hash": "64fbe41fe3b270b02bc3d746bb83004e",
     "semantic_hash": ""
   },
   "frontend/src/features/support/presentation/hooks/useSoporte.ts": {
-    "mtime": 1796738480.0471854,
-    "seen": 1796738812.687686,
+    "mtime": 1796758738.356397,
+    "seen": 1796760075.9430962,
     "ast_hash": "979ac27615b187235bc102c9025821d1",
     "semantic_hash": ""
   },
   "frontend/src/features/support/presentation/screens/SoporteScreen.tsx": {
-    "mtime": 1796738596.8632066,
-    "seen": 1796738812.687686,
+    "mtime": 1796758738.3593974,
+    "seen": 1796760075.9430962,
     "ast_hash": "ec044c6939cebd3a4bf39429dcbea65a",
     "semantic_hash": ""
   },
   "frontend/src/features/support/store/support.slice.ts": {
-    "mtime": 1796738827.2643669,
-    "seen": 1796738892.4518225,
+    "mtime": 1796758738.3623981,
+    "seen": 1796760075.9430962,
     "ast_hash": "e7351340239dde3b83d49264a50f25f3",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/aplication/hisotrial/controller/HistorialController.java": {
-    "mtime": 1796741787.738098,
-    "seen": 1796742016.968881,
+    "mtime": 1796758738.2078266,
+    "seen": 1796760075.9410973,
     "ast_hash": "c11734b2f591a066ab02f4ea1450f3b9",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/aplication/hisotrial/dto/TransaccionHistorialDto.java": {
-    "mtime": 1796741787.2430613,
-    "seen": 1796742016.968881,
+    "mtime": 1796758738.2098277,
+    "seen": 1796760075.9410973,
     "ast_hash": "b32af3d5ba7a1550cac272a9eeb66aa7",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/aplication/hisotrial/mapper/TransaccionHistorialMapper.java": {
-    "mtime": 1796741787.4260745,
-    "seen": 1796742016.968881,
+    "mtime": 1796758738.2118287,
+    "seen": 1796760075.9410973,
     "ast_hash": "a15d091b7a5d6fbf1d3862d39f20c54a",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/aplication/hisotrial/query/GetHistorialTransaccionesByCurrentUserQuery.java": {
-    "mtime": 1796741787.5720844,
-    "seen": 1796742016.968881,
+    "mtime": 1796758738.2148283,
+    "seen": 1796760075.9410973,
     "ast_hash": "80c3345346ecf032cad633808833188c",
     "semantic_hash": ""
   },
   "backend/src/main/java/com/kayro/domain/hisotrial/error/HistorialErrors.java": {
-    "mtime": 1796741787.0930486,
-    "seen": 1796742016.968881,
+    "mtime": 1796758738.221828,
+    "seen": 1796760075.9420962,
     "ast_hash": "2add855bd31cf4d8325778cd59a62b1b",
     "semantic_hash": ""
   },
   "backend/src/test/java/com/kayro/aplication/hisotrial/query/GetHistorialTransaccionesByCurrentUserQueryTest.java": {
-    "mtime": 1796741928.5831268,
-    "seen": 1796742016.968881,
+    "mtime": 1796758738.2256603,
+    "seen": 1796760075.9420962,
     "ast_hash": "58590c38888e91c6d3d600314ac2ab52",
     "semantic_hash": ""
   },
   "frontend/src/features/historial/application/query/obtenerHistorialTransacciones.ts": {
-    "mtime": 1796743302.3158486,
-    "seen": 1796743454.1406405,
+    "mtime": 1796758738.3063924,
+    "seen": 1796760075.9420962,
     "ast_hash": "7d402304be2dae53d6f26dfce6838d22",
     "semantic_hash": ""
   },
   "frontend/src/features/historial/domain/historial.dto.ts": {
-    "mtime": 1796743064.8528526,
-    "seen": 1796743454.1406405,
+    "mtime": 1796758738.3093934,
+    "seen": 1796760075.9420962,
     "ast_hash": "c933a0558e5a5dfc3df9f6064059268d",
     "semantic_hash": ""
   },
   "frontend/src/features/historial/domain/historial.types.ts": {
-    "mtime": 1796743075.6109936,
-    "seen": 1796743454.1406405,
+    "mtime": 1796758738.3113942,
+    "seen": 1796760075.9420962,
     "ast_hash": "e97dcf3dceb570956ad7add8577f0d05",
     "semantic_hash": ""
   },
   "frontend/src/features/historial/infrastructure/historial.mapper.ts": {
-    "mtime": 1796743075.797545,
-    "seen": 1796743454.1406405,
+    "mtime": 1796758738.3143942,
+    "seen": 1796760075.9420962,
     "ast_hash": "f98ccba71c47a829848d239d812fddc7",
     "semantic_hash": ""
   },
   "frontend/src/features/historial/infrastructure/historialApi.ts": {
-    "mtime": 1796743065.5939698,
-    "seen": 1796743454.1406405,
+    "mtime": 1796758738.3163943,
+    "seen": 1796760075.9420962,
     "ast_hash": "2be83fc67335be0b27d6e33a682519e1",
     "semantic_hash": ""
   },
   "frontend/src/features/historial/presentation/hooks/useHistorial.ts": {
-    "mtime": 1796743066.0360034,
-    "seen": 1796743454.1406405,
+    "mtime": 1796758738.3203938,
+    "seen": 1796760075.9420962,
     "ast_hash": "6c8e4bfdea01dd92b4457511c3be2e47",
     "semantic_hash": ""
   },
   "frontend/src/features/historial/presentation/screens/HistorialScreen.tsx": {
-    "mtime": 1796743180.098116,
-    "seen": 1796743454.1406405,
+    "mtime": 1796758738.3233943,
+    "seen": 1796760075.9420962,
     "ast_hash": "70f8e44627cd0f2aa74621a142877def",
     "semantic_hash": ""
   },
   "frontend/src/features/historial/store/historial.slice.ts": {
-    "mtime": 1796743065.868989,
-    "seen": 1796743454.1406405,
+    "mtime": 1796758738.3263958,
+    "seen": 1796760075.9420962,
     "ast_hash": "cd5bf40a2ac0a6e6967a16e99c4aa57a",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/support/application/query/obtenerTicketsAdmin.ts": {
-    "mtime": 1796744317.677262,
-    "seen": 1796744720.5623693,
+    "mtime": 1796758738.2823918,
+    "seen": 1796760075.9420962,
     "ast_hash": "c97bd482c2be3b3e7ca08cb5cd75cdaa",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/support/application/usecase/cambiarEstadoTicketAdmin.ts": {
-    "mtime": 1796744318.2450068,
-    "seen": 1796744720.5623693,
+    "mtime": 1796758738.2863922,
+    "seen": 1796760075.9420962,
     "ast_hash": "05c5558c31ca6010d42384c34bf508f9",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/support/domain/soporteAdmin.types.ts": {
-    "mtime": 1796744316.3572695,
-    "seen": 1796744720.5623693,
+    "mtime": 1796758738.2903943,
+    "seen": 1796760075.9420962,
     "ast_hash": "a15d278bcf0dbd60f1001f14423f14b6",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/support/infrastructure/soporteAdminApi.ts": {
-    "mtime": 1796744316.994318,
-    "seen": 1796744720.5623693,
+    "mtime": 1796758738.293392,
+    "seen": 1796760075.9420962,
     "ast_hash": "22bbfce44a0c18e5fbe150f6fabac503",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/support/presentation/hooks/useSoporteAdmin.ts": {
-    "mtime": 1796744328.8901613,
-    "seen": 1796744720.5623693,
+    "mtime": 1796758738.296391,
+    "seen": 1796760075.9420962,
     "ast_hash": "08bf7aa4b1b1f50e92d7fac68e96c29d",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/support/presentation/screens/SoporteAdminScreen.tsx": {
-    "mtime": 1796744590.0813465,
-    "seen": 1796744720.5623693,
+    "mtime": 1796758738.300392,
+    "seen": 1796760075.9420962,
     "ast_hash": "e2b6980f1ef258e3047057e3cb7457c5",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/support/store/adminSoporte.slice.ts": {
-    "mtime": 1796744318.757044,
-    "seen": 1796744720.5623693,
+    "mtime": 1796758738.3033953,
+    "seen": 1796760075.9420962,
     "ast_hash": "c4c1567f681e21f3ed0140634e15e55c",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/financiera/retiro/application/query/obtenerSolicitudesRetiroAdmin.ts": {
-    "mtime": 1796746379.7526739,
-    "seen": 1796746821.9498613,
+    "mtime": 1796758738.2483885,
+    "seen": 1796760075.9420962,
     "ast_hash": "1150bd63270766290e762506536a3e58",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/financiera/retiro/application/usecase/aprobarSolicitudRetiroAdmin.ts": {
-    "mtime": 1796745236.6474845,
-    "seen": 1796746821.9498613,
+    "mtime": 1796758738.2513924,
+    "seen": 1796760075.9420962,
     "ast_hash": "dc2371db82c84e7e79dbf4b8094939a9",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/financiera/retiro/application/usecase/rechazarSolicitudRetiroAdmin.ts": {
-    "mtime": 1796745236.8044975,
-    "seen": 1796746821.9498613,
+    "mtime": 1796758738.2543912,
+    "seen": 1796760075.9420962,
     "ast_hash": "fb61914ff28fca4969a217f28ef6854a",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/financiera/retiro/domain/retiroAdmin.dto.ts": {
-    "mtime": 1796746089.419648,
-    "seen": 1796746821.9498613,
+    "mtime": 1796758738.256393,
+    "seen": 1796760075.9420962,
     "ast_hash": "f48fd112f22bfff846f0b7a677dc9874",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/financiera/retiro/domain/retiroAdmin.types.ts": {
-    "mtime": 1796746106.819051,
-    "seen": 1796746821.9498613,
+    "mtime": 1796758738.258391,
+    "seen": 1796760075.9420962,
     "ast_hash": "7e2636599344fd3a8d99aa226bfd2779",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/financiera/retiro/infrastructure/retiroAdmin.mapper.ts": {
-    "mtime": 1796746121.4265213,
-    "seen": 1796746821.9498613,
+    "mtime": 1796758738.26139,
+    "seen": 1796760075.9420962,
     "ast_hash": "bf8961bf45cecddcfbff192572007870",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/financiera/retiro/infrastructure/retiroAdminApi.ts": {
-    "mtime": 1796746787.2352731,
-    "seen": 1796746821.9498613,
-    "ast_hash": "0afed67b54ec715aaed98166648f017c",
+    "mtime": 1796758738.264395,
+    "seen": 1796760075.9420962,
+    "ast_hash": "e1e4dcc8fdfb88bdbad597080699195a",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/financiera/retiro/presentation/hooks/useAdminRetiros.ts": {
-    "mtime": 1796746392.7476556,
-    "seen": 1796746821.9498613,
-    "ast_hash": "f24b1d3f18575c06b65ce679290f61a2",
+    "mtime": 1796758738.2703898,
+    "seen": 1796760075.9420962,
+    "ast_hash": "51e5fbce5541c7c7dcabe7faedd788bb",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/financiera/retiro/presentation/screens/RetiroAdminScreen.tsx": {
-    "mtime": 1796746037.3973377,
-    "seen": 1796746821.9498613,
+    "mtime": 1796758738.273391,
+    "seen": 1796760075.9420962,
     "ast_hash": "660dd8569c19de35898c7a96e4e3c9e3",
     "semantic_hash": ""
   },
   "frontend/src/features/admin/financiera/retiro/store/adminRetiros.slice.ts": {
-    "mtime": 1796746142.7196963,
-    "seen": 1796746821.9498613,
+    "mtime": 1796758738.2763908,
+    "seen": 1796760075.9420962,
     "ast_hash": "cf43eea867b936ae5ca28a8b0ab03643",
+    "semantic_hash": ""
+  },
+  "backend/src/test/java/com/kayro/aplication/identidad/usecase/RegisterUseCaseTest.java": {
+    "mtime": 1796759566.572148,
+    "seen": 1796760075.9420962,
+    "ast_hash": "612d373b043dd75e1337a1f879758e73",
+    "semantic_hash": ""
+  },
+  "backend/src/test/java/com/kayro/domain/identidad/usuario/UsuarioServiceTest.java": {
+    "mtime": 1796759714.540859,
+    "seen": 1796760075.9420962,
+    "ast_hash": "7e06dc74b6b709f8f8a023149fc3be10",
+    "semantic_hash": ""
+  },
+  "frontend/src/features/admin/financiera/factura/presentation/screens/FacturaAdminScreen.tsx": {
+    "mtime": 1796758738.2443886,
+    "seen": 1796760075.9420962,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": ""
   },
   "frontend/package-lock.json": {

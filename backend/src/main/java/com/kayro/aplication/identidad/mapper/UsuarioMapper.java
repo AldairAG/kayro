@@ -46,6 +46,7 @@ public class UsuarioMapper {
                 .rol(usuario.getRol())
                 .createdAt(usuario.getCreatedAt())
                 .perfil(PerfilMapper.toCurrentUserDto(usuario.getPerfil()))
+                .paquete(usuario.getPaquete().getTipoPaquete())
                 .wallets(usuario.getWallets().stream()
                         .map(wallet -> WalletDto.builder()
                                 .id(wallet.getId())

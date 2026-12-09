@@ -18,6 +18,8 @@ import lombok.AllArgsConstructor;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -56,7 +58,9 @@ public class UsuarioController {
     }
 
     @GetMapping("/")
-    public ResponseEntity<ApiResponseWrapper<java.util.List<UsuarioDto>>> getAllUsers(@RequestBody FiltroDto filtroDto) {
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
+    public ResponseEntity<ApiResponseWrapper<java.util.List<UsuarioDto>>> getAllUsers(
+            @ModelAttribute FiltroDto filtroDto) {
         java.util.List<UsuarioDto> usuarios = getAllUsuariosQuery.execute(filtroDto).getContent();
         return ResponseEntity.ok(new ApiResponseWrapper<>(true, usuarios, "Usuarios obtenidos exitosamente", null));
     }

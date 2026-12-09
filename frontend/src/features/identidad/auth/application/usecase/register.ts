@@ -18,7 +18,7 @@ export const registerUser = createAsyncThunk<
   { rejectValue: string }
 >('auth/register', async (credentials, { rejectWithValue }) => {
   try {
-    const response = await registerRequest({ ...credentials, rol: 'USUARIO' })
+    const response = await registerRequest(credentials)
     const session = {
       ...response.data,
       username: credentials.username,

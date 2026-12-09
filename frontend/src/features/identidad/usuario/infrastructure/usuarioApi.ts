@@ -17,7 +17,7 @@ export async function obtenerUsuarios(): Promise<Usuario[]> {
       ordenarPor: 'username',
       direccion: 'ASC',
     }
-    const response = await apiBase.get<UsuarioDto[]>('/usuario/', { data: filtro })
+    const response = await apiBase.get<UsuarioDto[]>('/usuario/', { params: filtro })
 
     if (!response.success || !Array.isArray(response.data)) {
       throw new Error(response.message || 'El servidor devolvió una lista de usuarios inválida.')

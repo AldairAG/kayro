@@ -4,7 +4,6 @@ export type AuthRequestDto = {
   nombre?: string
   username?: string
   patrocinador?: string
-  rol?: 'USUARIO' | 'ADMINISTRADOR'
 }
 
 export type LoginRequestDto = {

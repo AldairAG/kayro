@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.kayro.aplication.identidad.dto.AuthRequest;
 import com.kayro.aplication.identidad.dto.JwtResponse;
@@ -31,6 +32,7 @@ public class RegisterUseCase {
     private final PasswordEncoder passwordEncoder;
     private final JwtHelper jwtHelper;
 
+    @Transactional
     public JwtResponse execute(AuthRequest request) {
 
         // Verificar si el nombre de ususario existe
@@ -66,7 +68,7 @@ public class RegisterUseCase {
                 .password(passwordEncoder.encode(request.getPassword()))
                 .fechaRegistro(LocalDateTime.now())
                 .visible(true)
-                .rol(Rol.ADMINISTRADOR)
+                .rol(Rol.USUARIO)
                 .rango(TipoRango.RANGO_0)
                 .patrocinador(patrocinador)
                 .build();
@@ -95,11 +97,11 @@ public class RegisterUseCase {
         Usuario guardado = usuarioService.save(usuario);
 
         // Registrar su relación consigo mismo
-        redService.CrearRelacionPropia(guardado);
+        //redService.CrearRelacionPropia(guardado);
 
         // Registrar sus ancestros solamente si tiene patrocinador
         if (patrocinador != null) {
-            redService.registrarAncestros(patrocinador, usuario);
+            redService.registrarAncestros(patrocinador, guardado);
         }
 
         // Generar token JWT

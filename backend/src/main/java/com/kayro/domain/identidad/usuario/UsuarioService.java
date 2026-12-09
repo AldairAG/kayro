@@ -35,8 +35,8 @@ public class UsuarioService {
         return repository.findByEmail(email).isPresent();
     }
 
-    public Boolean existsByUsername(String email) {
-        return repository.findByEmail(email).isPresent();
+    public Boolean existsByUsername(String username) {
+        return repository.existsByUsername(username);
     }
 
     public Usuario findByUsername(String username) {
