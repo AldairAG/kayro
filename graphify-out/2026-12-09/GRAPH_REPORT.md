@@ -1,7 +1,7 @@
 # Graph Report - kayro  (2026-12-09)
 
 ## Corpus Check
-- 342 files · ~61,889 words
+- 342 files · ~61,927 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 6, .wsd 5, .properties 2)
 
@@ -185,16 +185,16 @@
 10. `Wallet` - 28 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `AuthController` --references--> `RegisterUseCase`  [EXTRACTED]
-  backend/src/main/java/com/kayro/aplication/identidad/controller/AuthController.java → backend/src/main/java/com/kayro/aplication/identidad/usecase/RegisterUseCase.java
-- `TransaccionRepository` --references--> `Transaccion`  [EXTRACTED]
-  backend/src/main/java/com/kayro/domain/hisotrial/TransaccionRepository.java → backend/src/main/java/com/kayro/domain/hisotrial/Transaccion.java
-- `AprobarSolicitudRetiroUseCase` --references--> `TransaccionService`  [EXTRACTED]
-  backend/src/main/java/com/kayro/aplication/financiero/usecase/AprobarSolicitudRetiroUseCase.java → backend/src/main/java/com/kayro/domain/hisotrial/TransaccionService.java
-- `PagarFacturaUseCase` --references--> `TransaccionService`  [EXTRACTED]
-  backend/src/main/java/com/kayro/aplication/financiero/usecase/PagarFacturaUseCase.java → backend/src/main/java/com/kayro/domain/hisotrial/TransaccionService.java
-- `TransferirInternoUseCase` --references--> `TransaccionService`  [EXTRACTED]
-  backend/src/main/java/com/kayro/aplication/financiero/usecase/TransferirInternoUseCase.java → backend/src/main/java/com/kayro/domain/hisotrial/TransaccionService.java
+- `AppRoutes()` --calls--> `RetiroAdminScreen()`  [EXTRACTED]
+  frontend/src/App.tsx → frontend/src/features/admin/financiera/retiro/presentation/screens/RetiroAdminScreen.tsx
+- `AppRoutes()` --calls--> `SoporteAdminScreen()`  [EXTRACTED]
+  frontend/src/App.tsx → frontend/src/features/admin/support/presentation/screens/SoporteAdminScreen.tsx
+- `AppRoutes()` --calls--> `FacturaScreen()`  [EXTRACTED]
+  frontend/src/App.tsx → frontend/src/features/financiera/factura/presentation/screens/FacturaScreen.tsx
+- `AppRoutes()` --calls--> `LicenciasScreen()`  [EXTRACTED]
+  frontend/src/App.tsx → frontend/src/features/financiera/paquetes/presentation/screens/Licencias.tsx
+- `AppRoutes()` --calls--> `RetiroScreen()`  [EXTRACTED]
+  frontend/src/App.tsx → frontend/src/features/financiera/retiro/presentation/screens/RetiroScreen.tsx
 
 ## Import Cycles
 - None detected.
@@ -502,7 +502,7 @@ Cohesion: 0.16
 Nodes (4): Factura, Paquete, RelacionRed, Usuario
 
 ## Knowledge Gaps
-- **141 isolated node(s):** `WALLET_COMISION`, `WALLET_DIVIDENDO`, `DEPOSITO`, `PAGO_DIVIDENDO`, `PAGO_FACTURA` (+136 more)
+- **141 isolated node(s):** `ACCESO_DENEGADO`, `ARCHIVO_INVALIDO`, `CATEGORIA_INACTIVA`, `CATEGORIA_NO_ENCONTRADA`, `MENSAJE_NO_ENCONTRADO` (+136 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 664 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **103 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -510,16 +510,16 @@ Nodes (4): Factura, Paquete, RelacionRed, Usuario
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `AuthScreen.tsx` to `ApiBase`, `package.json`, `Kayro Brand Assets`, `solicitudCompraPaqueteAdminApi.ts`, `HistorialScreen.tsx`, `SoporteScreen.tsx`, `useSolicitudCompraPaquete.ts`, `FacturaScreen.tsx`, `actualizarPerfil.ts`, `useSoporte.ts`, `useFacturas.ts`, `useTransferencias.ts`, `useSolicitudRetiro.ts`, `redApi.ts`, `admin copy/presentation/screens/ConfimacionCompra.tsx`, `usuarioApi.ts`, `adminRetiros.slice.ts`, `SoporteAdminScreen.tsx`, `adminSoporte.slice.ts`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
-- **What connects `WALLET_COMISION`, `WALLET_DIVIDENDO`, `DEPOSITO` to the rest of the system?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+- **What connects `ACCESO_DENEGADO`, `ARCHIVO_INVALIDO`, `CATEGORIA_INACTIVA` to the rest of the system?**
   _141 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ApiBase` be split into smaller, more focused modules?**
   _Cohesion score 0.08019323671497584 - nodes in this community are weakly interconnected._
 - **Why does `@reduxjs/toolkit` connect `useFacturas.ts` to `Frontend Auth UI`, `supportApi.ts`, `package.json`, `adminSoporte.slice.ts`, `adminRetiros.slice.ts`, `solicitudCompraPaqueteAdminApi.ts`, `redApi.ts`, `HistorialScreen.tsx`, `SoporteScreen.tsx`, `useSolicitudCompraPaquete.ts`, `support.types.ts`, `actualizarPerfil.ts`, `usuarioApi.ts`, `useSoporte.ts`, `useTransferencias.ts`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.050816696914700546 - nodes in this community are weakly interconnected._
-- **Why does `ApiBase` connect `ApiBase` to `Frontend Auth UI`, `supportApi.ts`, `adminRetiros.slice.ts`, `adminSoporte.slice.ts`, `solicitudCompraPaqueteAdminApi.ts`, `redApi.ts`, `HistorialScreen.tsx`, `useSolicitudCompraPaquete.ts`, `actualizarPerfil.ts`, `usuarioApi.ts`, `useFacturas.ts`, `useTransferencias.ts`?**
-  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+- **Why does `UsuarioService` connect `org.springframework.stereotype.Service` to `RegisterUseCase.java`, `FiltroDto`, `Usuario`, `.execute`, `ApiResponseWrapper`, `GetHistorialTransaccionesByCurrentUserQueryTest.java`, `AppException`, `org.springframework.transaction.annotation.Transactional`?**
+  _High betweenness centrality (0.012) - this node is a cross-community bridge._
 - **Should `Kayro Brand Assets` be split into smaller, more focused modules?**
   _Cohesion score 0.07020408163265306 - nodes in this community are weakly interconnected._

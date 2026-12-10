@@ -35,7 +35,9 @@ import jakarta.persistence.OneToOne;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Entity
 @Data
@@ -78,31 +80,45 @@ public class Usuario implements UserDetails {
     // Patrocinador directo
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "patrocinador_id")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Usuario patrocinador;
 
     // Usuarios invitados directamente
     @OneToMany(mappedBy = "patrocinador")
     @Builder.Default
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private List<Usuario> referidosDirectos = new ArrayList<>();
 
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private List<Factura> facturas = new ArrayList<>();
 
     // RELACIONES
 
     @OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Perfil perfil;
 
     @OneToMany (mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private List<KycFile> kycFiles= new ArrayList<>();
 
     @OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Paquete paquete;
 
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private List<Wallet> wallets = new ArrayList<>();
 
     public void addWallet(Wallet wallet) {

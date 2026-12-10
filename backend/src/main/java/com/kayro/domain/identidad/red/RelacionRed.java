@@ -11,7 +11,9 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 
 @Entity
@@ -26,11 +28,15 @@ public class RelacionRed {
     @ManyToOne(fetch = FetchType.LAZY)
     @MapsId ("ancestroId")
     @JoinColumn (name = "ancestro_id")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Usuario ancestro;
 
     @ManyToOne (fetch = FetchType.LAZY)
     @MapsId("descendienteId")
     @JoinColumn(name = "descendiente_id")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Usuario descendiente;
 
     @Column(nullable = false)

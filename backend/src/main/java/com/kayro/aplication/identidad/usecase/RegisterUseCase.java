@@ -105,7 +105,7 @@ public class RegisterUseCase {
         Usuario guardado = usuarioService.save(usuario);
 
         // Registrar su relación consigo mismo
-        //redService.CrearRelacionPropia(guardado);
+        redService.CrearRelacionPropia(guardado);
 
         // Registrar sus ancestros solamente si tiene patrocinador
         if (patrocinador != null) {
