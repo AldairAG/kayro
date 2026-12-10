@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import type { RootState } from '../../../../../store'
 import KycVerificationCard from '../components/KycVerificationCard'
@@ -10,14 +10,42 @@ function PerfilScreen() {
   const authenticatedUsername = useSelector(
     (state: RootState) => state.auth.user?.username ?? '',
   )
-  const { perfil, status, error, actualizar, clearFeedback } = usePerfil()
+  const { perfil, status, error, actualizar, cargar, clearFeedback } = usePerfil()
   const username = perfil?.username || authenticatedUsername
   const [inviteCopyFeedback, setInviteCopyFeedback] = useState('')
+  const [editing, setEditing] = useState(true)
+  const hasSavedProfile = Boolean(
+    perfil &&
+      (perfil.nombre ||
+        perfil.apellidos ||
+        perfil.telefono ||
+        perfil.pais ||
+        perfil.lada),
+  )
   const inviteUrl = username
-    ? `${window.location.origin}/${encodeURIComponent(username)}`
+    ? `https://kayro.tech/${encodeURIComponent(username)}`
     : ''
   const feedback =
     status === 'succeeded' ? 'Tu perfil se actualizó correctamente.' : error ?? ''
+
+  useEffect(() => {
+    if (!perfil) {
+      void cargar()
+    }
+  }, [cargar, perfil])
+
+  useEffect(() => {
+    if (status === 'succeeded') {
+      setEditing(false)
+    } else if (hasSavedProfile) {
+      setEditing(false)
+    }
+  }, [hasSavedProfile, status])
+
+  function startEditing() {
+    clearFeedback()
+    setEditing(true)
+  }
 
   async function copyInviteUrl() {
     try {
@@ -117,14 +145,53 @@ function PerfilScreen() {
                 Completa o actualiza los datos asociados a tu perfil.
               </p>
             </div>
-            <PerfilForm
-              perfil={perfil}
-              submitting={status === 'loading'}
-              feedback={feedback}
-              feedbackIsError={status === 'failed'}
-              onChange={clearFeedback}
-              onSubmit={(values) => actualizar(values)}
-            />
+            {hasSavedProfile && !editing ? (
+              <div>
+                <dl className="grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-xl border border-[color-mix(in_srgb,var(--border)_28%,var(--background))] p-4">
+                    <dt className="text-xs text-[color-mix(in_srgb,var(--text-primary)_55%,var(--background))]">Nombre</dt>
+                    <dd className="mt-1 text-sm font-medium text-(--text-primary)">{perfil?.nombre || 'No registrado'}</dd>
+                  </div>
+                  <div className="rounded-xl border border-[color-mix(in_srgb,var(--border)_28%,var(--background))] p-4">
+                    <dt className="text-xs text-[color-mix(in_srgb,var(--text-primary)_55%,var(--background))]">Apellidos</dt>
+                    <dd className="mt-1 text-sm font-medium text-(--text-primary)">{perfil?.apellidos || 'No registrado'}</dd>
+                  </div>
+                  <div className="rounded-xl border border-[color-mix(in_srgb,var(--border)_28%,var(--background))] p-4">
+                    <dt className="text-xs text-[color-mix(in_srgb,var(--text-primary)_55%,var(--background))]">Lada</dt>
+                    <dd className="mt-1 text-sm font-medium text-(--text-primary)">{perfil?.lada || 'No registrada'}</dd>
+                  </div>
+                  <div className="rounded-xl border border-[color-mix(in_srgb,var(--border)_28%,var(--background))] p-4">
+                    <dt className="text-xs text-[color-mix(in_srgb,var(--text-primary)_55%,var(--background))]">Teléfono</dt>
+                    <dd className="mt-1 text-sm font-medium text-(--text-primary)">{perfil?.telefono || 'No registrado'}</dd>
+                  </div>
+                  <div className="rounded-xl border border-[color-mix(in_srgb,var(--border)_28%,var(--background))] p-4 sm:col-span-2">
+                    <dt className="text-xs text-[color-mix(in_srgb,var(--text-primary)_55%,var(--background))]">País</dt>
+                    <dd className="mt-1 text-sm font-medium text-(--text-primary)">{perfil?.pais || 'No registrado'}</dd>
+                  </div>
+                </dl>
+                {feedback && (
+                  <p role="status" className="mt-4 rounded-xl bg-[color-mix(in_srgb,var(--primario)_6%,var(--background))] px-4 py-3 text-sm text-(--primario)">
+                    {feedback}
+                  </p>
+                )}
+                <button
+                  type="button"
+                  onClick={startEditing}
+                  className="mt-5 h-12 rounded-xl bg-(--quinario) px-5 text-sm font-semibold text-(--background) transition hover:bg-(--secundario) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primario)"
+                >
+                  Editar perfil
+                </button>
+              </div>
+            ) : (
+              <PerfilForm
+                perfil={perfil}
+                submitting={status === 'loading'}
+                feedback={feedback}
+                feedbackIsError={status === 'failed'}
+                onChange={clearFeedback}
+                onSubmit={(values) => actualizar(values)}
+              />
+            )}
           </section>
         </div>
       </div>

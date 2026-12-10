@@ -6,6 +6,7 @@ import { obtenerRed } from '../../application/query/obtenerRed'
 export function useRed() {
   const dispatch = useDispatch<AppDispatch>()
   const usuarioId = useSelector((state: RootState) => state.auth.user?.id ?? null)
+  const username = useSelector((state: RootState) => state.auth.user?.username ?? '')
   const { data, status, error } = useSelector((state: RootState) => state.red)
 
   return {
@@ -13,6 +14,7 @@ export function useRed() {
     status,
     error,
     usuarioId,
+    username,
     cargar: useCallback(
       () => (usuarioId === null ? undefined : dispatch(obtenerRed(usuarioId))),
       [dispatch, usuarioId],

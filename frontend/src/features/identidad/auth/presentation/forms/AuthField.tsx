@@ -6,6 +6,8 @@ type AuthFieldProps = {
   placeholder: string
   autoComplete?: string
   minLength?: number
+  pattern?: string
+  title?: string
   required?: boolean
   defaultValue?: string
   readOnly?: boolean
@@ -19,6 +21,8 @@ function AuthField({
   placeholder,
   autoComplete,
   minLength,
+  pattern,
+  title,
   required = true,
   defaultValue,
   readOnly = false,
@@ -35,6 +39,8 @@ function AuthField({
         placeholder={placeholder}
         autoComplete={autoComplete}
         minLength={minLength}
+        pattern={pattern}
+        title={title}
         required={required}
         defaultValue={defaultValue}
         readOnly={readOnly}

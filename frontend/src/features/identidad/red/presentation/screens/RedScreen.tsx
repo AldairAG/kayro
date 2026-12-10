@@ -1,10 +1,12 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useRed } from '../hooks/useRed'
 
 const niveles = Array.from({ length: 7 }, (_, index) => index + 1)
+type RedView = 'tabla' | 'genealogia'
 
 function RedScreen() {
-  const { red, status, error, usuarioId, cargar } = useRed()
+  const { red, status, error, usuarioId, username, cargar } = useRed()
+  const [activeView, setActiveView] = useState<RedView>('tabla')
 
   useEffect(() => {
     if (usuarioId !== null && status === 'idle') {
@@ -51,6 +53,41 @@ function RedScreen() {
               {status === 'loading' ? 'Cargando…' : 'Actualizar'}
             </button>
           </div>
+
+          {status === 'succeeded' && red.length > 0 && (
+            <div
+              role="tablist"
+              aria-label="Vista de la red"
+              className="mb-6 inline-flex rounded-xl border border-[color-mix(in_srgb,var(--border)_28%,var(--background))] bg-(--surface) p-1"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeView === 'tabla'}
+                onClick={() => setActiveView('tabla')}
+                className={`rounded-lg px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primario) ${
+                  activeView === 'tabla'
+                    ? 'bg-(--quinario) text-(--background) shadow-sm'
+                    : 'text-[color-mix(in_srgb,var(--text-primary)_65%,var(--background))] hover:text-(--text-primary)'
+                }`}
+              >
+                Tabla
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeView === 'genealogia'}
+                onClick={() => setActiveView('genealogia')}
+                className={`rounded-lg px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--primario) ${
+                  activeView === 'genealogia'
+                    ? 'bg-(--quinario) text-(--background) shadow-sm'
+                    : 'text-[color-mix(in_srgb,var(--text-primary)_65%,var(--background))] hover:text-(--text-primary)'
+                }`}
+              >
+                Genealogía
+              </button>
+            </div>
+          )}
 
           {usuarioId === null && (
             <p
@@ -115,33 +152,82 @@ function RedScreen() {
                 })}
               </div>
 
-              <div className="overflow-x-auto rounded-2xl border border-[color-mix(in_srgb,var(--border)_25%,var(--background))]">
-                <table className="w-full min-w-[520px] border-collapse text-left text-sm">
-                  <thead className="bg-(--surface) text-[10px] uppercase tracking-[0.12em] text-[color-mix(in_srgb,var(--text-primary)_60%,var(--background))]">
-                    <tr>
-                      <th scope="col" className="px-5 py-3.5 font-semibold">Nombre</th>
-                      <th scope="col" className="px-5 py-3.5 font-semibold">Usuario</th>
-                      <th scope="col" className="px-5 py-3.5 font-semibold">Nivel</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[color-mix(in_srgb,var(--border)_20%,var(--background))]">
-                    {red.map((usuario) => (
-                      <tr
-                        key={usuario.id}
-                        className="text-[color-mix(in_srgb,var(--text-primary)_75%,var(--background))] transition-colors hover:bg-(--surface)"
-                      >
-                        <td className="px-5 py-4 font-medium text-(--text-primary)">
-                          {[usuario.nombre, usuario.apellidos].filter(Boolean).join(' ') ||
-                            usuario.username ||
-                            'Sin nombre'}
-                        </td>
-                        <td className="px-5 py-4">{usuario.username || '—'}</td>
-                        <td className="px-5 py-4">Nivel {usuario.nivel}</td>
+              {activeView === 'tabla' ? (
+                <div className="overflow-x-auto rounded-2xl border border-[color-mix(in_srgb,var(--border)_25%,var(--background))]">
+                  <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+                    <thead className="bg-(--surface) text-[10px] uppercase tracking-[0.12em] text-[color-mix(in_srgb,var(--text-primary)_60%,var(--background))]">
+                      <tr>
+                        <th scope="col" className="px-5 py-3.5 font-semibold">Nombre</th>
+                        <th scope="col" className="px-5 py-3.5 font-semibold">Usuario</th>
+                        <th scope="col" className="px-5 py-3.5 font-semibold">Nivel</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-[color-mix(in_srgb,var(--border)_20%,var(--background))]">
+                      {red.map((usuario) => (
+                        <tr
+                          key={usuario.id}
+                          className="text-[color-mix(in_srgb,var(--text-primary)_75%,var(--background))] transition-colors hover:bg-(--surface)"
+                        >
+                          <td className="px-5 py-4 font-medium text-(--text-primary)">
+                            {[usuario.nombre, usuario.apellidos].filter(Boolean).join(' ') ||
+                              usuario.username ||
+                              'Sin nombre'}
+                          </td>
+                          <td className="px-5 py-4">{usuario.username || '—'}</td>
+                          <td className="px-5 py-4">Nivel {usuario.nivel}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="overflow-x-auto rounded-2xl border border-[color-mix(in_srgb,var(--border)_25%,var(--background))] bg-(--surface) p-4 sm:p-6">
+                  <div className="mx-auto min-w-[720px] space-y-5">
+                    <div className="flex justify-center">
+                      <div className="w-[220px] rounded-2xl border border-[color-mix(in_srgb,var(--primario)_20%,var(--background))] bg-(--quinario) px-4 py-4 text-center text-(--background) shadow-[0_16px_36px_-24px_color-mix(in_srgb,var(--quinario)_70%,transparent)]">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-(--terciario)">Tu cuenta</p>
+                        <p className="mt-2 truncate text-sm font-bold">{username || 'Usuario principal'}</p>
+                      </div>
+                    </div>
+
+                    {niveles.map((nivel) => {
+                      const integrantes = red.filter((usuario) => usuario.nivel === nivel)
+                      if (integrantes.length === 0) {
+                        return null
+                      }
+
+                      const width = `${Math.min(100, 30 + nivel * 9)}%`
+                      return (
+                        <div key={nivel} className="space-y-2" style={{ width, marginInline: 'auto' }}>
+                          <p className="text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--text-primary)_55%,var(--background))]">
+                            Nivel {nivel}
+                          </p>
+                          <div
+                            className="grid gap-2"
+                            style={{ gridTemplateColumns: `repeat(${Math.min(integrantes.length, 4)}, minmax(0, 1fr))` }}
+                          >
+                            {integrantes.map((usuario) => (
+                              <div
+                                key={usuario.id}
+                                className="min-w-0 rounded-xl border border-[color-mix(in_srgb,var(--border)_30%,var(--background))] bg-(--background) px-3 py-3 text-center"
+                              >
+                                <p className="truncate text-sm font-semibold text-(--text-primary)">
+                                  {[usuario.nombre, usuario.apellidos].filter(Boolean).join(' ') || usuario.username || 'Sin nombre'}
+                                </p>
+                                {usuario.username && (
+                                  <p className="mt-1 truncate text-xs text-[color-mix(in_srgb,var(--text-primary)_55%,var(--background))]">
+                                    @{usuario.username}
+                                  </p>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </section>
