@@ -3,7 +3,6 @@ import AuthField from '../forms/AuthField'
 import AuthLayout from '../components/AuthLayout'
 
 type LoginScreenProps = {
-  onRegister: () => void
   onForgotPassword: () => void
   onHome: () => void
   onSubmit: (credentials: { username: string; password: string; remember: boolean }) => void
@@ -13,7 +12,6 @@ type LoginScreenProps = {
 }
 
 function LoginScreen({
-  onRegister,
   onForgotPassword,
   onHome,
   onSubmit,
@@ -37,14 +35,7 @@ function LoginScreen({
       title="Bienvenido de vuelta"
       description="Ingresa para consultar y gestionar tu portafolio de inversión."
       onHome={onHome}
-      footer={
-        <>
-          ¿Aún no tienes una cuenta?{' '}
-          <button type="button" onClick={onRegister} className="font-semibold text-(--primario) transition hover:text-(--secundario)">
-            Crear cuenta
-          </button>
-        </>
-      }
+      footer={null}
     >
       <form onSubmit={handleSubmit} className="space-y-5">
         <AuthField
@@ -53,6 +44,8 @@ function LoginScreen({
           label="Nombre de usuario"
           placeholder="Tu nombre de usuario"
           autoComplete="username"
+          pattern="^[^\s]+$"
+          title="El nombre de usuario no puede contener espacios."
         />
         <div>
           <div className="mb-2 flex items-center justify-between gap-3">

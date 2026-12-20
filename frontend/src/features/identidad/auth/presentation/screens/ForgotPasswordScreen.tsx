@@ -40,6 +40,8 @@ function ForgotPasswordScreen({ onLogin, onHome, onSubmit, feedback, feedbackIsE
           label="Correo electrónico"
           placeholder="nombre@empresa.com"
           autoComplete="email"
+          pattern="^[^\s]+$"
+          title="El correo electrónico no puede contener espacios."
         />
 
         {feedback && (

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import type { Perfil, PerfilFormValues } from '../../domain/perfil.types'
 
 type PerfilFormProps = {
@@ -37,6 +37,20 @@ function PerfilForm({
         }
       : emptyValues,
   )
+
+  useEffect(() => {
+    setValues(
+      perfil
+        ? {
+            nombre: perfil.nombre,
+            apellidos: perfil.apellidos,
+            telefono: perfil.telefono,
+            pais: perfil.pais,
+            lada: perfil.lada,
+          }
+        : emptyValues,
+    )
+  }, [perfil])
 
   function updateField(field: keyof PerfilFormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }))

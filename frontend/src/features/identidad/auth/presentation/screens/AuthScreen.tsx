@@ -89,7 +89,6 @@ function AuthScreen({
 
   return (
     <LoginScreen
-      onRegister={() => navigate(routes.auth.register)}
       onForgotPassword={() => navigate(routes.auth.forgotPassword)}
       onHome={onHome}
       onSubmit={(credentials) => {

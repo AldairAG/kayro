@@ -48,24 +48,10 @@ function LandingPage({ onNavigate }: LandingPageProps) {
           <nav aria-label="Acceso a tu cuenta" className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
-              onClick={() => onNavigate(routes.auth.forgotPassword)}
-              className={`hidden rounded-lg px-3 py-2 text-sm font-medium text-(--text-primary)/70 transition hover:text-(--secundario) md:inline ${focusRing}`}
-            >
-              ¿Olvidaste tu contraseña?
-            </button>
-            <button
-              type="button"
               onClick={() => onNavigate(routes.auth.login)}
               className={`rounded-lg px-3 py-2 text-sm font-semibold text-(--secundario) transition hover:bg-(--surface) sm:px-4 ${focusRing}`}
             >
               Iniciar sesión
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate(routes.auth.register)}
-              className={`rounded-lg bg-(--secundario) px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-(--quinario) ${focusRing}`}
-            >
-              Crear cuenta
             </button>
           </nav>
         </div>
@@ -82,17 +68,10 @@ function LandingPage({ onNavigate }: LandingPageProps) {
           </h1>
           <p className="mt-6 max-w-md text-base leading-7 text-(--text-primary)/75 sm:text-lg">
             Consulta tus posiciones, movimientos y rendimiento en un solo panel.
-            Crea tu cuenta para comenzar a conocer la plataforma.
+            Accede a tu cuenta para comenzar a conocer la plataforma.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <button
-              type="button"
-              onClick={() => onNavigate(routes.auth.register)}
-              className={`inline-flex h-12 items-center justify-center rounded-lg bg-(--secundario) px-6 text-sm font-semibold text-white transition hover:bg-(--quinario) ${focusRing}`}
-            >
-              Crear una cuenta
-            </button>
             <button
               type="button"
               onClick={() => onNavigate(routes.auth.login)}

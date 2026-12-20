@@ -85,6 +85,8 @@ function RegisterScreen({
           placeholder="Elige un nombre de usuario"
           autoComplete="username"
           minLength={3}
+          pattern="^[^\s]+$"
+          title="El nombre de usuario no puede contener espacios."
         />
         <AuthField
           id="register-email"
@@ -93,6 +95,8 @@ function RegisterScreen({
           label="Correo electrónico"
           placeholder="nombre@empresa.com"
           autoComplete="email"
+          pattern="^[^\s]+$"
+          title="El correo electrónico no puede contener espacios."
         />
         <AuthField
           id="register-password"
@@ -120,6 +124,8 @@ function RegisterScreen({
           autoComplete="username"
           defaultValue={sponsorUsername}
           readOnly={Boolean(sponsorUsername)}
+          pattern="^[^\s]+$"
+          title="El nombre del patrocinador no puede contener espacios."
         />
         {sponsorUsername && (
           <p className="-mt-2 text-xs text-[color-mix(in_srgb,var(--text-primary)_58%,var(--background))]">

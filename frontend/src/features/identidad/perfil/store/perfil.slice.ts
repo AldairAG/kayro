@@ -3,6 +3,7 @@ import { loginUser } from '../../auth/application/usecase/login'
 import { registerUser } from '../../auth/application/usecase/register'
 import { logout } from '../../auth/store/auth.slice'
 import { actualizarPerfil } from '../application/usecase/actualizarPerfil'
+import { obtenerUsuarioActual } from '../../usuario/application/query/obtenerUsuarioActual'
 import type { Perfil } from '../domain/perfil.types'
 
 type PerfilState = {
@@ -43,6 +44,21 @@ const perfilSlice = createSlice({
       })
       .addCase(loginUser.pending, () => initialState)
       .addCase(registerUser.pending, () => initialState)
+      .addCase(obtenerUsuarioActual.fulfilled, (state, action) => {
+        const usuario = action.payload
+        state.data = {
+          id: usuario.id ?? undefined,
+          username: usuario.username,
+          email: usuario.email,
+          nombre: usuario.perfil?.nombre ?? '',
+          apellidos: usuario.perfil?.apellidos ?? '',
+          telefono: usuario.perfil?.telefono ?? '',
+          pais: usuario.perfil?.pais ?? '',
+          lada: usuario.perfil?.lada ?? '',
+        }
+        state.status = 'idle'
+        state.error = null
+      })
       .addCase(logout, () => initialState)
   },
 })

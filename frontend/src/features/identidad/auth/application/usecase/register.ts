@@ -18,7 +18,15 @@ export const registerUser = createAsyncThunk<
   { rejectValue: string }
 >('auth/register', async (credentials, { rejectWithValue }) => {
   try {
-    const response = await registerRequest(credentials)
+    if (/\s/.test(credentials.username) || /\s/.test(credentials.email)) {
+      return rejectWithValue('El nombre de usuario y el correo electrónico no pueden contener espacios.')
+    }
+
+    const normalizedCredentials = {
+      ...credentials,
+      email: credentials.email.toLowerCase(),
+    }
+    const response = await registerRequest(normalizedCredentials)
     const session = {
       ...response.data,
       username: credentials.username,

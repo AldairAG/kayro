@@ -72,7 +72,7 @@ function AppRoutes() {
       />
       <Route
         path={`/${routes.auth.register}`}
-        element={<AuthenticationRoute initialView={routes.auth.register} />}
+        element={<Navigate to={`/${routes.auth.login}`} replace />}
       />
       <Route
         path={`/${routes.auth.forgotPassword}`}
