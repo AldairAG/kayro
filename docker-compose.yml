@@ -35,4 +35,5 @@ services:
 
 networks:
   main_network:
-    driver: bridge
+    external: true
+    name: main_network
